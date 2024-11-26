@@ -16,7 +16,11 @@ class Login extends CI_Controller
 		session_start();
 		$_SESSION['user'] = $session;
 
-		if ($session == 'kadin') {
+		if ($session == 'admin') {
+			$_SESSION['name'] = 'Adminstrator';
+			$_SESSION['role'] = 'Admin';
+			redirect('beranda');
+		} else if ($session == 'kadin') {
 			$_SESSION['name'] = 'YONO HERYADI, ST.,MM';
 			$_SESSION['role'] = 'Kepala Dinas';
 			redirect('kadin/beranda');

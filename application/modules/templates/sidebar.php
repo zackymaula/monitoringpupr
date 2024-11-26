@@ -17,19 +17,71 @@
 
 					<ul class="nav nav-main">
 						<li>
-							<a class="nav-link" href="<?= base_url($_SESSION['user']) ?>/beranda">
+							<a class="nav-link" href="<?= base_url('beranda') ?>">
 								<i class="bx bx-home-alt" aria-hidden="true"></i>
-								<span>Beranda</span>
+								<span>Monitoring</span>
 							</a>
 						</li>
 
-						<!-- <li>
-							<a class="nav-link" href="<?php //echo base_url('anggota') 
-														?>">
-								<i class="bx bx-user" aria-hidden="true"></i>
-								<span>Proyek</span>
+						<li class="nav-parent">
+							<a class="nav-link" href="#">
+								<i class="bx bx-collection" aria-hidden="true"></i>
+								<span>Input Rekening & Kegiatan</span>
 							</a>
-						</li> -->
+							<ul class="nav nav-children">
+								<li>
+									<a href="<?php echo base_url('rekening_program') ?>">
+										Rekening Program
+									</a>
+								</li>
+								<li>
+									<a href="<?php echo base_url('rekening_program') ?>">
+										Rekening Kegiatan
+									</a>
+								</li>
+								<li>
+									<a href="<?php echo base_url('rekening_program') ?>">
+										Rekening Sub Kegiatan
+									</a>
+								</li>
+								<li class="nav-parent">
+									<a class="nav-link" href="#">
+										Rekening Belanja
+									</a>
+									<ul class="nav nav-children">
+										<li>
+											<a href="<?php echo base_url('rekening_program') ?>">
+												Rekening Belanja
+											</a>
+										</li>
+										<li>
+											<a href="<?php echo base_url('rekening_program') ?>">
+												Sub Belanja
+											</a>
+										</li>
+										<li>
+											<a href="<?php echo base_url('rekening_program') ?>">
+												Sub Sub Belanja
+											</a>
+										</li>
+									</ul>
+								</li>
+							</ul>
+						</li>
+
+						<li>
+							<a class="nav-link" href="<?= base_url('anggaran') ?>">
+								<i class="bx bx-collection" aria-hidden="true"></i>
+								<span>Input Anggaran</span>
+							</a>
+						</li>
+
+						<li>
+							<a class="nav-link" href="<?= base_url('realisasi') ?>">
+								<i class="bx bx-collection" aria-hidden="true"></i>
+								<span>Input Realisasi</span>
+							</a>
+						</li>
 
 					</ul>
 				</nav>

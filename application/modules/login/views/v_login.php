@@ -52,7 +52,7 @@
 
 			<div class="panel card-sign">
 				<div class="card-title-sign mt-3 text-end">
-					<h2 class="title text-uppercase font-weight m-0">Monitoring Proyek DPUPR</h2>
+					<h2 class="title text-uppercase font-weight m-0">Monitoring DPUPR</h2>
 				</div>
 				<div class="card-body">
 					<form action="#<?php //echo base_url('beranda') 
@@ -84,12 +84,15 @@
 								<div class="checkbox-custom checkbox-default">
 									<input id="RememberMe" name="rememberme" type="checkbox" />
 									<label for="RememberMe">Remember Me</label>
-									<a href="<?php echo base_url('login/check/kadin') ?>">| Kadin</a>
-									<a href="<?php echo base_url('login/check/staf') ?>">| Staf Bidang</a>
+									<!-- <a href="<?php //echo base_url('login/check/kadin') 
+													?>">| Kadin</a>
+									<a href="<?php //echo base_url('login/check/staf') 
+												?>">| Staf Bidang</a> -->
 								</div>
 							</div>
 							<div class="col-sm-4 text-end">
-								<button type="submit" class="btn btn-primary mt-2">Login</button>
+								<!-- <button type="submit" class="btn btn-primary mt-2">Login</button> -->
+								<a href="<?php echo base_url('login/check/admin') ?>" class="btn btn-primary mt-2">Login</a>
 							</div>
 						</div>
 

@@ -70,7 +70,7 @@ if ($_SESSION['user'] == '') {
 		<header class="header">
 			<div class="logo-container">
 				<a href="#" class="logo">
-					<img src="<?= base_url('assets/template') ?>/img/logo-dinas/Logo_DPUPR_Kota_Kediri.png" width="75" height="35" alt="Porto Admin" /> APLIKASI MONITORING PROYEK DPUPR
+					<img src="<?= base_url('assets/template') ?>/img/logo-dinas/Logo_DPUPR_Kota_Kediri.png" width="75" height="35" alt="Porto Admin" /> SISTEM INFORMASI MONITORING DINAS PUPR KOTA KEDIRI
 				</a>
 
 				<div class="d-md-none toggle-sidebar-left" data-toggle-class="sidebar-left-opened" data-target="html" data-fire-event="sidebar-left-opened">
