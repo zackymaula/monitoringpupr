@@ -49,6 +49,7 @@
                             <th>Realisasi (%)</th>
                             <th>Sisa</th>
                             <th>Sisa (%)</th>
+                            <!-- <th>Detail</th> -->
                         </tr>
                     </thead>
                     <tbody>
@@ -61,6 +62,7 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
+                            <!-- <td><a href="#"><i class="fa-solid fa-eye"></i></a></td> -->
                         </tr>
                         <tr>
                             <td>2</td>
