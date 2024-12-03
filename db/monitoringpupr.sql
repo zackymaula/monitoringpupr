@@ -35,6 +35,25 @@ CREATE TABLE `anggaran` (
 
 /*Data for the table `anggaran` */
 
+/*Table structure for table `bidang` */
+
+DROP TABLE IF EXISTS `bidang`;
+
+CREATE TABLE `bidang` (
+  `id_bidang` int(10) NOT NULL AUTO_INCREMENT,
+  `nama_bidang` char(30) DEFAULT NULL,
+  PRIMARY KEY (`id_bidang`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+/*Data for the table `bidang` */
+
+insert  into `bidang`(`id_bidang`,`nama_bidang`) values 
+(1,'Sekretariat'),
+(2,'Tata Ruang'),
+(3,'Cipta Karya'),
+(4,'Bina Marga'),
+(5,'Sumber Daya Air');
+
 /*Table structure for table `log` */
 
 DROP TABLE IF EXISTS `log`;
@@ -53,8 +72,19 @@ DROP TABLE IF EXISTS `realisasi`;
 
 CREATE TABLE `realisasi` (
   `id_realisasi` int(10) NOT NULL AUTO_INCREMENT,
-  `id_anggaran` int(10) DEFAULT NULL,
-  `bulan` int(2) DEFAULT NULL,
+  `id_anggaran` int(10) NOT NULL,
+  `bulan_1` int(20) DEFAULT NULL,
+  `bulan_2` int(20) DEFAULT NULL,
+  `bulan_3` int(20) DEFAULT NULL,
+  `bulan_4` int(20) DEFAULT NULL,
+  `bulan_5` int(20) DEFAULT NULL,
+  `bulan_6` int(20) DEFAULT NULL,
+  `bulan_7` int(20) DEFAULT NULL,
+  `bulan_8` int(20) DEFAULT NULL,
+  `bulan_9` int(20) DEFAULT NULL,
+  `bulan_10` int(20) DEFAULT NULL,
+  `bulan_11` int(20) DEFAULT NULL,
+  `bulan_12` int(20) DEFAULT NULL,
   `tahun` int(5) DEFAULT NULL,
   PRIMARY KEY (`id_realisasi`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

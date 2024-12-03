@@ -7,100 +7,184 @@
                 </header>
                 <div class="card-body">
 
+
                     <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Pilih Rekening Program</b> <span class="required">*</span></label>
-                        <div class="col-sm-6">
-                            <select class="form-control mb-3">
-                                <option>--pilih--</option>
-                                <option>1</option>
-                                <option>2</option>
-                                <option>3</option>
-                                <option>4</option>
-                                <option>5</option>
+                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Bidang</b> <span class="required">*</span></label>
+                        <div class="col-lg-6">
+                            <select id="0" name="0" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                                <option value="">Pilih Bidang</option>
+                                <option value="1">Sekretariat</option>
+                                <option value="1">Tata Ruang</option>
+                                <option value="1">Cipta Karya</option>
+                                <option value="1">Bina Marga</option>
+                                <option value="1">Sumber Daya Air</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Pilih Rekening Kegiatan</b> <span class="required">*</span></label>
-                        <div class="col-sm-6">
-                            <select class="form-control mb-3">
-                                <option>--pilih--</option>
-                                <option>1</option>
-                                <option>2</option>
-                                <option>3</option>
-                                <option>4</option>
-                                <option>5</option>
+                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Rekening Program</b> <span class="required">*</span></label>
+                        <div class="col-lg-6">
+                            <select id="1" name="1" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                                <option value="">Pilih Rekening Program</option>
+                                <optgroup label="Sekretariat">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </optgroup>
+                                <optgroup label="Cipta Karya">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                </optgroup>
+                                <optgroup label="Bina Marga">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Rekening Kegiatan</b> <span class="required">*</span></label>
+                        <div class="col-lg-6">
+                            <select id="2" name="2" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                                <option value="">Pilih Rekening Kegiatan</option>
+                                <optgroup label="Sekretariat">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </optgroup>
+                                <optgroup label="Cipta Karya">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                </optgroup>
+                                <optgroup label="Bina Marga">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Rekening Sub Kegiatan</b> <span class="required">*</span></label>
+                        <div class="col-lg-6">
+                            <select id="3" name="3" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                                <option value="">Pilih Rekening Sub Kegiatan</option>
+                                <optgroup label="Sekretariat">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </optgroup>
+                                <optgroup label="Cipta Karya">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                </optgroup>
+                                <optgroup label="Bina Marga">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Rekening Belanja</b> <span class="required">*</span></label>
+                        <div class="col-lg-6">
+                            <select id="4" name="4" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                                <option value="">Pilih Rekening Belanja</option>
+                                <optgroup label="Sekretariat">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </optgroup>
+                                <optgroup label="Cipta Karya">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                </optgroup>
+                                <optgroup label="Bina Marga">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </optgroup>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Pilih Rekening Sub Kegiatan</b> <span class="required">*</span></label>
-                        <div class="col-sm-6">
-                            <select class="form-control mb-3">
-                                <option>--pilih--</option>
-                                <option>1</option>
-                                <option>2</option>
-                                <option>3</option>
-                                <option>4</option>
-                                <option>5</option>
+                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Sub Belanja</b></label>
+                        <div class="col-lg-6">
+                            <select id="5" name="5" data-plugin-selectTwo class="form-control populate">
+                                <option value="">Pilih Sub Program</option>
+                                <optgroup label="Sekretariat">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </optgroup>
+                                <optgroup label="Cipta Karya">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                </optgroup>
+                                <optgroup label="Bina Marga">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </optgroup>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Pilih Rekening Belanja</b> <span class="required">*</span></label>
-                        <div class="col-sm-6">
-                            <select class="form-control mb-3">
-                                <option>--pilih--</option>
-                                <option>1</option>
-                                <option>2</option>
-                                <option>3</option>
-                                <option>4</option>
-                                <option>5</option>
+                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Sub Sub Belanja</b></label>
+                        <div class="col-lg-6">
+                            <select id="6" name="6" data-plugin-selectTwo class="form-control populate">
+                                <option value="">Pilih Sub Sub Program</option>
+                                <optgroup label="Sekretariat">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                </optgroup>
+                                <optgroup label="Cipta Karya">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                </optgroup>
+                                <optgroup label="Bina Marga">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </optgroup>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Pilih Sub Belanja</b></label>
-                        <div class="col-sm-6">
-                            <select class="form-control mb-3">
-                                <option>--pilih--</option>
-                                <option>1</option>
-                                <option>2</option>
-                                <option>3</option>
-                                <option>4</option>
-                                <option>5</option>
-                            </select>
+                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Anggaran</b> <span class="required">*</span></label>
+                        <div class="col-lg-6">
+                            <input type="number" name="anggaran" class="form-control" title="Mohon isi nominal anggaran" required> <!-- autofocus -->
                         </div>
                     </div>
 
                     <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Pilih Sub Sub Belanja</b></label>
-                        <div class="col-sm-6">
-                            <select class="form-control mb-3">
-                                <option>--pilih--</option>
-                                <option>1</option>
-                                <option>2</option>
-                                <option>3</option>
-                                <option>4</option>
-                                <option>5</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Anggaran</b> <span class="required">*</span></label>
-                        <div class="col-sm-6">
-                            <input type="number" name="anggaran" class="form-control" required> <!-- autofocus -->
-                        </div>
-                    </div>
-
-                    <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Tahun</b> <span class="required">*</span></label>
-                        <div class="col-sm-6">
+                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Tahun</b> <span class="required">*</span></label>
+                        <div class="col-lg-6">
                             <select class="form-control mb-3">
                                 <option>2024</option>
                                 <option>2025</option>

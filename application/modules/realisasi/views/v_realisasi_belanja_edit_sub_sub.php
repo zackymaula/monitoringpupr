@@ -34,77 +34,77 @@
                             <input type="text" name="-" class="form-control" readonly="readonly" value="Fisik">
                         </div>
                     </div>
-
+                    <hr>
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Januari</b></label>
                         <div class="col-sm-6">
-                            <input type="number" name="01" class="form-control">
+                            <input type="number" name="01" class="form-control" placeholder="0">
                         </div>
                     </div>
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Februari</b></label>
                         <div class="col-sm-6">
-                            <input type="number" name="01" class="form-control">
+                            <input type="number" name="01" class="form-control" placeholder="0">
                         </div>
                     </div>
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Maret</b></label>
                         <div class="col-sm-6">
-                            <input type="number" name="01" class="form-control">
+                            <input type="number" name="01" class="form-control" placeholder="0">
                         </div>
                     </div>
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>April</b></label>
                         <div class="col-sm-6">
-                            <input type="number" name="01" class="form-control">
+                            <input type="number" name="01" class="form-control" placeholder="0">
                         </div>
                     </div>
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Mei</b></label>
                         <div class="col-sm-6">
-                            <input type="number" name="01" class="form-control">
+                            <input type="number" name="01" class="form-control" placeholder="0">
                         </div>
                     </div>
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Juni</b></label>
                         <div class="col-sm-6">
-                            <input type="number" name="01" class="form-control">
+                            <input type="number" name="01" class="form-control" placeholder="0">
                         </div>
                     </div>
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Juli</b></label>
                         <div class="col-sm-6">
-                            <input type="number" name="01" class="form-control">
+                            <input type="number" name="01" class="form-control" placeholder="0">
                         </div>
                     </div>
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Agustus</b></label>
                         <div class="col-sm-6">
-                            <input type="number" name="01" class="form-control">
+                            <input type="number" name="01" class="form-control" placeholder="0">
                         </div>
                     </div>
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>September</b></label>
                         <div class="col-sm-6">
-                            <input type="number" name="01" class="form-control">
+                            <input type="number" name="01" class="form-control" placeholder="0">
                         </div>
                     </div>
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Oktober</b></label>
                         <div class="col-sm-6">
-                            <input type="number" name="01" class="form-control">
+                            <input type="number" name="01" class="form-control" placeholder="0">
                         </div>
                     </div>
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nomvember</b></label>
                         <div class="col-sm-6">
-                            <input type="number" name="01" class="form-control">
+                            <input type="number" name="01" class="form-control" placeholder="0">
                         </div>
                     </div>
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Desember</b></label>
                         <div class="col-sm-6">
-                            <input type="number" name="01" class="form-control">
+                            <input type="number" name="01" class="form-control" placeholder="0">
                         </div>
                     </div>
 

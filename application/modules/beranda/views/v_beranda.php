@@ -25,6 +25,86 @@
 </div>
 
 <div class="row">
+    <div class="col-lg-4">
+        <section class="card card-featured-left card-featured-primary mb-4">
+            <div class="card-body">
+                <div class="widget-summary">
+                    <div class="widget-summary-col widget-summary-col-icon">
+                        <div class="summary-icon bg-primary">
+                            <i class="fas fa-life-ring"></i>
+                        </div>
+                    </div>
+                    <div class="widget-summary-col">
+                        <div class="summary">
+                            <h4 class="title">PAGU</h4>
+                            <div class="info">
+                                <strong class="amount">135.123.273.151</strong>
+                                <span class="text-primary"></span>
+                            </div>
+                        </div>
+                        <div class="summary-footer">
+                            <a class="text-muted text-uppercase">2024</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="col-lg-4">
+        <section class="card card-featured-left card-featured-primary mb-4">
+            <div class="card-body">
+                <div class="widget-summary">
+                    <div class="widget-summary-col widget-summary-col-icon">
+                        <div class="summary-icon bg-primary">
+                            <i class="fas fa-life-ring"></i>
+                        </div>
+                    </div>
+                    <div class="widget-summary-col">
+                        <div class="summary">
+                            <h4 class="title">REALISASI</h4>
+                            <div class="info">
+                                <strong class="amount">21.842.383.406</strong>
+                                <span class="text-primary">(16 %)</span>
+                            </div>
+                        </div>
+                        <div class="summary-footer">
+                            <a class="text-muted text-uppercase">2024</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="col-lg-4">
+        <section class="card card-featured-left card-featured-primary mb-4">
+            <div class="card-body">
+                <div class="widget-summary">
+                    <div class="widget-summary-col widget-summary-col-icon">
+                        <div class="summary-icon bg-primary">
+                            <i class="fas fa-life-ring"></i>
+                        </div>
+                    </div>
+                    <div class="widget-summary-col">
+                        <div class="summary">
+                            <h4 class="title">SISA</h4>
+                            <div class="info">
+                                <strong class="amount">80.123.123.123</strong>
+                                <span class="text-primary">(84 %)</span>
+                            </div>
+                        </div>
+                        <div class="summary-footer">
+                            <a class="text-muted text-uppercase">2024</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+
+<div class="row">
     <div class="col">
         <section class="card card-primary">
             <header class="card-header">
@@ -33,38 +113,59 @@
                     <a href="#" class="card-action card-action-dismiss" data-card-dismiss></a>
                 </div>
 
-                <h2 class="card-title">Monitoring</h2>
+                <h2 class="card-title">RINCIAN</h2>
             </header>
             <div class="card-body">
 
-                <div class="row">
-
-                    <div class="col-lg-12 form-group">
-                        <input type="text" placeholder=".col-lg-12" class="form-control">
+                <form id="form" action="#" class="form-horizontal" method="POST">
+                    <div class="row form-group pb-3">
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label class="col-form-label" for="formGroupExampleInput"><b>Pilih Tahun</b></label>
+                                <!-- <input type="text" class="form-control" id="formGroupExampleInput" placeholder=""> -->
+                                <select class="form-control" id="formGroupExampleInput">
+                                    <option value="1">2024</option>
+                                    <option value="1">2025</option>
+                                    <option value="1">2026</option>
+                                    <option value="1">2027</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label class="col-form-label" for="formGroupExampleInput"><b>Pilih Bidang</b></label>
+                                <select class="form-control" id="formGroupExampleInput">
+                                    <option value="1">Semua Bidang</option>
+                                    <option value="1">Sekretariat</option>
+                                    <option value="1">Tata Ruang</option>
+                                    <option value="1">Cipta Karya</option>
+                                    <option value="1">Bina Marga</option>
+                                    <option value="1">Sumber Daya Air</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label class="col-form-label" for="formGroupExampleInput">/</label>
+                                <button type="submit" class="btn btn-primary form-control" id="formGroupExampleInput">FILTER</button>
+                            </div>
+                        </div>
                     </div>
-
-                    <div class="col-lg-6 form-group">
-                        <input type="text" placeholder=".col-lg-6" class="form-control">
-                    </div>
-
-                    <div class="col-lg-6 form-group">
-                        <input type="text" placeholder=".col-lg-6" class="form-control">
-                    </div>
-                </div>
+                </form>
 
                 <table class="table table-bordered table-striped mb-0" id="datatable-tabletools">
 
                     <thead>
                         <tr>
-                            <th>No</th>
-                            <th>Kode Rekening</th>
-                            <th>Nama Kegiatan dan Rincian</th>
-                            <th>Anggaran</th>
-                            <th>Realisasi</th>
-                            <th>Realisasi (%)</th>
-                            <th>Sisa</th>
-                            <th>Sisa (%)</th>
-                            <th>Detail</th>
+                            <th>NO</th>
+                            <th>KODE REKENING</th>
+                            <th>NAMA KEGIATAN DAN RINCIAN</th>
+                            <th>ANGGARAN</th>
+                            <th>REALISASI</th>
+                            <th>REALISASI (%)</th>
+                            <th>SISA</th>
+                            <th>SISA (%)</th>
+                            <th>DETAIL</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -77,7 +178,7 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                            <td></td>
+                            <td><a href="#"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
                         <tr>
                             <td>2</td>
@@ -88,7 +189,7 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                            <td></td>
+                            <td><a href="#"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
                         <tr>
                             <td>3</td>
@@ -99,10 +200,21 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                            <td></td>
+                            <td><a href="#"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
                         <tr>
                             <td>4</td>
+                            <td>5.2.02.05.01.0005</td>
+                            <td>Belanja Modal Alat Kantor Lainnya</td>
+                            <td>6.000.000.000</td>
+                            <td>1.000.000.000</td>
+                            <td>20%</td>
+                            <td>5.000.000.000</td>
+                            <td>80%</td>
+                            <td><a href="#"><i class="fa-solid fa-eye"></i></a></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
                             <td>5.2.04.02.04.0005</td>
                             <td>Belanja Modal Bangunan Pengaman Pengamanan Sungai/Pantai</td>
                             <td>6.000.000.000</td>
@@ -112,56 +224,6 @@
                             <td>80%</td>
                             <td><a href="#"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
-                        <!-- <tr>
-                            <td>5</td>
-                            <td></td>
-                            <td>[ - ] Pembangunan Parapet dan Dinding Penahan Kel. Tamanan</td>
-                            <td>6.000.000.000</td>
-                            <td>1.000.000.000</td>
-                            <td>20%</td>
-                            <td>5.000.000.000</td>
-                            <td>80%</td>
-                        </tr>
-                        <tr>
-                            <td>6</td>
-                            <td></td>
-                            <td>Fisik</td>
-                            <td>6.000.000.000</td>
-                            <td>1.000.000.000</td>
-                            <td>20%</td>
-                            <td>5.000.000.000</td>
-                            <td>80%</td>
-                        </tr>
-                        <tr>
-                            <td>7</td>
-                            <td></td>
-                            <td>Perencanaan</td>
-                            <td>6.000.000.000</td>
-                            <td>1.000.000.000</td>
-                            <td>20%</td>
-                            <td>5.000.000.000</td>
-                            <td>80%</td>
-                        </tr>
-                        <tr>
-                            <td>8</td>
-                            <td></td>
-                            <td>Pengawasan</td>
-                            <td>6.000.000.000</td>
-                            <td>1.000.000.000</td>
-                            <td>20%</td>
-                            <td>5.000.000.000</td>
-                            <td>80%</td>
-                        </tr>
-                        <tr>
-                            <td>9</td>
-                            <td></td>
-                            <td>Biaya Umum</td>
-                            <td>6.000.000.000</td>
-                            <td>1.000.000.000</td>
-                            <td>20%</td>
-                            <td>5.000.000.000</td>
-                            <td>80%</td>
-                        </tr> -->
 
                     </tbody>
                 </table>
