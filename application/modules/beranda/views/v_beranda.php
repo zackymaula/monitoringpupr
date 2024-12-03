@@ -31,7 +31,7 @@
                 <div class="widget-summary">
                     <div class="widget-summary-col widget-summary-col-icon">
                         <div class="summary-icon bg-primary">
-                            <i class="fas fa-life-ring"></i>
+                            <i class="fas fa-thumbtack"></i>
                         </div>
                     </div>
                     <div class="widget-summary-col">
@@ -39,7 +39,9 @@
                             <h4 class="title">PAGU</h4>
                             <div class="info">
                                 <strong class="amount">135.123.273.151</strong>
-                                <span class="text-primary"></span>
+                                <span class="text-primary">
+                                    <h3>-</h3>
+                                </span>
                             </div>
                         </div>
                         <div class="summary-footer">
@@ -57,7 +59,7 @@
                 <div class="widget-summary">
                     <div class="widget-summary-col widget-summary-col-icon">
                         <div class="summary-icon bg-primary">
-                            <i class="fas fa-life-ring"></i>
+                            <i class="fas fa-thumbtack"></i>
                         </div>
                     </div>
                     <div class="widget-summary-col">
@@ -65,7 +67,9 @@
                             <h4 class="title">REALISASI</h4>
                             <div class="info">
                                 <strong class="amount">21.842.383.406</strong>
-                                <span class="text-primary">(16 %)</span>
+                                <span class="text-primary">
+                                    <h3>16 %</h3>
+                                </span>
                             </div>
                         </div>
                         <div class="summary-footer">
@@ -82,7 +86,7 @@
                 <div class="widget-summary">
                     <div class="widget-summary-col widget-summary-col-icon">
                         <div class="summary-icon bg-primary">
-                            <i class="fas fa-life-ring"></i>
+                            <i class="fas fa-thumbtack"></i>
                         </div>
                     </div>
                     <div class="widget-summary-col">
@@ -90,7 +94,9 @@
                             <h4 class="title">SISA</h4>
                             <div class="info">
                                 <strong class="amount">80.123.123.123</strong>
-                                <span class="text-primary">(84 %)</span>
+                                <span class="text-primary">
+                                    <h3>84 %</h3>
+                                </span>
                             </div>
                         </div>
                         <div class="summary-footer">
