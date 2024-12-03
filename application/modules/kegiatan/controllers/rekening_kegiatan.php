@@ -6,7 +6,7 @@ class Rekening_Kegiatan extends CI_Controller
 
     public function index()
     {
-        $data['title'] = 'Tambah Rekening Kegiatan';
+        $data['title'] = 'Rekening Kegiatan';
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);

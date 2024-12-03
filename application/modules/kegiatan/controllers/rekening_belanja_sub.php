@@ -6,7 +6,7 @@ class Rekening_Belanja_Sub extends CI_Controller
 
     public function index()
     {
-        $data['title'] = 'Tambah Sub Belanja';
+        $data['title'] = 'Sub Belanja';
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);

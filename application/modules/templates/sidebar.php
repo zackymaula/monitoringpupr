@@ -23,63 +23,71 @@
 							</a>
 						</li>
 
+
 						<li class="nav-parent">
 							<a class="nav-link" href="#">
 								<i class="bx bx-collection" aria-hidden="true"></i>
-								<span>Input Rekening & Kegiatan</span>
+								<span>Setting DAU</span>
 							</a>
 							<ul class="nav nav-children">
-								<li>
-									<a href="<?php echo base_url('kegiatan/rekening_program') ?>">
-										Rekening Program
-									</a>
-								</li>
-								<li>
-									<a href="<?php echo base_url('kegiatan/rekening_kegiatan') ?>">
-										Rekening Kegiatan
-									</a>
-								</li>
-								<li>
-									<a href="<?php echo base_url('kegiatan/rekening_kegiatan_sub') ?>">
-										Rekening Sub Kegiatan
-									</a>
-								</li>
 								<li class="nav-parent">
 									<a class="nav-link" href="#">
-										Rekening Belanja
+										Setting Rekening & Kegiatan
 									</a>
 									<ul class="nav nav-children">
 										<li>
-											<a href="<?php echo base_url('kegiatan/rekening_belanja') ?>">
+											<a href="<?php echo base_url('kegiatan/rekening_program') ?>">
+												Rekening Program
+											</a>
+										</li>
+										<li>
+											<a href="<?php echo base_url('kegiatan/rekening_kegiatan') ?>">
+												Rekening Kegiatan
+											</a>
+										</li>
+										<li>
+											<a href="<?php echo base_url('kegiatan/rekening_kegiatan_sub') ?>">
+												Rekening Sub Kegiatan
+											</a>
+										</li>
+										<li class="nav-parent">
+											<a class="nav-link" href="#">
 												Rekening Belanja
 											</a>
-										</li>
-										<li>
-											<a href="<?php echo base_url('kegiatan/rekening_belanja_sub') ?>">
-												Sub Belanja
-											</a>
-										</li>
-										<li>
-											<a href="<?php echo base_url('kegiatan/rekening_belanja_sub_sub') ?>">
-												Sub Sub Belanja
-											</a>
+											<ul class="nav nav-children">
+												<li>
+													<a href="<?php echo base_url('kegiatan/rekening_belanja') ?>">
+														Rekening Belanja
+													</a>
+												</li>
+												<li>
+													<a href="<?php echo base_url('kegiatan/rekening_belanja_sub') ?>">
+														Sub Belanja
+													</a>
+												</li>
+												<li>
+													<a href="<?php echo base_url('kegiatan/rekening_belanja_sub_sub') ?>">
+														Sub Sub Belanja
+													</a>
+												</li>
+											</ul>
 										</li>
 									</ul>
+								</li>
+								<li>
+									<a class="nav-link" href="<?= base_url('anggaran') ?>">
+										<!-- <i class="bx bx-collection" aria-hidden="true"></i>
+										<span>Anggaran</span> -->
+										Setting Anggaran
+									</a>
 								</li>
 							</ul>
 						</li>
 
 						<li>
-							<a class="nav-link" href="<?= base_url('anggaran') ?>">
-								<i class="bx bx-collection" aria-hidden="true"></i>
-								<span>Input Anggaran</span>
-							</a>
-						</li>
-
-						<li>
 							<a class="nav-link" href="<?= base_url('realisasi') ?>">
 								<i class="bx bx-collection" aria-hidden="true"></i>
-								<span>Input Realisasi</span>
+								<span>Setting Realisasi</span>
 							</a>
 						</li>
 

@@ -1,4 +1,4 @@
-<!-- <div class="row">
+<div class="row">
     <div class="col-lg-12">
         <section class="card card-featured-left card-featured-primary mb-4">
             <div class="card-body">
@@ -22,11 +22,11 @@
             </div>
         </section>
     </div>
-</div> -->
+</div>
 
 <div class="row">
     <div class="col">
-        <section class="card">
+        <section class="card card-primary">
             <header class="card-header">
                 <div class="card-actions">
                     <a href="#" class="card-action card-action-toggle" data-card-toggle></a>
@@ -36,6 +36,21 @@
                 <h2 class="card-title">Monitoring</h2>
             </header>
             <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-lg-12 form-group">
+                        <input type="text" placeholder=".col-lg-12" class="form-control">
+                    </div>
+
+                    <div class="col-lg-6 form-group">
+                        <input type="text" placeholder=".col-lg-6" class="form-control">
+                    </div>
+
+                    <div class="col-lg-6 form-group">
+                        <input type="text" placeholder=".col-lg-6" class="form-control">
+                    </div>
+                </div>
 
                 <table class="table table-bordered table-striped mb-0" id="datatable-tabletools">
 
@@ -49,7 +64,7 @@
                             <th>Realisasi (%)</th>
                             <th>Sisa</th>
                             <th>Sisa (%)</th>
-                            <!-- <th>Detail</th> -->
+                            <th>Detail</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -62,7 +77,7 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                            <!-- <td><a href="#"><i class="fa-solid fa-eye"></i></a></td> -->
+                            <td></td>
                         </tr>
                         <tr>
                             <td>2</td>
@@ -73,6 +88,7 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
+                            <td></td>
                         </tr>
                         <tr>
                             <td>3</td>
@@ -83,6 +99,7 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
+                            <td></td>
                         </tr>
                         <tr>
                             <td>4</td>
@@ -93,8 +110,9 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
+                            <td><a href="#"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
-                        <tr>
+                        <!-- <tr>
                             <td>5</td>
                             <td></td>
                             <td>[ - ] Pembangunan Parapet dan Dinding Penahan Kel. Tamanan</td>
@@ -143,7 +161,7 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                        </tr>
+                        </tr> -->
 
                     </tbody>
                 </table>

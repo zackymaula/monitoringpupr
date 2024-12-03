@@ -6,7 +6,7 @@ class Anggaran extends CI_Controller
 
     public function index()
     {
-        $data['title'] = 'Input Anggaran';
+        $data['title'] = 'Anggaran';
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);

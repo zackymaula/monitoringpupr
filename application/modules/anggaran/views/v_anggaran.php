@@ -3,7 +3,7 @@
         <form id="form" action="#" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');">
             <section class="card card-primary">
                 <header class="card-header">
-                    <h2 class="card-title"><?= $title ?></h2>
+                    <h2 class="card-title">Tambah <?= $title ?></h2>
                 </header>
                 <div class="card-body">
 
@@ -11,7 +11,7 @@
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Pilih Rekening Program</b> <span class="required">*</span></label>
                         <div class="col-sm-6">
                             <select class="form-control mb-3">
-                                <option>-</option>
+                                <option>--pilih--</option>
                                 <option>1</option>
                                 <option>2</option>
                                 <option>3</option>
@@ -25,7 +25,7 @@
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Pilih Rekening Kegiatan</b> <span class="required">*</span></label>
                         <div class="col-sm-6">
                             <select class="form-control mb-3">
-                                <option>-</option>
+                                <option>--pilih--</option>
                                 <option>1</option>
                                 <option>2</option>
                                 <option>3</option>
@@ -39,7 +39,7 @@
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Pilih Rekening Sub Kegiatan</b> <span class="required">*</span></label>
                         <div class="col-sm-6">
                             <select class="form-control mb-3">
-                                <option>-</option>
+                                <option>--pilih--</option>
                                 <option>1</option>
                                 <option>2</option>
                                 <option>3</option>
@@ -53,7 +53,7 @@
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Pilih Rekening Belanja</b> <span class="required">*</span></label>
                         <div class="col-sm-6">
                             <select class="form-control mb-3">
-                                <option>-</option>
+                                <option>--pilih--</option>
                                 <option>1</option>
                                 <option>2</option>
                                 <option>3</option>
@@ -67,7 +67,7 @@
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Pilih Sub Belanja</b></label>
                         <div class="col-sm-6">
                             <select class="form-control mb-3">
-                                <option>-</option>
+                                <option>--pilih--</option>
                                 <option>1</option>
                                 <option>2</option>
                                 <option>3</option>
@@ -81,7 +81,7 @@
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Pilih Sub Sub Belanja</b></label>
                         <div class="col-sm-6">
                             <select class="form-control mb-3">
-                                <option>-</option>
+                                <option>--pilih--</option>
                                 <option>1</option>
                                 <option>2</option>
                                 <option>3</option>
@@ -94,7 +94,20 @@
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Anggaran</b> <span class="required">*</span></label>
                         <div class="col-sm-6">
-                            <input type="number" name="anggaran" class="form-control" required autofocus>
+                            <input type="number" name="anggaran" class="form-control" required> <!-- autofocus -->
+                        </div>
+                    </div>
+
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Tahun</b> <span class="required">*</span></label>
+                        <div class="col-sm-6">
+                            <select class="form-control mb-3">
+                                <option>2024</option>
+                                <option>2025</option>
+                                <option>2026</option>
+                                <option>2027</option>
+                                <option>2028</option>
+                            </select>
                         </div>
                     </div>
 
@@ -112,7 +125,7 @@
     <div class="col">
         <section class="card card-primary">
             <header class="card-header">
-                <h2 class="card-title">Edit Anggaran</h2>
+                <h2 class="card-title">Edit <?= $title ?></h2>
             </header>
             <div class="card-body">
 
@@ -156,7 +169,7 @@
                             <td>6.000.000.000</td>
                             <td><a href="#"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
-                        <tr>
+                        <!-- <tr>
                             <td>5</td>
                             <td></td>
                             <td>[ - ] Pembangunan Parapet dan Dinding Penahan Kel. Tamanan</td>
@@ -190,7 +203,7 @@
                             <td>Biaya Umum</td>
                             <td>6.000.000.000</td>
                             <td><a href="#"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
+                        </tr> -->
 
                     </tbody>
                 </table>

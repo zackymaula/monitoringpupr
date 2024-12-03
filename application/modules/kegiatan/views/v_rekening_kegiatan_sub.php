@@ -3,7 +3,7 @@
         <form id="form" action="#" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');">
             <section class="card card-primary">
                 <header class="card-header">
-                    <h2 class="card-title"><?= $title ?></h2>
+                    <h2 class="card-title">Tambah <?= $title ?></h2>
                 </header>
                 <div class="card-body">
 
@@ -28,5 +28,57 @@
                 </footer>
             </section>
         </form>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col">
+        <section class="card card-primary">
+            <header class="card-header">
+                <h2 class="card-title">Edit <?= $title ?></h2>
+            </header>
+            <div class="card-body">
+
+                <table class="table table-bordered table-striped mb-0" id="datatable-default">
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kode Rekening</th>
+                            <th>Nama Kegiatan dan Rincian</th>
+                            <th>Edit | Hapus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>1.03.02</td>
+                            <td>PROGRAM PENGELOLAAN SUMBER DAYA AIR (SDA)</td>
+                            <td><a href="#"><i class="fa-solid fa-gear"></i></a> | <a href="#"><i class="fa-solid fa-trash"></i></a></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>1.03.02.2.01</td>
+                            <td>Pengelolaan SDA dan Bangunan Pengaman Pantai pada Wilayah Sungai (WS) dalam 1 (Satu) Daerah Kabupaten/Kota</td>
+                            <td><a href="#"><i class="fa-solid fa-gear"></i></a> | <a href="#"><i class="fa-solid fa-trash"></i></a></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>1.03.02.2.01.0115</td>
+                            <td>Pembangunan Tanggul Sungai</td>
+                            <td><a href="#"><i class="fa-solid fa-gear"></i></a> | <a href="#"><i class="fa-solid fa-trash"></i></a></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>5.2.04.02.04.0005</td>
+                            <td>Belanja Modal Bangunan Pengaman Pengamanan Sungai/Pantai</td>
+                            <td><a href="#"><i class="fa-solid fa-gear"></i></a> | <a href="#"><i class="fa-solid fa-trash"></i></a></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </div>
 </div>

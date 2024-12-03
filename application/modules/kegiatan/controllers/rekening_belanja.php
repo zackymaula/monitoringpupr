@@ -6,7 +6,7 @@ class Rekening_Belanja extends CI_Controller
 
     public function index()
     {
-        $data['title'] = 'Tambah Rekening Belanja';
+        $data['title'] = 'Rekening Belanja';
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
