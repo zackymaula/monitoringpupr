@@ -178,7 +178,7 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                            <td><a href="#"><i class="fa-solid fa-eye"></i></a></td>
+                            <td><a href="<?php echo base_url('beranda/detail/0') ?>"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
                         <tr>
                             <td>2</td>
@@ -189,7 +189,7 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                            <td><a href="#"><i class="fa-solid fa-eye"></i></a></td>
+                            <td><a href="<?php echo base_url('beranda/detail/0') ?>"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
                         <tr>
                             <td>3</td>
@@ -200,7 +200,7 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                            <td><a href="#"><i class="fa-solid fa-eye"></i></a></td>
+                            <td><a href="<?php echo base_url('beranda/detail/0') ?>"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
                         <tr>
                             <td>4</td>
@@ -211,7 +211,7 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                            <td><a href="#"><i class="fa-solid fa-eye"></i></a></td>
+                            <td><a href="<?php echo base_url('beranda/detail/0') ?>"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
                         <tr>
                             <td>5</td>
@@ -222,7 +222,7 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                            <td><a href="#"><i class="fa-solid fa-eye"></i></a></td>
+                            <td><a href="<?php echo base_url('beranda/detail/1') ?>"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
 
                     </tbody>

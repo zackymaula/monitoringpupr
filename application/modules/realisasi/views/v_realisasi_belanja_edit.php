@@ -8,7 +8,7 @@
                 <div class="card-body">
 
                     <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nomor Rekening</b></label>
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Kode Rekening</b></label>
                         <div class="col-sm-6">
                             <input type="text" name="-" class="form-control" readonly="readonly" value="5.1.02.01.01.0001">
                         </div>

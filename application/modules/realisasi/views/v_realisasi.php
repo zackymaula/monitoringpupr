@@ -177,7 +177,7 @@
                             <td><a href="<?php echo base_url('realisasi/edit/0') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
                         <tr>
-                            <td>4</td>
+                            <td>5</td>
                             <td>5.2.04.02.04.0005</td>
                             <td>Belanja Modal Bangunan Pengaman Pengamanan Sungai/Pantai</td>
                             <td>6.000.000.000</td>
