@@ -143,6 +143,7 @@
                             <th>No</th>
                             <th>Kode Rekening</th>
                             <th>Nama Kegiatan dan Rincian</th>
+                            <th>Anggaran</th>
                             <th>Realisasi</th>
                             <th>Edit</th>
                         </tr>
@@ -153,12 +154,14 @@
                             <td>1.03.02</td>
                             <td>PROGRAM PENGELOLAAN SUMBER DAYA AIR (SDA)</td>
                             <td>6.000.000.000</td>
+                            <td>6.000.000.000</td>
                             <td></td>
                         </tr>
                         <tr>
                             <td>2</td>
                             <td>1.03.02.2.01</td>
                             <td>Pengelolaan SDA dan Bangunan Pengaman Pantai pada Wilayah Sungai (WS) dalam 1 (Satu) Daerah Kabupaten/Kota</td>
+                            <td>6.000.000.000</td>
                             <td>6.000.000.000</td>
                             <td></td>
                         </tr>
@@ -167,21 +170,24 @@
                             <td>1.03.02.2.01.0115</td>
                             <td>Pembangunan Tanggul Sungai</td>
                             <td>6.000.000.000</td>
+                            <td>6.000.000.000</td>
                             <td></td>
                         </tr>
                         <tr>
                             <td>4</td>
-                            <td>5.2.02.05.01.0005</td>
+                            <td>5.1.02.05.01.0005</td>
                             <td>Belanja Modal Alat Kantor Lainnya</td>
                             <td>6.000.000.000</td>
-                            <td><a href="<?php echo base_url('realisasi/edit/0') ?>"><i class="fa-solid fa-gear"></i></a></td>
+                            <td>6.000.000.000</td>
+                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_operasional') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
                         <tr>
                             <td>5</td>
                             <td>5.2.04.02.04.0005</td>
                             <td>Belanja Modal Bangunan Pengaman Pengamanan Sungai/Pantai</td>
                             <td>6.000.000.000</td>
-                            <td><a href="<?php echo base_url('realisasi/edit/1') ?>"><i class="fa-solid fa-gear"></i></a></td>
+                            <td>6.000.000.000</td>
+                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_modal') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
 
                     </tbody>

@@ -16,6 +16,9 @@
 				<nav id="menu" class="nav-main" role="navigation">
 
 					<ul class="nav nav-main">
+
+						<h4>- Kadin</h4>
+
 						<li>
 							<a class="nav-link" href="<?= base_url('beranda') ?>">
 								<i class="bx bx-home-alt" aria-hidden="true"></i>
@@ -23,16 +26,17 @@
 							</a>
 						</li>
 
+						<h4>- Sekretariat</h4>
 
 						<li class="nav-parent">
 							<a class="nav-link" href="#">
 								<i class="bx bx-collection" aria-hidden="true"></i>
-								<span>Setting DAU</span>
+								<span>Input PAGU</span>
 							</a>
 							<ul class="nav nav-children">
 								<li class="nav-parent">
 									<a class="nav-link" href="#">
-										Setting Rekening & Kegiatan
+										Input Rekening & Kegiatan
 									</a>
 									<ul class="nav nav-children">
 										<li>
@@ -50,24 +54,29 @@
 												Rekening Sub Kegiatan
 											</a>
 										</li>
+										<li>
+											<a href="<?php echo base_url('kegiatan/rekening_belanja_operasional') ?>">
+												Rekening Belanja Operasional
+											</a>
+										</li>
 										<li class="nav-parent">
 											<a class="nav-link" href="#">
-												Rekening Belanja
+												Rekening Belanja Modal
 											</a>
 											<ul class="nav nav-children">
 												<li>
-													<a href="<?php echo base_url('kegiatan/rekening_belanja') ?>">
+													<a href="<?php echo base_url('kegiatan/rekening_belanja_modal') ?>">
 														Rekening Belanja
 													</a>
 												</li>
 												<li>
-													<a href="<?php echo base_url('kegiatan/rekening_belanja_sub') ?>">
-														Sub Belanja
+													<a href="<?php echo base_url('kegiatan/rekening_belanja_modal/sub') ?>">
+														Sub Belanja Modal
 													</a>
 												</li>
 												<li>
-													<a href="<?php echo base_url('kegiatan/rekening_belanja_sub_sub') ?>">
-														Sub Sub Belanja
+													<a href="<?php echo base_url('kegiatan/rekening_belanja_modal/sub_sub') ?>">
+														Sub Sub Belanja Modal
 													</a>
 												</li>
 											</ul>
@@ -78,7 +87,7 @@
 									<a class="nav-link" href="<?= base_url('anggaran') ?>">
 										<!-- <i class="bx bx-collection" aria-hidden="true"></i>
 										<span>Anggaran</span> -->
-										Setting Anggaran
+										Input Anggaran
 									</a>
 								</li>
 							</ul>
@@ -87,7 +96,15 @@
 						<li>
 							<a class="nav-link" href="<?= base_url('realisasi') ?>">
 								<i class="bx bx-collection" aria-hidden="true"></i>
-								<span>Setting Realisasi</span>
+								<span>Input Realisasi</span>
+							</a>
+						</li>
+
+						<h4>- Bidang</h4>
+						<li>
+							<a class="nav-link" href="#">
+								<i class="bx bx-collection" aria-hidden="true"></i>
+								<span>Data Kontrak</span>
 							</a>
 						</li>
 

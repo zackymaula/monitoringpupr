@@ -3,7 +3,7 @@
         <form id="form" action="#" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');">
             <section class="card card-primary">
                 <header class="card-header">
-                    <h2 class="card-title">Edit Realisasi Rincian Belanja</h2>
+                    <h2 class="card-title"><?= $title ?></h2>
                 </header>
                 <div class="card-body">
 

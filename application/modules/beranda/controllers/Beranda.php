@@ -6,21 +6,12 @@ class Beranda extends CI_Controller
 
     public function index()
     {
-        $data['title'] = 'Beranda';
+        $data['title'] = 'Monitoring';
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
         $this->load->view('v_beranda');
         $this->load->view('../../templates/footer');
-    }
-
-    public function detail($x)
-    {
-        if ($x == 0) {
-            $this->detail_kegiatan();
-        } else if ($x == 1) {
-            $this->detail_kegiatan_belanja_sub();
-        }
     }
 
     public function detail_kegiatan()
@@ -33,13 +24,13 @@ class Beranda extends CI_Controller
         $this->load->view('../../templates/footer');
     }
 
-    public function detail_kegiatan_belanja_sub()
+    public function detail_kegiatan_belanja_modal()
     {
-        $data['title'] = 'Detail';
+        $data['title'] = 'Detail Belanja Modal';
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
-        $this->load->view('v_detail_belanja_sub');
+        $this->load->view('v_detail_belanja_modal');
         $this->load->view('../../templates/footer');
     }
 }

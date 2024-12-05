@@ -119,16 +119,15 @@
                     <a href="#" class="card-action card-action-dismiss" data-card-dismiss></a>
                 </div>
 
-                <h2 class="card-title">RINCIAN</h2>
+                <h2 class="card-title">DAU</h2>
             </header>
             <div class="card-body">
 
                 <form id="form" action="#" class="form-horizontal" method="POST">
                     <div class="row form-group pb-3">
-                        <div class="col-lg-4">
+                        <div class="col-lg-3">
                             <div class="form-group">
                                 <label class="col-form-label" for="formGroupExampleInput"><b>Pilih Tahun</b></label>
-                                <!-- <input type="text" class="form-control" id="formGroupExampleInput" placeholder=""> -->
                                 <select class="form-control" id="formGroupExampleInput">
                                     <option value="1">2024</option>
                                     <option value="1">2025</option>
@@ -137,7 +136,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-4">
+                        <div class="col-lg-3">
                             <div class="form-group">
                                 <label class="col-form-label" for="formGroupExampleInput"><b>Pilih Bidang</b></label>
                                 <select class="form-control" id="formGroupExampleInput">
@@ -150,7 +149,18 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-lg-4">
+                        <div class="col-lg-3">
+                            <div class="form-group">
+                                <label class="col-form-label" for="formGroupExampleInput"><b>Pilih Rekening</b></label>
+                                <select class="form-control" id="formGroupExampleInput">
+                                    <option value="1">Semua Rekening</option>
+                                    <option value="1">Rekening Program</option>
+                                    <option value="1">R. Program + R. Kegiatan</option>
+                                    <option value="1">R. Program + R. Kegiatan + R. Sub Kegiatan</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
                             <div class="form-group">
                                 <label class="col-form-label" for="formGroupExampleInput">/</label>
                                 <button type="submit" class="btn btn-primary form-control" id="formGroupExampleInput">FILTER</button>
@@ -171,7 +181,7 @@
                             <th>REALISASI (%)</th>
                             <th>SISA</th>
                             <th>SISA (%)</th>
-                            <th>DETAIL</th>
+                            <th>RINCIAN</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -184,51 +194,62 @@
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                            <td><a href="<?php echo base_url('beranda/detail/0') ?>"><i class="fa-solid fa-eye"></i></a></td>
+                            <td><a href="<?php echo base_url('beranda/detail_kegiatan') ?>"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
                         <tr>
                             <td>2</td>
-                            <td>1.03.02.2.01</td>
+                            <td>-- 1.03.02.2.01</td>
                             <td>Pengelolaan SDA dan Bangunan Pengaman Pantai pada Wilayah Sungai (WS) dalam 1 (Satu) Daerah Kabupaten/Kota</td>
                             <td>6.000.000.000</td>
                             <td>1.000.000.000</td>
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                            <td><a href="<?php echo base_url('beranda/detail/0') ?>"><i class="fa-solid fa-eye"></i></a></td>
+                            <td><a href="<?php echo base_url('beranda/detail_kegiatan') ?>"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
                         <tr>
                             <td>3</td>
-                            <td>1.03.02.2.01.0115</td>
+                            <td>-- 1.03.02.2.01.0115</td>
                             <td>Pembangunan Tanggul Sungai</td>
                             <td>6.000.000.000</td>
                             <td>1.000.000.000</td>
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                            <td><a href="<?php echo base_url('beranda/detail/0') ?>"><i class="fa-solid fa-eye"></i></a></td>
+                            <td><a href="<?php echo base_url('beranda/detail_kegiatan') ?>"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
                         <tr>
                             <td>4</td>
-                            <td>5.2.02.05.01.0005</td>
+                            <td>---- 5.1.02.05.01.0005</td>
                             <td>Belanja Modal Alat Kantor Lainnya</td>
                             <td>6.000.000.000</td>
                             <td>1.000.000.000</td>
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                            <td><a href="<?php echo base_url('beranda/detail/0') ?>"><i class="fa-solid fa-eye"></i></a></td>
+                            <td><a href="<?php echo base_url('beranda/detail_kegiatan') ?>"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
                         <tr>
                             <td>5</td>
-                            <td>5.2.04.02.04.0005</td>
+                            <td>-- 1.03.02.2.01.0115</td>
+                            <td>Pembangunan Tanggul Sungai</td>
+                            <td>6.000.000.000</td>
+                            <td>1.000.000.000</td>
+                            <td>20%</td>
+                            <td>5.000.000.000</td>
+                            <td>80%</td>
+                            <td><a href="<?php echo base_url('beranda/detail_kegiatan') ?>"><i class="fa-solid fa-eye"></i></a></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>---- 5.2.04.02.04.0005</td>
                             <td>Belanja Modal Bangunan Pengaman Pengamanan Sungai/Pantai</td>
                             <td>6.000.000.000</td>
                             <td>1.000.000.000</td>
                             <td>20%</td>
                             <td>5.000.000.000</td>
                             <td>80%</td>
-                            <td><a href="<?php echo base_url('beranda/detail/1') ?>"><i class="fa-solid fa-eye"></i></a></td>
+                            <td><a href="<?php echo base_url('beranda/detail_kegiatan_belanja_modal') ?>"><i class="fa-solid fa-eye"></i></a></td>
                         </tr>
 
                     </tbody>
