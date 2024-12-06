@@ -109,17 +109,163 @@
     </div>
 </div>
 
+<div class="row">
 
+
+    <div class="col-lg-12">
+        <h4 class="font-weight-bold text-dark">BELANJA</h4>
+        <div class="toggle toggle-primary" data-plugin-toggle>
+            <!-- <section class="toggle active"> -->
+            <section class="toggle">
+                <label>PROGRAM PENUNJANG URUSAN PEMERINTAHAN DAERAH KABUPATEN/KOTA</label>
+                <div class="toggle-content">
+                    <p>Kode Rekening : 1.03.01</p>
+
+                    <section class="card mb-12">
+                        <div class="card-body">
+
+                            <div class="col-lg-12">
+                                <div class="toggle toggle-secondary" data-plugin-toggle2>
+                                    <section class="toggle">
+                                        <label>Perencanaan, Penganggaran, dan Evaluasi Kinerja Perangkat Daerah</label>
+                                        <div class="toggle-content">
+                                            <p>Kode Rekening : 1.03.01.2.01</p>
+                                        </div>
+                                    </section>
+                                    <section class="toggle">
+                                        <label>Pengelolaan SDA dan Bangunan Pengaman Pantai pada Wilayah </label>
+                                        <div class="toggle-content">
+                                            <p>Kode Rekening : 1.03.01.2.02</p>
+                                        </div>
+                                    </section>
+                                    <section class="toggle">
+                                        <label>Pengembangan dan Pengelolaan Sistem Irigasi Primer dan Sekunder pada Daerah Irigasi yang Luasnya di Bawah 1000 Ha dalam 1 (Satu) Daerah Kabupaten/Kota</label>
+                                        <div class="toggle-content">
+                                            <p>Kode Rekening : 1.03.01.2.03</p>
+
+                                            <section class="card mb-12">
+                                                <div class="card-body">
+
+                                                    <div class="col-lg-12">
+                                                        <div class="toggle toggle-tertiary" data-plugin-toggle3>
+                                                            <section class="toggle">
+                                                                <label>Operasi dan Pemeliharaan Sungai</label>
+                                                                <div class="toggle-content">
+                                                                    <p>Kode Rekening : 1.03.01.2.01.0001</p>
+
+                                                                    <section class="card mb-12">
+                                                                        <div class="card-body">
+
+                                                                            <div class="col-lg-12">
+                                                                                <div class="toggle toggle-quaternary" data-plugin-toggle4>
+                                                                                    <section class="toggle">
+                                                                                        <label>Belanja Modal Bangunan Pengaman Pengamanan Sungai/Pantai</label>
+                                                                                        <div class="toggle-content">
+                                                                                            <p>Kode Rekening : 5.1.02.01.01.0024</p>
+                                                                                        </div>
+                                                                                    </section>
+                                                                                    <section class="toggle">
+                                                                                        <label>Belanja Modal Bangunan Pengaman Irigasi</label>
+                                                                                        <div class="toggle-content">
+                                                                                            <p>Kode Rekening : 5.1.02.01.01.0024</p>
+                                                                                        </div>
+                                                                                    </section>
+                                                                                    <section class="toggle">
+                                                                                        <label>Belanja Modal Bangunan Pengaman Irigasi</label>
+                                                                                        <div class="toggle-content">
+                                                                                            <p>Kode Rekening : 5.1.02.01.01.0024</p>
+
+                                                                                            <section class="card mb-12">
+                                                                                                <div class="card-body">
+
+                                                                                                    <div class="col-lg-12">
+                                                                                                        <div class="toggle toggle-quaternary" data-plugin-toggle4>
+                                                                                                            <section class="toggle">
+                                                                                                                <label>[ - ] Rehabilitasi Saluran Irigasi Betet - Pakunden</label>
+                                                                                                                <div class="toggle-content">
+                                                                                                                    <p>-</p>
+                                                                                                                </div>
+                                                                                                            </section>
+                                                                                                            <section class="toggle">
+                                                                                                                <label>[ - ] Rehabilitasi Saluran Irigasi Kel. Bangsal</label>
+                                                                                                                <div class="toggle-content">
+                                                                                                                    <p>-</p>
+                                                                                                                </div>
+                                                                                                            </section>
+                                                                                                            <section class="toggle">
+                                                                                                                <label>[ - ] Rehabilitasi Saluran Irigasi Kel. Burengan</label>
+                                                                                                                <div class="toggle-content">
+                                                                                                                    <p>-</p>
+
+                                                                                                                </div>
+                                                                                                            </section>
+                                                                                                        </div>
+                                                                                                    </div>
+
+                                                                                                </div>
+                                                                                            </section>
+
+                                                                                        </div>
+                                                                                    </section>
+                                                                                </div>
+                                                                            </div>
+
+                                                                        </div>
+                                                                    </section>
+
+                                                                </div>
+                                                            </section>
+                                                            <section class="toggle">
+                                                                <label>Pembangunan Tanggul Sungai</label>
+                                                                <div class="toggle-content">
+                                                                    <p>Kode Rekening : 1.03.01.2.01.0001</p>
+                                                                </div>
+                                                            </section>
+                                                            <section class="toggle">
+                                                                <label>Rehabilitasi Tanggul Sungai</label>
+                                                                <div class="toggle-content">
+                                                                    <p>Kode Rekening : 1.03.01.2.01.0001</p>
+                                                                </div>
+                                                            </section>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </section>
+
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </div>
+            </section>
+            <section class="toggle">
+                <label>PROGRAM PENGELOLAAN SUMBER DAYA AIR (SDA)</label>
+                <div class="toggle-content">
+                    <p>Kode Rekening : 1.03.02</p>
+                </div>
+            </section>
+            <section class="toggle">
+                <label>PROGRAM PENGELOLAAN DAN PENGEMBANGAN SISTEM </label>
+                <div class="toggle-content">
+                    <p>Kode Rekening : 1.03.06</p>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- 
 <div class="row">
     <div class="col">
         <section class="card card-primary">
             <header class="card-header">
-                <div class="card-actions">
-                    <a href="#" class="card-action card-action-toggle" data-card-toggle></a>
-                    <a href="#" class="card-action card-action-dismiss" data-card-dismiss></a>
-                </div>
 
-                <h2 class="card-title">DAU</h2>
+                <h2 class="card-title"></h2>
             </header>
             <div class="card-body">
 
@@ -198,7 +344,7 @@
                         </tr>
                         <tr>
                             <td>2</td>
-                            <td>-- 1.03.02.2.01</td>
+                            <td>1.03.02.2.01</td>
                             <td>Pengelolaan SDA dan Bangunan Pengaman Pantai pada Wilayah Sungai (WS) dalam 1 (Satu) Daerah Kabupaten/Kota</td>
                             <td>6.000.000.000</td>
                             <td>1.000.000.000</td>
@@ -209,7 +355,7 @@
                         </tr>
                         <tr>
                             <td>3</td>
-                            <td>-- 1.03.02.2.01.0115</td>
+                            <td>1.03.02.2.01.0115</td>
                             <td>Pembangunan Tanggul Sungai</td>
                             <td>6.000.000.000</td>
                             <td>1.000.000.000</td>
@@ -220,7 +366,7 @@
                         </tr>
                         <tr>
                             <td>4</td>
-                            <td>---- 5.1.02.05.01.0005</td>
+                            <td>5.1.02.05.01.0005</td>
                             <td>Belanja Modal Alat Kantor Lainnya</td>
                             <td>6.000.000.000</td>
                             <td>1.000.000.000</td>
@@ -231,7 +377,7 @@
                         </tr>
                         <tr>
                             <td>5</td>
-                            <td>-- 1.03.02.2.01.0115</td>
+                            <td>1.03.02.2.01.0115</td>
                             <td>Pembangunan Tanggul Sungai</td>
                             <td>6.000.000.000</td>
                             <td>1.000.000.000</td>
@@ -242,7 +388,7 @@
                         </tr>
                         <tr>
                             <td>6</td>
-                            <td>---- 5.2.04.02.04.0005</td>
+                            <td>5.2.04.02.04.0005</td>
                             <td>Belanja Modal Bangunan Pengaman Pengamanan Sungai/Pantai</td>
                             <td>6.000.000.000</td>
                             <td>1.000.000.000</td>
@@ -257,4 +403,5 @@
             </div>
         </section>
     </div>
-</div>
+</div> 
+-->

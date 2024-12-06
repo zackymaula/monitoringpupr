@@ -17,16 +17,16 @@
 
 					<ul class="nav nav-main">
 
-						<h4>- Kadin</h4>
+						<!-- <h4>- Kadin</h4> -->
 
 						<li>
 							<a class="nav-link" href="<?= base_url('beranda') ?>">
 								<i class="bx bx-home-alt" aria-hidden="true"></i>
-								<span>Monitoring</span>
+								<span>Dashboard</span>
 							</a>
 						</li>
 
-						<h4>- Sekretariat</h4>
+						<!-- <h4>- Sekretariat</h4> -->
 
 						<li class="nav-parent">
 							<a class="nav-link" href="#">
@@ -100,13 +100,13 @@
 							</a>
 						</li>
 
-						<h4>- Bidang</h4>
+						<!-- <h4>- Bidang</h4>
 						<li>
 							<a class="nav-link" href="#">
 								<i class="bx bx-collection" aria-hidden="true"></i>
 								<span>Data Kontrak</span>
 							</a>
-						</li>
+						</li> -->
 
 					</ul>
 				</nav>

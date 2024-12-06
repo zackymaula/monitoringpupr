@@ -6,7 +6,7 @@ class Beranda extends CI_Controller
 
     public function index()
     {
-        $data['title'] = 'Monitoring';
+        $data['title'] = 'Dashboard';
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);

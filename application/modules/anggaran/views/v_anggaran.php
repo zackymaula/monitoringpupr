@@ -146,7 +146,7 @@
                                         <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Sub Belanja</b></label>
                                         <div class="col-lg-6">
                                             <select id="5" name="5" data-plugin-selectTwo class="form-control populate">
-                                                <option value="">Pilih Sub Program</option>
+                                                <option value="">Pilih Sub Belanja</option>
                                                 <optgroup label="Sekretariat">
                                                     <option value="1">1</option>
                                                     <option value="2">2</option>
@@ -172,7 +172,7 @@
                                         <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Sub Sub Belanja</b></label>
                                         <div class="col-lg-6">
                                             <select id="6" name="6" data-plugin-selectTwo class="form-control populate">
-                                                <option value="">Pilih Sub Sub Program</option>
+                                                <option value="">Pilih Sub Sub Belanja</option>
                                                 <optgroup label="Sekretariat">
                                                     <option value="1">1</option>
                                                     <option value="2">2</option>

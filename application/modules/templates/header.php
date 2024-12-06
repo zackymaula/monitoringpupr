@@ -47,6 +47,7 @@ if ($_SESSION['user'] == '') {
 	<link rel="stylesheet" href="<?= base_url('assets/template') ?>/vendor/summernote/summernote-bs4.css" />
 	<link rel="stylesheet" href="<?= base_url('assets/template') ?>/vendor/pnotify/pnotify.custom.css" />
 	<link rel="stylesheet" href="<?= base_url('assets/template') ?>/vendor/datatables/media/css/dataTables.bootstrap5.css" />
+	<link rel="stylesheet" href="<?= base_url('assets/template') ?>/vendor/jstree/themes/default/style.css" />
 
 
 	<!-- Theme CSS -->

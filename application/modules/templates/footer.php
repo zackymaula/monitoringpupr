@@ -44,6 +44,7 @@
 		<script src="<?= base_url('assets/template') ?>/vendor/jquery-appear/jquery.appear.js"></script>
 		<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
 		<script src="<?= base_url('assets/template') ?>/vendor/gmaps/gmaps.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/jstree/jstree.js"></script>
 
 
 		<!-- Specific Page Vendor -->
@@ -67,6 +68,7 @@
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.datatables.tabletools.js"></script>
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.timeline.js"></script>
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.advanced.form.js"></script>
+		<script src="<?= base_url('assets/template') ?>/js/examples/examples.treeview.js"></script>
 
 		</body>
 
