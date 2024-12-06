@@ -22,14 +22,17 @@ DROP TABLE IF EXISTS `anggaran`;
 
 CREATE TABLE `anggaran` (
   `id_anggaran` int(10) NOT NULL AUTO_INCREMENT,
+  `id_bidang` int(10) DEFAULT NULL,
   `id_rekening_program` int(10) DEFAULT NULL,
   `id_rekening_kegiatan` int(10) DEFAULT NULL,
-  `id_rekening_sub_kegiatan` int(10) DEFAULT NULL,
+  `id_rekening_kegiatan_sub` int(10) DEFAULT NULL,
   `id_rekening_belanja` int(10) DEFAULT NULL,
-  `id_rekening_sub_belanja` int(10) DEFAULT NULL,
-  `id_rekening_sub_sub_belanja` int(10) DEFAULT NULL,
-  `anggaran` int(20) DEFAULT NULL,
+  `id_rekening_belanja_sub` int(10) DEFAULT NULL,
+  `id_rekening_belanja_sub_rincian` int(10) DEFAULT NULL,
+  `spesifikasi` text DEFAULT NULL,
+  `nominal_anggaran` int(20) DEFAULT NULL,
   `tahun` int(5) DEFAULT NULL,
+  `datetime` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id_anggaran`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -73,23 +76,36 @@ DROP TABLE IF EXISTS `realisasi`;
 CREATE TABLE `realisasi` (
   `id_realisasi` int(10) NOT NULL AUTO_INCREMENT,
   `id_anggaran` int(10) NOT NULL,
-  `bulan_1` int(20) DEFAULT NULL,
-  `bulan_2` int(20) DEFAULT NULL,
-  `bulan_3` int(20) DEFAULT NULL,
-  `bulan_4` int(20) DEFAULT NULL,
-  `bulan_5` int(20) DEFAULT NULL,
-  `bulan_6` int(20) DEFAULT NULL,
-  `bulan_7` int(20) DEFAULT NULL,
-  `bulan_8` int(20) DEFAULT NULL,
-  `bulan_9` int(20) DEFAULT NULL,
-  `bulan_10` int(20) DEFAULT NULL,
-  `bulan_11` int(20) DEFAULT NULL,
+  `bulan_1` int(10) DEFAULT NULL,
+  `bulan_2` int(10) DEFAULT NULL,
+  `bulan_3` int(10) DEFAULT NULL,
+  `bulan_4` int(10) DEFAULT NULL,
+  `bulan_5` int(10) DEFAULT NULL,
+  `bulan_6` int(10) DEFAULT NULL,
+  `bulan_7` int(10) DEFAULT NULL,
+  `bulan_8` int(10) DEFAULT NULL,
+  `bulan_9` int(10) DEFAULT NULL,
+  `bulan_10` int(10) DEFAULT NULL,
+  `bulan_11` int(10) DEFAULT NULL,
   `bulan_12` int(20) DEFAULT NULL,
-  `tahun` int(5) DEFAULT NULL,
   PRIMARY KEY (`id_realisasi`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `realisasi` */
+
+/*Table structure for table `realisasi_rincian` */
+
+DROP TABLE IF EXISTS `realisasi_rincian`;
+
+CREATE TABLE `realisasi_rincian` (
+  `id_realisasi_rincian` int(10) NOT NULL AUTO_INCREMENT,
+  `rincian` text DEFAULT NULL,
+  `nominal_realisasi` int(20) DEFAULT NULL,
+  `datetime` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id_realisasi_rincian`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+/*Data for the table `realisasi_rincian` */
 
 /*Table structure for table `rekening_belanja` */
 
@@ -104,6 +120,30 @@ CREATE TABLE `rekening_belanja` (
 
 /*Data for the table `rekening_belanja` */
 
+/*Table structure for table `rekening_belanja_sub` */
+
+DROP TABLE IF EXISTS `rekening_belanja_sub`;
+
+CREATE TABLE `rekening_belanja_sub` (
+  `id_rekening_belanja_sub` int(10) NOT NULL AUTO_INCREMENT,
+  `nama_rekening` text NOT NULL,
+  PRIMARY KEY (`id_rekening_belanja_sub`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+/*Data for the table `rekening_belanja_sub` */
+
+/*Table structure for table `rekening_belanja_sub_rincian` */
+
+DROP TABLE IF EXISTS `rekening_belanja_sub_rincian`;
+
+CREATE TABLE `rekening_belanja_sub_rincian` (
+  `id_rekening_belanja_sub_rincian` int(10) NOT NULL AUTO_INCREMENT,
+  `nama_rekening` text DEFAULT NULL,
+  PRIMARY KEY (`id_rekening_belanja_sub_rincian`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+/*Data for the table `rekening_belanja_sub_rincian` */
+
 /*Table structure for table `rekening_kegiatan` */
 
 DROP TABLE IF EXISTS `rekening_kegiatan`;
@@ -117,6 +157,19 @@ CREATE TABLE `rekening_kegiatan` (
 
 /*Data for the table `rekening_kegiatan` */
 
+/*Table structure for table `rekening_kegiatan_sub` */
+
+DROP TABLE IF EXISTS `rekening_kegiatan_sub`;
+
+CREATE TABLE `rekening_kegiatan_sub` (
+  `id_rekening_kegiatan_sub` int(10) NOT NULL AUTO_INCREMENT,
+  `nomor_rekening` char(50) NOT NULL,
+  `nama_rekening` text DEFAULT NULL,
+  PRIMARY KEY (`id_rekening_kegiatan_sub`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+/*Data for the table `rekening_kegiatan_sub` */
+
 /*Table structure for table `rekening_program` */
 
 DROP TABLE IF EXISTS `rekening_program`;
@@ -129,43 +182,6 @@ CREATE TABLE `rekening_program` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `rekening_program` */
-
-/*Table structure for table `rekening_sub_belanja` */
-
-DROP TABLE IF EXISTS `rekening_sub_belanja`;
-
-CREATE TABLE `rekening_sub_belanja` (
-  `id_rekening_sub_belanja` int(10) NOT NULL AUTO_INCREMENT,
-  `nama_rekening` text NOT NULL,
-  PRIMARY KEY (`id_rekening_sub_belanja`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-/*Data for the table `rekening_sub_belanja` */
-
-/*Table structure for table `rekening_sub_kegiatan` */
-
-DROP TABLE IF EXISTS `rekening_sub_kegiatan`;
-
-CREATE TABLE `rekening_sub_kegiatan` (
-  `id_rekening_sub_kegiatan` int(10) NOT NULL AUTO_INCREMENT,
-  `nomor_rekening` char(50) NOT NULL,
-  `nama_rekening` text DEFAULT NULL,
-  PRIMARY KEY (`id_rekening_sub_kegiatan`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-/*Data for the table `rekening_sub_kegiatan` */
-
-/*Table structure for table `rekening_sub_sub_belanja` */
-
-DROP TABLE IF EXISTS `rekening_sub_sub_belanja`;
-
-CREATE TABLE `rekening_sub_sub_belanja` (
-  `id_rekening_sub_sub_belanja` int(10) NOT NULL AUTO_INCREMENT,
-  `nama_rekening` text DEFAULT NULL,
-  PRIMARY KEY (`id_rekening_sub_sub_belanja`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-/*Data for the table `rekening_sub_sub_belanja` */
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
