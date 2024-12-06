@@ -1,36 +1,36 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class Rekening_Belanja_Modal extends CI_Controller
+class Rekening_Belanja extends CI_Controller
 {
 
     public function index()
     {
-        $data['title'] = 'Rekening Belanja Modal';
+        $data['title'] = 'Rekening Belanja';
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
-        $this->load->view('v_rekening_belanja_modal');
+        $this->load->view('v_rekening_belanja');
         $this->load->view('../../templates/footer');
     }
 
     public function sub()
     {
-        $data['title'] = 'Rekening Belanja Modal - Sub';
+        $data['title'] = 'Sub Belanja';
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
-        $this->load->view('v_rekening_belanja_modal_sub');
+        $this->load->view('v_rekening_belanja_sub');
         $this->load->view('../../templates/footer');
     }
 
-    public function sub_sub()
+    public function sub_rincian()
     {
-        $data['title'] = 'Rekening Belanja Modal - Sub Sub';
+        $data['title'] = 'Sub Belanja Rincian';
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
-        $this->load->view('v_rekening_belanja_modal_sub_sub');
+        $this->load->view('v_rekening_belanja_sub_rincian');
         $this->load->view('../../templates/footer');
     }
 }

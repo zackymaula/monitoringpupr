@@ -8,14 +8,14 @@
                 <div class="card-body">
 
                     <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Kode Rekening Belanja Operasional</b> <span class="required">*</span></label>
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Kode <?= $title ?></b> <span class="required">*</span></label>
                         <div class="col-sm-6">
                             <input type="text" name="rekening" class="form-control" required autofocus>
                         </div>
                     </div>
 
                     <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2" for="textareaAutosize"><b>Nama Belanja Operasional</b> <span class="required">*</span></label>
+                        <label class="col-sm-3 control-label text-sm-end pt-2" for="textareaAutosize"><b>Nama <?= $title ?></b> <span class="required">*</span></label>
                         <div class="col-sm-6">
                             <textarea class="form-control" rows="3" id="textareaAutosize" data-plugin-textarea-autosize required></textarea>
                         </div>

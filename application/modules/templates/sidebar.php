@@ -31,7 +31,7 @@
 						<li class="nav-parent">
 							<a class="nav-link" href="#">
 								<i class="bx bx-collection" aria-hidden="true"></i>
-								<span>Input PAGU</span>
+								<span>Input Rekening & Kegiatan</span>
 							</a>
 							<ul class="nav nav-children">
 								<li class="nav-parent">
@@ -54,29 +54,30 @@
 												Rekening Sub Kegiatan
 											</a>
 										</li>
-										<li>
-											<a href="<?php echo base_url('kegiatan/rekening_belanja_operasional') ?>">
+										<!-- <li>
+											<a href="<?php //echo base_url('kegiatan/rekening_belanja_operasional') 
+														?>">
 												Rekening Belanja Operasional
 											</a>
-										</li>
+										</li> -->
 										<li class="nav-parent">
 											<a class="nav-link" href="#">
-												Rekening Belanja Modal
+												Rekening Belanja
 											</a>
 											<ul class="nav nav-children">
 												<li>
-													<a href="<?php echo base_url('kegiatan/rekening_belanja_modal') ?>">
+													<a href="<?php echo base_url('kegiatan/rekening_belanja') ?>">
 														Rekening Belanja
 													</a>
 												</li>
 												<li>
-													<a href="<?php echo base_url('kegiatan/rekening_belanja_modal/sub') ?>">
-														Sub Belanja Modal
+													<a href="<?php echo base_url('kegiatan/rekening_belanja/sub') ?>">
+														Sub Belanja
 													</a>
 												</li>
 												<li>
-													<a href="<?php echo base_url('kegiatan/rekening_belanja_modal/sub_sub') ?>">
-														Sub Sub Belanja Modal
+													<a href="<?php echo base_url('kegiatan/rekening_belanja/sub_rincian') ?>">
+														Sub Belanja Rincian
 													</a>
 												</li>
 											</ul>
@@ -85,8 +86,6 @@
 								</li>
 								<li>
 									<a class="nav-link" href="<?= base_url('anggaran') ?>">
-										<!-- <i class="bx bx-collection" aria-hidden="true"></i>
-										<span>Anggaran</span> -->
 										Input Anggaran
 									</a>
 								</li>
@@ -94,7 +93,8 @@
 						</li>
 
 						<li>
-							<a class="nav-link" href="<?= base_url('realisasi') ?>">
+							<!-- <a class="nav-link" href="<?= base_url('realisasi') ?>"> -->
+							<a class="nav-link" href="#">
 								<i class="bx bx-collection" aria-hidden="true"></i>
 								<span>Input Realisasi</span>
 							</a>
