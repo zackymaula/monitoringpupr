@@ -54,12 +54,6 @@
 												Rekening Sub Kegiatan
 											</a>
 										</li>
-										<!-- <li>
-											<a href="<?php //echo base_url('kegiatan/rekening_belanja_operasional') 
-														?>">
-												Rekening Belanja Operasional
-											</a>
-										</li> -->
 										<li class="nav-parent">
 											<a class="nav-link" href="#">
 												Rekening Belanja

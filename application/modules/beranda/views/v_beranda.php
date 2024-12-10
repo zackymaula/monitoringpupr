@@ -36,7 +36,7 @@
                     </div>
                     <div class="widget-summary-col">
                         <div class="summary">
-                            <h4 class="title">PAGU</h4>
+                            <h4 class="title">ANGGARAN</h4>
                             <div class="info">
                                 <strong class="amount">135.123.273.151</strong>
                                 <span class="text-primary">
@@ -115,8 +115,7 @@
     <div class="col-lg-12">
         <h4 class="font-weight-bold text-dark">BELANJA</h4>
         <div class="toggle toggle-primary" data-plugin-toggle>
-            <!-- <section class="toggle active"> -->
-            <section class="toggle">
+            <!-- <section class="toggle">
                 <label>PROGRAM PENUNJANG URUSAN PEMERINTAHAN DAERAH KABUPATEN/KOTA</label>
                 <div class="toggle-content">
                     <p>Kode Rekening : 1.03.01</p>
@@ -242,19 +241,92 @@
                     </section>
 
                 </div>
-            </section>
-            <section class="toggle">
-                <label>PROGRAM PENGELOLAAN SUMBER DAYA AIR (SDA)</label>
-                <div class="toggle-content">
-                    <p>Kode Rekening : 1.03.02</p>
-                </div>
-            </section>
-            <section class="toggle">
+            </section> -->
+
+            <!-- <?php foreach ($rekening_program as $key_rp) : ?>
+
+                <section class="toggle">
+                    <label><?= $key_rp->kode_rekening ?> - <?= $key_rp->nama_rekening ?></label>
+                    <div class="toggle-content">
+                        <p>Kode Rekening : <?= $key_rp->kode_rekening ?></p>
+
+                        <section class="card mb-12">
+                            <div class="card-body">
+
+                                <div class="col-lg-12">
+                                    <div class="toggle toggle-secondary" data-plugin-toggle2>
+
+                                        <?php foreach ($rekening_kegiatan as $key_rk) :
+
+                                            if ($key_rk->id_rekening_kegiatan == $key_rp->id_rekening_program) { ?>
+
+                                                <section class="toggle">
+                                                    <label><?= $key_rk->id_rekening_kegiatan ?> - <?= $key_rk->spesifikasi ?></label>
+                                                    <div class="toggle-content">
+                                                        <p>Kode Rekening : 1.03.06</p>
+                                                    </div>
+                                                </section>
+                                            <?php } ?>
+
+                                        <?php endforeach ?>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </section>
+
+                    </div>
+                </section>
+
+            <?php endforeach ?> -->
+
+            <!-- <section class="toggle">
                 <label>PROGRAM PENGELOLAAN DAN PENGEMBANGAN SISTEM </label>
                 <div class="toggle-content">
                     <p>Kode Rekening : 1.03.06</p>
                 </div>
-            </section>
+            </section> -->
+
+
+            <?php foreach ($bidang as $key_bidang) : ?>
+
+                <section class="toggle">
+                    <label><?= $key_bidang->nama_bidang ?></label>
+                    <div class="toggle-content">
+                        <p>Bidang : <?= $key_bidang->nama_bidang ?></p>
+
+                        <section class="card mb-12">
+                            <div class="card-body">
+
+                                <div class="col-lg-12">
+                                    <div class="toggle toggle-secondary">
+
+                                        <?php foreach ($rekening_program as $key_rekening_program) :
+
+                                            if ($key_bidang->id_bidang == $key_rekening_program->id_bidang) { ?>
+
+                                                <section class="toggle">
+                                                    <label><?= $key_rekening_program->kode_rekening ?> - <?= $key_rekening_program->nama_rekening ?></label>
+                                                    <div class="toggle-content">
+                                                        <p>Kode Rekening : <?= $key_rekening_program->kode_rekening ?></p>
+                                                    </div>
+                                                </section>
+                                            <?php } ?>
+
+                                        <?php endforeach ?>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </section>
+
+                    </div>
+                </section>
+
+            <?php endforeach ?>
+
         </div>
     </div>
 </div>
