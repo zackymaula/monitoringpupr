@@ -114,193 +114,51 @@
 
     <div class="col-lg-12">
         <h4 class="font-weight-bold text-dark">BELANJA</h4>
+
+        <!-- BIDANG -->
         <div class="toggle toggle-primary" data-plugin-toggle>
-            <!-- <section class="toggle">
-                <label>PROGRAM PENUNJANG URUSAN PEMERINTAHAN DAERAH KABUPATEN/KOTA</label>
-                <div class="toggle-content">
-                    <p>Kode Rekening : 1.03.01</p>
-
-                    <section class="card mb-12">
-                        <div class="card-body">
-
-                            <div class="col-lg-12">
-                                <div class="toggle toggle-secondary" data-plugin-toggle2>
-                                    <section class="toggle">
-                                        <label>Perencanaan, Penganggaran, dan Evaluasi Kinerja Perangkat Daerah</label>
-                                        <div class="toggle-content">
-                                            <p>Kode Rekening : 1.03.01.2.01</p>
-                                        </div>
-                                    </section>
-                                    <section class="toggle">
-                                        <label>Pengelolaan SDA dan Bangunan Pengaman Pantai pada Wilayah </label>
-                                        <div class="toggle-content">
-                                            <p>Kode Rekening : 1.03.01.2.02</p>
-                                        </div>
-                                    </section>
-                                    <section class="toggle">
-                                        <label>Pengembangan dan Pengelolaan Sistem Irigasi Primer dan Sekunder pada Daerah Irigasi yang Luasnya di Bawah 1000 Ha dalam 1 (Satu) Daerah Kabupaten/Kota</label>
-                                        <div class="toggle-content">
-                                            <p>Kode Rekening : 1.03.01.2.03</p>
-
-                                            <section class="card mb-12">
-                                                <div class="card-body">
-
-                                                    <div class="col-lg-12">
-                                                        <div class="toggle toggle-tertiary" data-plugin-toggle3>
-                                                            <section class="toggle">
-                                                                <label>Operasi dan Pemeliharaan Sungai</label>
-                                                                <div class="toggle-content">
-                                                                    <p>Kode Rekening : 1.03.01.2.01.0001</p>
-
-                                                                    <section class="card mb-12">
-                                                                        <div class="card-body">
-
-                                                                            <div class="col-lg-12">
-                                                                                <div class="toggle toggle-quaternary" data-plugin-toggle4>
-                                                                                    <section class="toggle">
-                                                                                        <label>Belanja Modal Bangunan Pengaman Pengamanan Sungai/Pantai</label>
-                                                                                        <div class="toggle-content">
-                                                                                            <p>Kode Rekening : 5.1.02.01.01.0024</p>
-                                                                                        </div>
-                                                                                    </section>
-                                                                                    <section class="toggle">
-                                                                                        <label>Belanja Modal Bangunan Pengaman Irigasi</label>
-                                                                                        <div class="toggle-content">
-                                                                                            <p>Kode Rekening : 5.1.02.01.01.0024</p>
-                                                                                        </div>
-                                                                                    </section>
-                                                                                    <section class="toggle">
-                                                                                        <label>Belanja Modal Bangunan Pengaman Irigasi</label>
-                                                                                        <div class="toggle-content">
-                                                                                            <p>Kode Rekening : 5.1.02.01.01.0024</p>
-
-                                                                                            <section class="card mb-12">
-                                                                                                <div class="card-body">
-
-                                                                                                    <div class="col-lg-12">
-                                                                                                        <div class="toggle toggle-quaternary" data-plugin-toggle4>
-                                                                                                            <section class="toggle">
-                                                                                                                <label>[ - ] Rehabilitasi Saluran Irigasi Betet - Pakunden</label>
-                                                                                                                <div class="toggle-content">
-                                                                                                                    <p>-</p>
-                                                                                                                </div>
-                                                                                                            </section>
-                                                                                                            <section class="toggle">
-                                                                                                                <label>[ - ] Rehabilitasi Saluran Irigasi Kel. Bangsal</label>
-                                                                                                                <div class="toggle-content">
-                                                                                                                    <p>-</p>
-                                                                                                                </div>
-                                                                                                            </section>
-                                                                                                            <section class="toggle">
-                                                                                                                <label>[ - ] Rehabilitasi Saluran Irigasi Kel. Burengan</label>
-                                                                                                                <div class="toggle-content">
-                                                                                                                    <p>-</p>
-
-                                                                                                                </div>
-                                                                                                            </section>
-                                                                                                        </div>
-                                                                                                    </div>
-
-                                                                                                </div>
-                                                                                            </section>
-
-                                                                                        </div>
-                                                                                    </section>
-                                                                                </div>
-                                                                            </div>
-
-                                                                        </div>
-                                                                    </section>
-
-                                                                </div>
-                                                            </section>
-                                                            <section class="toggle">
-                                                                <label>Pembangunan Tanggul Sungai</label>
-                                                                <div class="toggle-content">
-                                                                    <p>Kode Rekening : 1.03.01.2.01.0001</p>
-                                                                </div>
-                                                            </section>
-                                                            <section class="toggle">
-                                                                <label>Rehabilitasi Tanggul Sungai</label>
-                                                                <div class="toggle-content">
-                                                                    <p>Kode Rekening : 1.03.01.2.01.0001</p>
-                                                                </div>
-                                                            </section>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-                                            </section>
-
-                                        </div>
-                                    </section>
-                                </div>
-                            </div>
-
-                        </div>
-                    </section>
-
-                </div>
-            </section> -->
-
-            <!-- <?php foreach ($rekening_program as $key_rp) : ?>
-
-                <section class="toggle">
-                    <label><?= $key_rp->kode_rekening ?> - <?= $key_rp->nama_rekening ?></label>
-                    <div class="toggle-content">
-                        <p>Kode Rekening : <?= $key_rp->kode_rekening ?></p>
-
-                        <section class="card mb-12">
-                            <div class="card-body">
-
-                                <div class="col-lg-12">
-                                    <div class="toggle toggle-secondary" data-plugin-toggle2>
-
-                                        <?php foreach ($rekening_kegiatan as $key_rk) :
-
-                                            if ($key_rk->id_rekening_kegiatan == $key_rp->id_rekening_program) { ?>
-
-                                                <section class="toggle">
-                                                    <label><?= $key_rk->id_rekening_kegiatan ?> - <?= $key_rk->spesifikasi ?></label>
-                                                    <div class="toggle-content">
-                                                        <p>Kode Rekening : 1.03.06</p>
-                                                    </div>
-                                                </section>
-                                            <?php } ?>
-
-                                        <?php endforeach ?>
-
-                                    </div>
-                                </div>
-
-                            </div>
-                        </section>
-
-                    </div>
-                </section>
-
-            <?php endforeach ?> -->
-
-            <!-- <section class="toggle">
-                <label>PROGRAM PENGELOLAAN DAN PENGEMBANGAN SISTEM </label>
-                <div class="toggle-content">
-                    <p>Kode Rekening : 1.03.06</p>
-                </div>
-            </section> -->
-
 
             <?php foreach ($bidang as $key_bidang) : ?>
 
                 <section class="toggle">
                     <label><?= $key_bidang->nama_bidang ?></label>
                     <div class="toggle-content">
-                        <p>Bidang : <?= $key_bidang->nama_bidang ?></p>
 
-                        <section class="card mb-12">
+                        <!-- CONTENT -->
+
+                        <table class="table table-responsive-md table-striped mb-0">
+                            <tbody>
+                                <tr>
+                                    <td style="width:40%">
+                                        <b><?= $key_bidang->nama_bidang ?></b>
+                                        <p><span class="badge badge-success">BIDANG</span><i></i></p>
+                                    </td>
+                                    <td style="width:20%">
+                                        <b>1.000.000.000</b>
+                                        <p><i>Anggaran</i></p>
+                                    </td>
+                                    <td style="width:20%">
+                                        <b>700.000.000</b>
+                                        <p><i>Realisasi</i></p>
+                                    </td>
+                                    <td style="width:20%">
+                                        <div class="progress progress-xl m-2">
+                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 70%;">
+                                                70%
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+                        <!-- REKENING PROGRAM -->
+                        <section class="card card-featured card-featured-primary mb-12">
                             <div class="card-body">
 
                                 <div class="col-lg-12">
-                                    <div class="toggle toggle-secondary">
+                                    <div class="toggle toggle-quaternary">
 
                                         <?php foreach ($rekening_program as $key_rekening_program) :
 
@@ -309,7 +167,344 @@
                                                 <section class="toggle">
                                                     <label><?= $key_rekening_program->kode_rekening ?> - <?= $key_rekening_program->nama_rekening ?></label>
                                                     <div class="toggle-content">
-                                                        <p>Kode Rekening : <?= $key_rekening_program->kode_rekening ?></p>
+
+                                                        <!-- CONTENT -->
+
+                                                        <table class="table table-responsive-md table-striped mb-0">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td style="width:40%">
+                                                                        <b><?= $key_rekening_program->nama_rekening ?></b>
+                                                                        <p><span class="badge badge-success">PROGRAM</span><i> Kode : <?= $key_rekening_program->kode_rekening ?></i></p>
+                                                                    </td>
+                                                                    <td style="width:20%">
+                                                                        <b>1.000.000.000</b>
+                                                                        <p><i>Anggaran</i></p>
+                                                                    </td>
+                                                                    <td style="width:20%">
+                                                                        <b>700.000.000</b>
+                                                                        <p><i>Realisasi</i></p>
+                                                                    </td>
+                                                                    <td style="width:20%">
+                                                                        <div class="progress progress-xl m-2">
+                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 70%;">
+                                                                                70%
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+
+
+                                                        <!-- REKENING KEGIATAN -->
+
+                                                        <section class="card card-featured card-featured-success mb-12">
+                                                            <div class="card-body">
+
+                                                                <div class="col-lg-12">
+                                                                    <div class="toggle toggle-quaternary">
+
+                                                                        <?php foreach ($rekening_kegiatan as $key_rekening_kegiatan) :
+
+                                                                            if ($key_rekening_program->id_rekening_program == $key_rekening_kegiatan->id_rekening_program) { ?>
+
+                                                                                <section class="toggle">
+                                                                                    <label><?= $key_rekening_kegiatan->kode_rekening ?> - <?= $key_rekening_kegiatan->nama_rekening ?></label>
+                                                                                    <div class="toggle-content">
+
+                                                                                        <!-- CONTENT -->
+
+                                                                                        <table class="table table-responsive-md table-striped mb-0">
+                                                                                            <tbody>
+                                                                                                <tr>
+                                                                                                    <td style="width:40%">
+                                                                                                        <b><?= $key_rekening_kegiatan->nama_rekening ?></b>
+                                                                                                        <p><span class="badge badge-success">KEGIATAN</span><i> Kode : <?= $key_rekening_kegiatan->kode_rekening ?></i></p>
+                                                                                                    </td>
+                                                                                                    <td style="width:20%">
+                                                                                                        <b>1.000.000.000</b>
+                                                                                                        <p><i>Anggaran</i></p>
+                                                                                                    </td>
+                                                                                                    <td style="width:20%">
+                                                                                                        <b>700.000.000</b>
+                                                                                                        <p><i>Realisasi</i></p>
+                                                                                                    </td>
+                                                                                                    <td style="width:20%">
+                                                                                                        <div class="progress progress-xl m-2">
+                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 70%;">
+                                                                                                                70%
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                    </td>
+                                                                                                </tr>
+                                                                                            </tbody>
+                                                                                        </table>
+
+
+                                                                                        <!-- REKENING KEGIATAN SUB -->
+
+                                                                                        <section class="card card-featured card-featured-warning mb-12">
+                                                                                            <div class="card-body">
+
+                                                                                                <div class="col-lg-12">
+                                                                                                    <div class="toggle toggle-quaternary">
+
+                                                                                                        <?php foreach ($rekening_kegiatan_sub as $key_rekening_kegiatan_sub) :
+
+                                                                                                            if ($key_rekening_kegiatan->id_rekening_kegiatan == $key_rekening_kegiatan_sub->id_rekening_kegiatan) { ?>
+
+                                                                                                                <section class="toggle">
+                                                                                                                    <label><?= $key_rekening_kegiatan_sub->kode_rekening ?> - <?= $key_rekening_kegiatan_sub->nama_rekening ?></label>
+                                                                                                                    <div class="toggle-content">
+
+                                                                                                                        <!-- CONTENT -->
+
+                                                                                                                        <table class="table table-responsive-md table-striped mb-0">
+                                                                                                                            <tbody>
+                                                                                                                                <tr>
+                                                                                                                                    <td style="width:40%">
+                                                                                                                                        <b><?= $key_rekening_kegiatan_sub->nama_rekening ?></b>
+                                                                                                                                        <p><span class="badge badge-success">SUB KEGIATAN</span><i> Kode : <?= $key_rekening_kegiatan_sub->kode_rekening ?></i></p>
+                                                                                                                                    </td>
+                                                                                                                                    <td style="width:20%">
+                                                                                                                                        <b>1.000.000.000</b>
+                                                                                                                                        <p><i>Anggaran</i></p>
+                                                                                                                                    </td>
+                                                                                                                                    <td style="width:20%">
+                                                                                                                                        <b>700.000.000</b>
+                                                                                                                                        <p><i>Realisasi</i></p>
+                                                                                                                                    </td>
+                                                                                                                                    <td style="width:20%">
+                                                                                                                                        <div class="progress progress-xl m-2">
+                                                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 70%;">
+                                                                                                                                                70%
+                                                                                                                                            </div>
+                                                                                                                                        </div>
+                                                                                                                                    </td>
+                                                                                                                                </tr>
+                                                                                                                            </tbody>
+                                                                                                                        </table>
+
+
+                                                                                                                        <!-- REKENING BELANJA -->
+
+                                                                                                                        <section class="card card-featured card-featured-danger mb-12">
+                                                                                                                            <div class="card-body">
+
+                                                                                                                                <div class="col-lg-12">
+                                                                                                                                    <div class="toggle toggle-primary toggle-sm">
+
+                                                                                                                                        <?php
+                                                                                                                                        $key_rekening_belanja_index = 0;
+                                                                                                                                        foreach ($rekening_belanja as $key_rekening_belanja) :
+
+                                                                                                                                            if ($key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja->id_rekening_kegiatan_sub && $key_rekening_belanja_index != $key_rekening_belanja->id_rekening_belanja) {
+
+                                                                                                                                                $key_rekening_belanja_index = $key_rekening_belanja->id_rekening_belanja; ?>
+
+                                                                                                                                                <section class="toggle">
+                                                                                                                                                    <label><?= $key_rekening_belanja->kode_rekening ?> - <?= $key_rekening_belanja->nama_rekening ?></label>
+                                                                                                                                                    <div class="toggle-content">
+
+                                                                                                                                                        <!-- CONTENT -->
+
+                                                                                                                                                        <table class="table table-responsive-md table-striped mb-0">
+                                                                                                                                                            <tbody>
+                                                                                                                                                                <tr>
+                                                                                                                                                                    <td style="width:40%">
+                                                                                                                                                                        <b><?= $key_rekening_belanja->nama_rekening ?></b>
+                                                                                                                                                                        <p><span class="badge badge-success">BELANJA</span><i> Kode : <?= $key_rekening_belanja->kode_rekening ?></i></p>
+                                                                                                                                                                    </td>
+                                                                                                                                                                    <td style="width:20%">
+                                                                                                                                                                        <b>1.000.000.000</b>
+                                                                                                                                                                        <p><i>Anggaran</i></p>
+                                                                                                                                                                    </td>
+                                                                                                                                                                    <td style="width:20%">
+                                                                                                                                                                        <b>700.000.000</b>
+                                                                                                                                                                        <p><i>Realisasi</i></p>
+                                                                                                                                                                    </td>
+                                                                                                                                                                    <td style="width:20%">
+                                                                                                                                                                        <div class="progress progress-xl m-2">
+                                                                                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 70%;">
+                                                                                                                                                                                70%
+                                                                                                                                                                            </div>
+                                                                                                                                                                        </div>
+                                                                                                                                                                    </td>
+                                                                                                                                                                </tr>
+                                                                                                                                                            </tbody>
+                                                                                                                                                        </table>
+
+                                                                                                                                                        <!-- REKENING SUB BELANJA -->
+
+                                                                                                                                                        <section class="card card-featured card-featured-info mb-12">
+                                                                                                                                                            <div class="card-body">
+
+                                                                                                                                                                <div class="col-lg-12">
+                                                                                                                                                                    <div class="toggle toggle-primary toggle-sm">
+
+                                                                                                                                                                        <?php
+                                                                                                                                                                        $key_rekening_belanja_sub_index = 0;
+                                                                                                                                                                        foreach ($rekening_belanja_sub as $key_rekening_belanja_sub) :
+
+                                                                                                                                                                            if (
+                                                                                                                                                                                $key_rekening_belanja->id_rekening_belanja == $key_rekening_belanja_sub->id_rekening_belanja
+                                                                                                                                                                                && $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja_sub->id_rekening_kegiatan_sub
+                                                                                                                                                                                && $key_rekening_belanja_sub_index != $key_rekening_belanja_sub->id_rekening_belanja_sub
+                                                                                                                                                                            ) {
+
+                                                                                                                                                                                $key_rekening_belanja_sub_index = $key_rekening_belanja_sub->id_rekening_belanja_sub; ?>
+
+                                                                                                                                                                                <section class="toggle">
+                                                                                                                                                                                    <label><?= $key_rekening_belanja_sub->nama_rekening ?></label>
+                                                                                                                                                                                    <div class="toggle-content">
+
+                                                                                                                                                                                        <!-- CONTENT -->
+
+                                                                                                                                                                                        <table class="table table-responsive-md table-striped mb-0">
+                                                                                                                                                                                            <tbody>
+                                                                                                                                                                                                <tr>
+                                                                                                                                                                                                    <td style="width:40%">
+                                                                                                                                                                                                        <b><?= $key_rekening_belanja_sub->nama_rekening ?></b>
+                                                                                                                                                                                                        <p><span class="badge badge-success">SUB BELANJA</span></p>
+                                                                                                                                                                                                    </td>
+                                                                                                                                                                                                    <td style="width:20%">
+                                                                                                                                                                                                        <b>1.000.000.000</b>
+                                                                                                                                                                                                        <p><i>Anggaran</i></p>
+                                                                                                                                                                                                    </td>
+                                                                                                                                                                                                    <td style="width:20%">
+                                                                                                                                                                                                        <b>700.000.000</b>
+                                                                                                                                                                                                        <p><i>Realisasi</i></p>
+                                                                                                                                                                                                    </td>
+                                                                                                                                                                                                    <td style="width:20%">
+                                                                                                                                                                                                        <div class="progress progress-xl m-2">
+                                                                                                                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 70%;">
+                                                                                                                                                                                                                70%
+                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                    </td>
+                                                                                                                                                                                                </tr>
+                                                                                                                                                                                            </tbody>
+                                                                                                                                                                                        </table>
+
+
+                                                                                                                                                                                        <!-- REKENING SUB BELANJA RINCIAN -->
+
+                                                                                                                                                                                        <section class="card card-featured card-featured-dark mb-12">
+                                                                                                                                                                                            <div class="card-body">
+
+                                                                                                                                                                                                <div class="col-lg-12">
+                                                                                                                                                                                                    <div class="toggle toggle-primary toggle-sm">
+
+                                                                                                                                                                                                        <?php
+                                                                                                                                                                                                        //$key_rekening_belanja_sub_rincian_index = 0;
+                                                                                                                                                                                                        foreach ($rekening_belanja_sub_rincian as $key_rekening_belanja_sub_rincian) :
+
+                                                                                                                                                                                                            if (
+                                                                                                                                                                                                                $key_rekening_belanja_sub->id_rekening_belanja_sub == $key_rekening_belanja_sub_rincian->id_rekening_belanja_sub
+                                                                                                                                                                                                                && $key_rekening_belanja->id_rekening_belanja == $key_rekening_belanja_sub_rincian->id_rekening_belanja
+                                                                                                                                                                                                                && $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja_sub_rincian->id_rekening_kegiatan_sub
+                                                                                                                                                                                                                //&& $key_rekening_belanja_sub_rincian_index != $key_rekening_belanja_sub_rincian->id_rekening_belanja_sub_rincian
+                                                                                                                                                                                                            ) {
+                                                                                                                                                                                                                //$key_rekening_belanja_sub_rincian_index = $key_rekening_belanja_sub_rincian->id_rekening_belanja_sub_rincian;
+                                                                                                                                                                                                                //echo $key_rekening_belanja_sub_rincian_index; 
+                                                                                                                                                                                                        ?>
+
+                                                                                                                                                                                                                <section class="toggle">
+                                                                                                                                                                                                                    <label><?= $key_rekening_belanja_sub_rincian->nama_rekening ?></label>
+                                                                                                                                                                                                                    <div class="toggle-content">
+
+                                                                                                                                                                                                                        <!-- CONTENT -->
+
+                                                                                                                                                                                                                        <table class="table table-responsive-md table-striped mb-0">
+                                                                                                                                                                                                                            <tbody>
+                                                                                                                                                                                                                                <tr>
+                                                                                                                                                                                                                                    <td style="width:40%">
+                                                                                                                                                                                                                                        <b><?= $key_rekening_belanja_sub_rincian->nama_rekening ?></b>
+                                                                                                                                                                                                                                        <p><span class="badge badge-success">SUB BELANJA RINCIAN</span><i> Spesifikasi : <?= $key_rekening_belanja_sub_rincian->spesifikasi ?></i></p>
+                                                                                                                                                                                                                                    </td>
+                                                                                                                                                                                                                                    <td style="width:20%">
+                                                                                                                                                                                                                                        <b><?= $key_rekening_belanja_sub_rincian->nominal_anggaran ?></b>
+                                                                                                                                                                                                                                        <p><i>Anggaran</i></p>
+                                                                                                                                                                                                                                    </td>
+                                                                                                                                                                                                                                    <td style="width:20%">
+                                                                                                                                                                                                                                        <b>0</b>
+                                                                                                                                                                                                                                        <p><i>Realisasi</i></p>
+                                                                                                                                                                                                                                    </td>
+                                                                                                                                                                                                                                    <td style="width:20%">
+                                                                                                                                                                                                                                        <div class="progress progress-xl m-2">
+                                                                                                                                                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 10%;">
+                                                                                                                                                                                                                                                10%
+                                                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                                    </td>
+                                                                                                                                                                                                                                </tr>
+                                                                                                                                                                                                                            </tbody>
+                                                                                                                                                                                                                        </table>
+
+                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                </section>
+                                                                                                                                                                                                            <?php } ?>
+
+                                                                                                                                                                                                        <?php endforeach ?>
+
+                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                </div>
+
+                                                                                                                                                                                            </div>
+                                                                                                                                                                                        </section>
+
+
+                                                                                                                                                                                    </div>
+                                                                                                                                                                                </section>
+                                                                                                                                                                            <?php } ?>
+
+                                                                                                                                                                        <?php endforeach ?>
+
+                                                                                                                                                                    </div>
+                                                                                                                                                                </div>
+
+                                                                                                                                                            </div>
+                                                                                                                                                        </section>
+
+
+                                                                                                                                                    </div>
+                                                                                                                                                </section>
+                                                                                                                                            <?php } ?>
+
+                                                                                                                                        <?php endforeach ?>
+
+                                                                                                                                    </div>
+                                                                                                                                </div>
+
+                                                                                                                            </div>
+                                                                                                                        </section>
+
+                                                                                                                    </div>
+                                                                                                                </section>
+                                                                                                            <?php } ?>
+
+                                                                                                        <?php endforeach ?>
+
+                                                                                                    </div>
+                                                                                                </div>
+
+                                                                                            </div>
+                                                                                        </section>
+
+
+                                                                                    </div>
+                                                                                </section>
+                                                                            <?php } ?>
+
+                                                                        <?php endforeach ?>
+
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+                                                        </section>
+
                                                     </div>
                                                 </section>
                                             <?php } ?>

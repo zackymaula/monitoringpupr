@@ -18,6 +18,51 @@ class Beranda_model extends CI_Model
         return $this->db->get();
     }
 
+    public function get_anggaran_join_rekening_kegiatan()
+    {
+        $this->db->select('*')
+            ->from('anggaran')
+            ->join('rekening_kegiatan', 'anggaran.id_rekening_kegiatan = rekening_kegiatan.id_rekening_kegiatan')
+            ->group_by('anggaran.id_rekening_kegiatan');
+        return $this->db->get();
+    }
+
+    public function get_anggaran_join_rekening_kegiatan_sub()
+    {
+        $this->db->select('*')
+            ->from('anggaran')
+            ->join('rekening_kegiatan_sub', 'anggaran.id_rekening_kegiatan_sub = rekening_kegiatan_sub.id_rekening_kegiatan_sub')
+            ->group_by('anggaran.id_rekening_kegiatan_sub');
+        return $this->db->get();
+    }
+
+    public function get_anggaran_join_rekening_belanja()
+    {
+        $this->db->select('*')
+            ->from('anggaran')
+            ->join('rekening_belanja', 'anggaran.id_rekening_belanja = rekening_belanja.id_rekening_belanja');
+        //->group_by('anggaran.id_rekening_belanja');
+        return $this->db->get();
+    }
+
+    public function get_anggaran_join_rekening_belanja_sub()
+    {
+        $this->db->select('*')
+            ->from('anggaran')
+            ->join('rekening_belanja_sub', 'anggaran.id_rekening_belanja_sub = rekening_belanja_sub.id_rekening_belanja_sub');
+        //->group_by('anggaran.id_rekening_belanja_sub');
+        return $this->db->get();
+    }
+
+    public function get_anggaran_join_rekening_belanja_sub_rincian()
+    {
+        $this->db->select('*')
+            ->from('anggaran')
+            ->join('rekening_belanja_sub_rincian', 'anggaran.id_rekening_belanja_sub_rincian = rekening_belanja_sub_rincian.id_rekening_belanja_sub_rincian');
+        //->group_by('anggaran.id_rekening_belanja_sub');
+        return $this->db->get();
+    }
+
     public function insert_data($data, $table)
     {
         $this->db->insert($table, $data);
