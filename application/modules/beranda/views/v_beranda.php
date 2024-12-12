@@ -298,9 +298,7 @@
                                                                                                                                         <?php
                                                                                                                                         $key_rekening_belanja_index = 0;
                                                                                                                                         foreach ($rekening_belanja as $key_rekening_belanja) :
-
                                                                                                                                             if ($key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja->id_rekening_kegiatan_sub && $key_rekening_belanja_index != $key_rekening_belanja->id_rekening_belanja) {
-
                                                                                                                                                 $key_rekening_belanja_index = $key_rekening_belanja->id_rekening_belanja; ?>
 
                                                                                                                                                 <section class="toggle">
@@ -317,11 +315,11 @@
                                                                                                                                                                         <p><span class="badge badge-success">BELANJA</span><i> Kode : <?= $key_rekening_belanja->kode_rekening ?></i></p>
                                                                                                                                                                     </td>
                                                                                                                                                                     <td style="width:20%">
-                                                                                                                                                                        <b>1.000.000.000</b>
+                                                                                                                                                                        <b>0</b>
                                                                                                                                                                         <p><i>Anggaran</i></p>
                                                                                                                                                                     </td>
                                                                                                                                                                     <td style="width:20%">
-                                                                                                                                                                        <b>700.000.000</b>
+                                                                                                                                                                        <b>0</b>
                                                                                                                                                                         <p><i>Realisasi</i></p>
                                                                                                                                                                     </td>
                                                                                                                                                                     <td style="width:20%">
@@ -345,9 +343,8 @@
 
                                                                                                                                                                         <?php
 
-                                                                                                                                                                        // $total_anggaran_rekening_belanja_sub_rincian;
-                                                                                                                                                                        $totalX;
-                                                                                                                                                                        $totalY;
+                                                                                                                                                                        $total_anggaran_rekening_belanja_sub_rincian_X;
+                                                                                                                                                                        $total_anggaran_rekening_belanja_sub_rincian_Y;
 
                                                                                                                                                                         $key_rekening_belanja_sub_index = 0;
                                                                                                                                                                         foreach ($rekening_belanja_sub as $key_rekening_belanja_sub) :
@@ -359,35 +356,23 @@
                                                                                                                                                                             ) {
                                                                                                                                                                                 $key_rekening_belanja_sub_index = $key_rekening_belanja_sub->id_rekening_belanja_sub;
 
+
+                                                                                                                                                                                // TOTAL PENJUMLAHAN REKENING SUB BELANJA RINCIAN
+                                                                                                                                                                                foreach ($rekening_belanja_sub_rincian as $key_rekening_belanja_sub_rincian) :
+                                                                                                                                                                                    if (
+                                                                                                                                                                                        $key_rekening_belanja_sub->id_rekening_belanja_sub == $key_rekening_belanja_sub_rincian->id_rekening_belanja_sub
+                                                                                                                                                                                        && $key_rekening_belanja->id_rekening_belanja == $key_rekening_belanja_sub_rincian->id_rekening_belanja
+                                                                                                                                                                                        && $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja_sub_rincian->id_rekening_kegiatan_sub
+                                                                                                                                                                                    ) {
+                                                                                                                                                                                        $total_anggaran_rekening_belanja_sub_rincian_X += $key_rekening_belanja_sub_rincian->nominal_anggaran;
+                                                                                                                                                                                    }
+                                                                                                                                                                                endforeach;
+                                                                                                                                                                                $total_anggaran_rekening_belanja_sub_rincian_Y = $total_anggaran_rekening_belanja_sub_rincian_X;
                                                                                                                                                                         ?>
 
                                                                                                                                                                                 <section class="toggle">
                                                                                                                                                                                     <label><?= $key_rekening_belanja_sub->nama_rekening ?></label>
                                                                                                                                                                                     <div class="toggle-content">
-
-
-                                                                                                                                                                                        <?php
-
-                                                                                                                                                                                        // TOTAL PENJUMLAHAN REKENING SUB BELANJA RINCIAN
-
-                                                                                                                                                                                        foreach ($rekening_belanja_sub_rincian as $key_rekening_belanja_sub_rincian) :
-
-                                                                                                                                                                                            if (
-                                                                                                                                                                                                $key_rekening_belanja_sub->id_rekening_belanja_sub == $key_rekening_belanja_sub_rincian->id_rekening_belanja_sub
-                                                                                                                                                                                                && $key_rekening_belanja->id_rekening_belanja == $key_rekening_belanja_sub_rincian->id_rekening_belanja
-                                                                                                                                                                                                && $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja_sub_rincian->id_rekening_kegiatan_sub
-                                                                                                                                                                                            ) {
-
-                                                                                                                                                                                                $totalX += $key_rekening_belanja_sub_rincian->nominal_anggaran; ?>
-
-                                                                                                                                                                                            <?php } ?>
-
-                                                                                                                                                                                        <?php endforeach;
-                                                                                                                                                                                        echo $totalX;
-                                                                                                                                                                                        $totalY = $totalX;
-                                                                                                                                                                                        ?>
-
-
 
                                                                                                                                                                                         <!-- CONTENT -->
 
@@ -399,7 +384,7 @@
                                                                                                                                                                                                         <p><span class="badge badge-success">SUB BELANJA</span></p>
                                                                                                                                                                                                     </td>
                                                                                                                                                                                                     <td style="width:20%">
-                                                                                                                                                                                                        <b><?= $totalY ?></b>
+                                                                                                                                                                                                        <b><?= $total_anggaran_rekening_belanja_sub_rincian_Y ?></b>
                                                                                                                                                                                                         <p><i>Anggaran</i></p>
                                                                                                                                                                                                     </td>
                                                                                                                                                                                                     <td style="width:20%">
@@ -434,9 +419,6 @@
                                                                                                                                                                                                                 && $key_rekening_belanja->id_rekening_belanja == $key_rekening_belanja_sub_rincian->id_rekening_belanja
                                                                                                                                                                                                                 && $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja_sub_rincian->id_rekening_kegiatan_sub
                                                                                                                                                                                                             ) {
-
-                                                                                                                                                                                                                // TOTAL PENJUMLAHAN REKENING SUB BELANJA RINCIAN
-                                                                                                                                                                                                                //$totalX += $key_rekening_belanja_sub_rincian->nominal_anggaran; 
                                                                                                                                                                                                         ?>
 
                                                                                                                                                                                                                 <section class="toggle">
@@ -476,8 +458,6 @@
                                                                                                                                                                                                             <?php } ?>
 
                                                                                                                                                                                                         <?php endforeach;
-                                                                                                                                                                                                        echo $totalX;
-                                                                                                                                                                                                        //$totalY = $totalX;
                                                                                                                                                                                                         ?>
 
                                                                                                                                                                                                     </div>
@@ -492,7 +472,7 @@
                                                                                                                                                                             <?php } ?>
 
                                                                                                                                                                         <?php endforeach;
-                                                                                                                                                                        $totalX = 0; ?>
+                                                                                                                                                                        $total_anggaran_rekening_belanja_sub_rincian_X = 0; ?>
 
                                                                                                                                                                     </div>
                                                                                                                                                                 </div>
