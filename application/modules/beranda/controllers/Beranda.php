@@ -13,7 +13,8 @@ class Beranda extends CI_Controller
     public function index()
     {
         $data['title'] = 'Dashboard';
-        $data['bidang'] = $this->beranda_model->get_data('bidang')->result();
+        // $data['bidang'] = $this->beranda_model->get_data('bidang')->result();
+        $data['bidang'] = $this->beranda_model->get_anggaran_join_bidang()->result();
         $data['rekening_program'] = $this->beranda_model->get_anggaran_join_rekening_program()->result();
         $data['rekening_kegiatan'] = $this->beranda_model->get_anggaran_join_rekening_kegiatan()->result();
         $data['rekening_kegiatan_sub'] = $this->beranda_model->get_anggaran_join_rekening_kegiatan_sub()->result();

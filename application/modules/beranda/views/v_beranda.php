@@ -134,11 +134,11 @@
                                         <p><span class="badge badge-success">BIDANG</span><i></i></p>
                                     </td>
                                     <td style="width:20%">
-                                        <b>1.000.000.000</b>
+                                        <b><?= $key_bidang->total_anggaran_bidang ?></b>
                                         <p><i>Anggaran</i></p>
                                     </td>
                                     <td style="width:20%">
-                                        <b>700.000.000</b>
+                                        <b>0</b>
                                         <p><i>Realisasi</i></p>
                                     </td>
                                     <td style="width:20%">
@@ -178,11 +178,11 @@
                                                                         <p><span class="badge badge-success">PROGRAM</span><i> Kode : <?= $key_rekening_program->kode_rekening ?></i></p>
                                                                     </td>
                                                                     <td style="width:20%">
-                                                                        <b>1.000.000.000</b>
+                                                                        <b><?= $key_rekening_program->total_rekening_program ?></b>
                                                                         <p><i>Anggaran</i></p>
                                                                     </td>
                                                                     <td style="width:20%">
-                                                                        <b>700.000.000</b>
+                                                                        <b>0</b>
                                                                         <p><i>Realisasi</i></p>
                                                                     </td>
                                                                     <td style="width:20%">
@@ -223,11 +223,11 @@
                                                                                                         <p><span class="badge badge-success">KEGIATAN</span><i> Kode : <?= $key_rekening_kegiatan->kode_rekening ?></i></p>
                                                                                                     </td>
                                                                                                     <td style="width:20%">
-                                                                                                        <b>1.000.000.000</b>
+                                                                                                        <b><?= $key_rekening_kegiatan->total_rekening_kegiatan ?></b>
                                                                                                         <p><i>Anggaran</i></p>
                                                                                                     </td>
                                                                                                     <td style="width:20%">
-                                                                                                        <b>700.000.000</b>
+                                                                                                        <b>0</b>
                                                                                                         <p><i>Realisasi</i></p>
                                                                                                     </td>
                                                                                                     <td style="width:20%">
@@ -268,11 +268,11 @@
                                                                                                                                         <p><span class="badge badge-success">SUB KEGIATAN</span><i> Kode : <?= $key_rekening_kegiatan_sub->kode_rekening ?></i></p>
                                                                                                                                     </td>
                                                                                                                                     <td style="width:20%">
-                                                                                                                                        <b>1.000.000.000</b>
+                                                                                                                                        <b><?= $key_rekening_kegiatan_sub->total_rekening_kegiatan_sub ?></b>
                                                                                                                                         <p><i>Anggaran</i></p>
                                                                                                                                     </td>
                                                                                                                                     <td style="width:20%">
-                                                                                                                                        <b>700.000.000</b>
+                                                                                                                                        <b>0</b>
                                                                                                                                         <p><i>Realisasi</i></p>
                                                                                                                                     </td>
                                                                                                                                     <td style="width:20%">
@@ -343,7 +343,7 @@
 
                                                                                                                                                                         <?php
 
-                                                                                                                                                                        $total_anggaran_rekening_belanja_sub_rincian_X;
+                                                                                                                                                                        $total_anggaran_rekening_belanja_sub_rincian_X = 0;
                                                                                                                                                                         $total_anggaran_rekening_belanja_sub_rincian_Y;
 
                                                                                                                                                                         $key_rekening_belanja_sub_index = 0;

@@ -9,9 +9,18 @@ class Beranda_model extends CI_Model
         return $this->db->get($table); //sama aja dengan SELECT * FROM table
     }
 
+    public function get_anggaran_join_bidang()
+    {
+        $this->db->select('bidang.id_bidang, bidang.nama_bidang, SUM(nominal_anggaran) AS total_anggaran_bidang')
+            ->from('anggaran')
+            ->join('bidang', 'anggaran.id_bidang = bidang.id_bidang', 'right')
+            ->group_by('bidang.id_bidang');
+        return $this->db->get();
+    }
+
     public function get_anggaran_join_rekening_program()
     {
-        $this->db->select('*')
+        $this->db->select('*, SUM(nominal_anggaran) AS total_rekening_program')
             ->from('anggaran')
             ->join('rekening_program', 'anggaran.id_rekening_program = rekening_program.id_rekening_program')
             ->group_by('anggaran.id_rekening_program');
@@ -20,7 +29,7 @@ class Beranda_model extends CI_Model
 
     public function get_anggaran_join_rekening_kegiatan()
     {
-        $this->db->select('*')
+        $this->db->select('*, SUM(nominal_anggaran) AS total_rekening_kegiatan')
             ->from('anggaran')
             ->join('rekening_kegiatan', 'anggaran.id_rekening_kegiatan = rekening_kegiatan.id_rekening_kegiatan')
             ->group_by('anggaran.id_rekening_kegiatan');
@@ -29,7 +38,7 @@ class Beranda_model extends CI_Model
 
     public function get_anggaran_join_rekening_kegiatan_sub()
     {
-        $this->db->select('*')
+        $this->db->select('*, SUM(nominal_anggaran) AS total_rekening_kegiatan_sub')
             ->from('anggaran')
             ->join('rekening_kegiatan_sub', 'anggaran.id_rekening_kegiatan_sub = rekening_kegiatan_sub.id_rekening_kegiatan_sub')
             ->group_by('anggaran.id_rekening_kegiatan_sub');
