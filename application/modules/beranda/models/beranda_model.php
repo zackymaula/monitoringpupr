@@ -9,6 +9,13 @@ class Beranda_model extends CI_Model
         return $this->db->get($table); //sama aja dengan SELECT * FROM table
     }
 
+    public function get_total_anggaran()
+    {
+        $this->db->select('SUM(nominal_anggaran) AS anggaran_total, tahun')
+            ->from('anggaran');
+        return $this->db->get();
+    }
+
     public function get_anggaran_join_bidang()
     {
         $this->db->select('bidang.id_bidang, bidang.nama_bidang, SUM(nominal_anggaran) AS total_anggaran_bidang')

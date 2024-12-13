@@ -24,90 +24,113 @@
     </div>
 </div>
 
-<div class="row">
-    <div class="col-lg-4">
-        <section class="card card-featured-left card-featured-primary mb-4">
-            <div class="card-body">
-                <div class="widget-summary">
-                    <div class="widget-summary-col widget-summary-col-icon">
-                        <div class="summary-icon bg-primary">
-                            <i class="fas fa-thumbtack"></i>
-                        </div>
-                    </div>
-                    <div class="widget-summary-col">
-                        <div class="summary">
-                            <h4 class="title">ANGGARAN</h4>
-                            <div class="info">
-                                <strong class="amount">135.123.273.151</strong>
-                                <span class="text-primary">
-                                    <h3>-</h3>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="summary-footer">
-                            <a class="text-muted text-uppercase">2024</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
+<?php
+$anggaran_realisasi = 3123123123;
+$anggaran_realisasi_persentase = 0;
+$anggaran_sisa = 0;
+$anggaran_sisa_persentase = 0;
+foreach ($anggaran_total as $key_anggaran_total) :
 
-    <div class="col-lg-4">
-        <section class="card card-featured-left card-featured-primary mb-4">
-            <div class="card-body">
-                <div class="widget-summary">
-                    <div class="widget-summary-col widget-summary-col-icon">
-                        <div class="summary-icon bg-primary">
-                            <i class="fas fa-thumbtack"></i>
-                        </div>
-                    </div>
-                    <div class="widget-summary-col">
-                        <div class="summary">
-                            <h4 class="title">REALISASI</h4>
-                            <div class="info">
-                                <strong class="amount">21.842.383.406</strong>
-                                <span class="text-primary">
-                                    <h3>16 %</h3>
-                                </span>
+    //NILAI SISA ANGGARAN
+    $anggaran_sisa = $key_anggaran_total->anggaran_total - $anggaran_realisasi;
+
+    //FORMAT PENULISAN RUPIAH
+    $anggaran_total_format =  "Rp " . number_format($key_anggaran_total->anggaran_total, 0, ",", ".") . ",-";
+    $anggaran_realisasi_format =  "Rp " . number_format($anggaran_realisasi, 0, ",", ".") . ",-";
+    $anggaran_sisa_format =  "Rp " . number_format($anggaran_sisa, 0, ",", ".") . ",-";
+
+    //CONVERT KE PERSENTASE
+    $anggaran_realisasi_persentase = ($anggaran_realisasi / $key_anggaran_total->anggaran_total) * 100;
+    $anggaran_realisasi_persentase_format = number_format((float)$anggaran_realisasi_persentase, 2, ',', '');
+
+    $anggaran_sisa_persentase = ($anggaran_sisa / $key_anggaran_total->anggaran_total) * 100;
+    $anggaran_sisa_persentase_format = number_format((float)$anggaran_sisa_persentase, 2, ',', '');
+?>
+    <div class="row">
+        <div class="col-lg-4">
+            <section class="card card-featured-left card-featured-primary mb-4">
+                <div class="card-body">
+                    <div class="widget-summary">
+                        <div class="widget-summary-col widget-summary-col-icon">
+                            <div class="summary-icon bg-primary">
+                                <i class="fas fa-thumbtack"></i>
                             </div>
                         </div>
-                        <div class="summary-footer">
-                            <a class="text-muted text-uppercase">2024</a>
+                        <div class="widget-summary-col">
+                            <div class="summary">
+                                <h4 class="title">ANGGARAN</h4>
+                                <div class="info">
+                                    <strong class="amount"><?= $anggaran_total_format ?></strong>
+                                    <span class="text-primary">
+                                        <h3>-</h3>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="summary-footer">
+                                <a class="text-muted text-uppercase"><?= $key_anggaran_total->tahun ?></a>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
-    </div>
-    <div class="col-lg-4">
-        <section class="card card-featured-left card-featured-primary mb-4">
-            <div class="card-body">
-                <div class="widget-summary">
-                    <div class="widget-summary-col widget-summary-col-icon">
-                        <div class="summary-icon bg-primary">
-                            <i class="fas fa-thumbtack"></i>
-                        </div>
-                    </div>
-                    <div class="widget-summary-col">
-                        <div class="summary">
-                            <h4 class="title">SISA</h4>
-                            <div class="info">
-                                <strong class="amount">80.123.123.123</strong>
-                                <span class="text-primary">
-                                    <h3>84 %</h3>
-                                </span>
+            </section>
+        </div>
+
+        <div class="col-lg-4">
+            <section class="card card-featured-left card-featured-primary mb-4">
+                <div class="card-body">
+                    <div class="widget-summary">
+                        <div class="widget-summary-col widget-summary-col-icon">
+                            <div class="summary-icon bg-primary">
+                                <i class="fas fa-thumbtack"></i>
                             </div>
                         </div>
-                        <div class="summary-footer">
-                            <a class="text-muted text-uppercase">2024</a>
+                        <div class="widget-summary-col">
+                            <div class="summary">
+                                <h4 class="title">REALISASI</h4>
+                                <div class="info">
+                                    <strong class="amount"><?= $anggaran_realisasi_format ?></strong>
+                                    <span class="text-primary">
+                                        <h3><?= $anggaran_realisasi_persentase_format ?> %</h3>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="summary-footer">
+                                <a class="text-muted text-uppercase"><?= $key_anggaran_total->tahun ?></a>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
+        <div class="col-lg-4">
+            <section class="card card-featured-left card-featured-primary mb-4">
+                <div class="card-body">
+                    <div class="widget-summary">
+                        <div class="widget-summary-col widget-summary-col-icon">
+                            <div class="summary-icon bg-primary">
+                                <i class="fas fa-thumbtack"></i>
+                            </div>
+                        </div>
+                        <div class="widget-summary-col">
+                            <div class="summary">
+                                <h4 class="title">SISA</h4>
+                                <div class="info">
+                                    <strong class="amount"><?= $anggaran_sisa_format ?></strong>
+                                    <span class="text-primary">
+                                        <h3><?= $anggaran_sisa_persentase_format ?> %</h3>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="summary-footer">
+                                <a class="text-muted text-uppercase"><?= $key_anggaran_total->tahun ?></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
     </div>
-</div>
+<?php endforeach ?>
 
 <div class="row">
 
@@ -134,7 +157,7 @@
                                         <p><span class="badge badge-success">BIDANG</span><i></i></p>
                                     </td>
                                     <td style="width:20%">
-                                        <b><?= $key_bidang->total_anggaran_bidang ?></b>
+                                        <b><?= "Rp " . number_format($key_bidang->total_anggaran_bidang, 0, ",", ".") . ",-"  ?></b>
                                         <p><i>Anggaran</i></p>
                                     </td>
                                     <td style="width:20%">
@@ -161,7 +184,6 @@
                                     <div class="toggle toggle-quaternary">
 
                                         <?php foreach ($rekening_program as $key_rekening_program) :
-
                                             if ($key_bidang->id_bidang == $key_rekening_program->id_bidang) { ?>
 
                                                 <section class="toggle">
@@ -178,7 +200,7 @@
                                                                         <p><span class="badge badge-success">PROGRAM</span><i> Kode : <?= $key_rekening_program->kode_rekening ?></i></p>
                                                                     </td>
                                                                     <td style="width:20%">
-                                                                        <b><?= $key_rekening_program->total_rekening_program ?></b>
+                                                                        <b><?= "Rp " . number_format($key_rekening_program->total_rekening_program, 0, ",", ".") . ",-"  ?></b>
                                                                         <p><i>Anggaran</i></p>
                                                                     </td>
                                                                     <td style="width:20%">
@@ -206,7 +228,6 @@
                                                                     <div class="toggle toggle-quaternary">
 
                                                                         <?php foreach ($rekening_kegiatan as $key_rekening_kegiatan) :
-
                                                                             if ($key_rekening_program->id_rekening_program == $key_rekening_kegiatan->id_rekening_program) { ?>
 
                                                                                 <section class="toggle">
@@ -223,7 +244,7 @@
                                                                                                         <p><span class="badge badge-success">KEGIATAN</span><i> Kode : <?= $key_rekening_kegiatan->kode_rekening ?></i></p>
                                                                                                     </td>
                                                                                                     <td style="width:20%">
-                                                                                                        <b><?= $key_rekening_kegiatan->total_rekening_kegiatan ?></b>
+                                                                                                        <b><?= "Rp " . number_format($key_rekening_kegiatan->total_rekening_kegiatan, 0, ",", ".") . ",-"  ?></b>
                                                                                                         <p><i>Anggaran</i></p>
                                                                                                     </td>
                                                                                                     <td style="width:20%">
@@ -241,7 +262,6 @@
                                                                                             </tbody>
                                                                                         </table>
 
-
                                                                                         <!-- REKENING KEGIATAN SUB -->
 
                                                                                         <section class="card card-featured card-featured-warning mb-12">
@@ -251,7 +271,6 @@
                                                                                                     <div class="toggle toggle-quaternary">
 
                                                                                                         <?php foreach ($rekening_kegiatan_sub as $key_rekening_kegiatan_sub) :
-
                                                                                                             if ($key_rekening_kegiatan->id_rekening_kegiatan == $key_rekening_kegiatan_sub->id_rekening_kegiatan) { ?>
 
                                                                                                                 <section class="toggle">
@@ -268,7 +287,7 @@
                                                                                                                                         <p><span class="badge badge-success">SUB KEGIATAN</span><i> Kode : <?= $key_rekening_kegiatan_sub->kode_rekening ?></i></p>
                                                                                                                                     </td>
                                                                                                                                     <td style="width:20%">
-                                                                                                                                        <b><?= $key_rekening_kegiatan_sub->total_rekening_kegiatan_sub ?></b>
+                                                                                                                                        <b><?= "Rp " . number_format($key_rekening_kegiatan_sub->total_rekening_kegiatan_sub, 0, ",", ".") . ",-"  ?></b>
                                                                                                                                         <p><i>Anggaran</i></p>
                                                                                                                                     </td>
                                                                                                                                     <td style="width:20%">
@@ -384,7 +403,7 @@
                                                                                                                                                                                                         <p><span class="badge badge-success">SUB BELANJA</span></p>
                                                                                                                                                                                                     </td>
                                                                                                                                                                                                     <td style="width:20%">
-                                                                                                                                                                                                        <b><?= $total_anggaran_rekening_belanja_sub_rincian_Y ?></b>
+                                                                                                                                                                                                        <b><?= "Rp " . number_format($total_anggaran_rekening_belanja_sub_rincian_Y, 0, ",", ".") . ",-"  ?></b>
                                                                                                                                                                                                         <p><i>Anggaran</i></p>
                                                                                                                                                                                                     </td>
                                                                                                                                                                                                     <td style="width:20%">
@@ -435,7 +454,7 @@
                                                                                                                                                                                                                                         <p><span class="badge badge-success">SUB BELANJA RINCIAN</span><i> Spesifikasi : <?= $key_rekening_belanja_sub_rincian->spesifikasi ?></i></p>
                                                                                                                                                                                                                                     </td>
                                                                                                                                                                                                                                     <td style="width:20%">
-                                                                                                                                                                                                                                        <b><?= $key_rekening_belanja_sub_rincian->nominal_anggaran ?></b>
+                                                                                                                                                                                                                                        <b><?= "Rp " . number_format($key_rekening_belanja_sub_rincian->nominal_anggaran, 0, ",", ".") . ",-"  ?></b>
                                                                                                                                                                                                                                         <p><i>Anggaran</i></p>
                                                                                                                                                                                                                                     </td>
                                                                                                                                                                                                                                     <td style="width:20%">
