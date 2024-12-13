@@ -52,21 +52,49 @@ class Beranda_model extends CI_Model
         return $this->db->get();
     }
 
+    // public function get_anggaran_join_rekening_belanja2()
+    // {
+    //     // SELECT *, SUM(nominal_anggaran) AS total 
+    //     // FROM anggaran
+    //     // JOIN rekening_belanja
+    //     // ON anggaran.id_rekening_belanja = rekening_belanja.id_rekening_belanja
+    //     // GROUP BY anggaran.id_rekening_kegiatan_sub, anggaran.id_rekening_belanja
+    //     $this->db->select('*')
+    //         ->from('anggaran')
+    //         ->join('rekening_belanja', 'anggaran.id_rekening_belanja = rekening_belanja.id_rekening_belanja');
+    //     //->group_by('anggaran.id_rekening_belanja');
+    //     return $this->db->get();
+    // }
+
     public function get_anggaran_join_rekening_belanja()
     {
-        $this->db->select('*')
+        $this->db->select('*, SUM(nominal_anggaran) AS total_rekening_belanja')
             ->from('anggaran')
-            ->join('rekening_belanja', 'anggaran.id_rekening_belanja = rekening_belanja.id_rekening_belanja');
-        //->group_by('anggaran.id_rekening_belanja');
+            ->join('rekening_belanja', 'anggaran.id_rekening_belanja = rekening_belanja.id_rekening_belanja')
+            ->group_by('anggaran.id_rekening_kegiatan_sub, anggaran.id_rekening_belanja');
         return $this->db->get();
     }
 
+    // public function get_anggaran_join_rekening_belanja_sub2()
+    // {
+    //     // SELECT *, SUM(nominal_anggaran) AS total 
+    //     // FROM anggaran
+    //     // JOIN rekening_belanja_sub
+    //     // ON anggaran.id_rekening_belanja_sub = rekening_belanja_sub.id_rekening_belanja_sub
+    //     // GROUP BY anggaran.id_rekening_kegiatan_sub, anggaran.id_rekening_belanja, anggaran.id_rekening_belanja_sub
+    //     $this->db->select('*')
+    //         ->from('anggaran')
+    //         ->join('rekening_belanja_sub', 'anggaran.id_rekening_belanja_sub = rekening_belanja_sub.id_rekening_belanja_sub');
+    //     //->group_by('anggaran.id_rekening_belanja_sub');
+    //     return $this->db->get();
+    // }
+
     public function get_anggaran_join_rekening_belanja_sub()
     {
-        $this->db->select('*')
+        $this->db->select('*, SUM(nominal_anggaran) AS total_rekening_belanja_sub')
             ->from('anggaran')
-            ->join('rekening_belanja_sub', 'anggaran.id_rekening_belanja_sub = rekening_belanja_sub.id_rekening_belanja_sub');
-        //->group_by('anggaran.id_rekening_belanja_sub');
+            ->join('rekening_belanja_sub', 'anggaran.id_rekening_belanja_sub = rekening_belanja_sub.id_rekening_belanja_sub')
+            ->group_by('anggaran.id_rekening_kegiatan_sub, anggaran.id_rekening_belanja, anggaran.id_rekening_belanja_sub');
         return $this->db->get();
     }
 
