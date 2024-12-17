@@ -8,7 +8,14 @@
                 <div class="card-body">
 
                     <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2" for="textareaAutosize"><b>Nama <?= $title ?></b> <span class="required">*</span></label>
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Kode <?= $title ?></b> <span class="required">*</span></label>
+                        <div class="col-sm-6">
+                            <input type="text" name="rekening" class="form-control" required autofocus>
+                        </div>
+                    </div>
+
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2" for="textareaAutosize"><b>Nama Sub Kegiatan</b> <span class="required">*</span></label>
                         <div class="col-sm-6">
                             <textarea class="form-control" rows="3" id="textareaAutosize" data-plugin-textarea-autosize required></textarea>
                         </div>
@@ -39,35 +46,22 @@
                         <tr>
                             <th>No</th>
                             <th>Kode Rekening</th>
-                            <th>Nama Kegiatan dan Rincian</th>
+                            <th>Nama Sub Kegiatan</th>
                             <th>Edit | Hapus</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>1.03.02</td>
-                            <td>PROGRAM PENGELOLAAN SUMBER DAYA AIR (SDA)</td>
-                            <td><a href="#"><i class="fa-solid fa-gear"></i></a> | <a href="#"><i class="fa-solid fa-trash"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>1.03.02.2.01</td>
-                            <td>Pengelolaan SDA dan Bangunan Pengaman Pantai pada Wilayah Sungai (WS) dalam 1 (Satu) Daerah Kabupaten/Kota</td>
-                            <td><a href="#"><i class="fa-solid fa-gear"></i></a> | <a href="#"><i class="fa-solid fa-trash"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>1.03.02.2.01.0115</td>
-                            <td>Pembangunan Tanggul Sungai</td>
-                            <td><a href="#"><i class="fa-solid fa-gear"></i></a> | <a href="#"><i class="fa-solid fa-trash"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td>5.2.04.02.04.0005</td>
-                            <td>Belanja Modal Bangunan Pengaman Pengamanan Sungai/Pantai</td>
-                            <td><a href="#"><i class="fa-solid fa-gear"></i></a> | <a href="#"><i class="fa-solid fa-trash"></i></a></td>
-                        </tr>
+                        <?php
+                        $no = 0;
+                        foreach ($rekening_kegiatan_sub as $key_rekening_kegiatan_sub) :
+                            $no++; ?>
+                            <tr>
+                                <td><?= $no ?></td>
+                                <td><?= $key_rekening_kegiatan_sub->kode_rekening ?></td>
+                                <td><?= $key_rekening_kegiatan_sub->nama_rekening ?></td>
+                                <td><a href="#"><i class="fa-solid fa-gear"></i></a> | <a href="#"><i class="fa-solid fa-trash"></i></a></td>
+                            </tr>
+                        <?php endforeach ?>
 
                     </tbody>
                 </table>

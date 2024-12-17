@@ -40,17 +40,17 @@
 									</a>
 									<ul class="nav nav-children">
 										<li>
-											<a href="<?php echo base_url('kegiatan/rekening_program') ?>">
+											<a href="<?php echo base_url('rekening/rekening_program') ?>">
 												Rekening Program
 											</a>
 										</li>
 										<li>
-											<a href="<?php echo base_url('kegiatan/rekening_kegiatan') ?>">
+											<a href="<?php echo base_url('rekening/rekening_kegiatan') ?>">
 												Rekening Kegiatan
 											</a>
 										</li>
 										<li>
-											<a href="<?php echo base_url('kegiatan/rekening_kegiatan_sub') ?>">
+											<a href="<?php echo base_url('rekening/rekening_kegiatan_sub') ?>">
 												Rekening Sub Kegiatan
 											</a>
 										</li>
@@ -60,17 +60,17 @@
 											</a>
 											<ul class="nav nav-children">
 												<li>
-													<a href="<?php echo base_url('kegiatan/rekening_belanja') ?>">
+													<a href="<?php echo base_url('rekening/rekening_belanja') ?>">
 														Rekening Belanja
 													</a>
 												</li>
 												<li>
-													<a href="<?php echo base_url('kegiatan/rekening_belanja/sub') ?>">
+													<a href="<?php echo base_url('rekening/rekening_belanja/sub') ?>">
 														Sub Belanja
 													</a>
 												</li>
 												<li>
-													<a href="<?php echo base_url('kegiatan/rekening_belanja/sub_rincian') ?>">
+													<a href="<?php echo base_url('rekening/rekening_belanja/sub_rincian') ?>">
 														Sub Belanja Rincian
 													</a>
 												</li>

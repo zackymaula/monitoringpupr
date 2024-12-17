@@ -1,27 +1,4 @@
 <div class="row">
-    <!-- <div class="col-lg-12">
-        <section class="card card-featured-left card-featured-primary mb-4">
-            <div class="card-body">
-                <div class="widget-summary">
-                    <div class="widget-summary-col widget-summary-col-icon">
-                        <div class="summary-icon bg-primary">
-                            <i class="fas fa-list-check"></i>
-                        </div>
-                    </div>
-                    <div class="widget-summary-col">
-                        <div class="summary">
-                            <h4 class="title">Selamat Datang</h4>
-                            <div class="info">
-                                <strong class="amount">Sistem Informasi Monitoring Dinas PUPR Kota Kediri</strong>
-                            </div>
-                        </div>
-                        <div class="summary-footer">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div> -->
     <div class="col-lg-12 col-xl-12">
         <section class="card mt-12">
             <header class="card-header bg-primary">
