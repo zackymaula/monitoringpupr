@@ -24,28 +24,7 @@
     </div>
 </div>
 
-<?php
-$anggaran_realisasi = 3123123123;
-$anggaran_realisasi_persentase = 0;
-$anggaran_sisa = 0;
-$anggaran_sisa_persentase = 0;
-foreach ($anggaran_total as $key_anggaran_total) :
-
-    //NILAI SISA ANGGARAN
-    $anggaran_sisa = $key_anggaran_total->anggaran_total - $anggaran_realisasi;
-
-    //FORMAT PENULISAN RUPIAH
-    $anggaran_total_format =  "Rp " . number_format($key_anggaran_total->anggaran_total, 0, ",", ".") . ",-";
-    $anggaran_realisasi_format =  "Rp " . number_format($anggaran_realisasi, 0, ",", ".") . ",-";
-    $anggaran_sisa_format =  "Rp " . number_format($anggaran_sisa, 0, ",", ".") . ",-";
-
-    //CONVERT KE PERSENTASE
-    $anggaran_realisasi_persentase = ($anggaran_realisasi / $key_anggaran_total->anggaran_total) * 100;
-    $anggaran_realisasi_persentase_format = number_format((float)$anggaran_realisasi_persentase, 2, ',', '');
-
-    $anggaran_sisa_persentase = ($anggaran_sisa / $key_anggaran_total->anggaran_total) * 100;
-    $anggaran_sisa_persentase_format = number_format((float)$anggaran_sisa_persentase, 2, ',', '');
-?>
+<?php foreach ($anggaran_total as $key_anggaran_total) : ?>
     <div class="row">
         <div class="col-lg-4">
             <section class="card card-featured-left card-featured-primary mb-4">
@@ -60,7 +39,7 @@ foreach ($anggaran_total as $key_anggaran_total) :
                             <div class="summary">
                                 <h4 class="title">ANGGARAN</h4>
                                 <div class="info">
-                                    <strong class="amount"><?= $anggaran_total_format ?></strong>
+                                    <strong class="amount"><?= "Rp " . number_format($key_anggaran_total->total_anggaran, 0, ",", ".") . ",-" ?></strong>
                                     <span class="text-primary">
                                         <h3>-</h3>
                                     </span>
@@ -88,9 +67,9 @@ foreach ($anggaran_total as $key_anggaran_total) :
                             <div class="summary">
                                 <h4 class="title">REALISASI</h4>
                                 <div class="info">
-                                    <strong class="amount"><?= $anggaran_realisasi_format ?></strong>
+                                    <strong class="amount"><?= "Rp " . number_format($key_anggaran_total->total_realisasi_anggaran, 0, ",", ".") . ",-" ?></strong>
                                     <span class="text-primary">
-                                        <h3><?= $anggaran_realisasi_persentase_format ?> %</h3>
+                                        <h3><?= number_format($key_anggaran_total->persentase_realisasi_anggaran, 2, ",", "") ?> %</h3>
                                     </span>
                                 </div>
                             </div>
@@ -115,9 +94,9 @@ foreach ($anggaran_total as $key_anggaran_total) :
                             <div class="summary">
                                 <h4 class="title">SISA</h4>
                                 <div class="info">
-                                    <strong class="amount"><?= $anggaran_sisa_format ?></strong>
+                                    <strong class="amount"><?= "Rp " . number_format($key_anggaran_total->total_sisa_anggaran, 0, ",", ".") . ",-" ?></strong>
                                     <span class="text-primary">
-                                        <h3><?= $anggaran_sisa_persentase_format ?> %</h3>
+                                        <h3><?= number_format($key_anggaran_total->persentase_sisa_anggaran, 2, ",", "") ?> %</h3>
                                     </span>
                                 </div>
                             </div>
@@ -161,13 +140,14 @@ foreach ($anggaran_total as $key_anggaran_total) :
                                         <p><i>Anggaran</i></p>
                                     </td>
                                     <td style="width:20%">
-                                        <b>0</b>
+                                        <b><?= "Rp " . number_format($key_bidang->total_realisasi_anggaran_bidang, 0, ",", ".") . ",-"  ?></b>
                                         <p><i>Realisasi</i></p>
                                     </td>
                                     <td style="width:20%">
                                         <div class="progress progress-xl m-2">
-                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 70%;">
-                                                70%
+                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
+                                                style="width: <?= number_format($key_bidang->persentase_realisasi_anggaran_bidang, 0, ',', '')  ?>%;">
+                                                <?= number_format($key_bidang->persentase_realisasi_anggaran_bidang, 2, ",", "") . "%"  ?>
                                             </div>
                                         </div>
                                     </td>
@@ -204,13 +184,14 @@ foreach ($anggaran_total as $key_anggaran_total) :
                                                                         <p><i>Anggaran</i></p>
                                                                     </td>
                                                                     <td style="width:20%">
-                                                                        <b>0</b>
+                                                                        <b><?= "Rp " . number_format($key_rekening_program->total_realisasi_rekening_program, 0, ",", ".") . ",-"  ?></b>
                                                                         <p><i>Realisasi</i></p>
                                                                     </td>
                                                                     <td style="width:20%">
                                                                         <div class="progress progress-xl m-2">
-                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 70%;">
-                                                                                70%
+                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
+                                                                                style="width: <?= number_format($key_rekening_program->persentase_realisasi_rekening_program, 0, ',', '')  ?>%;">
+                                                                                <?= number_format($key_rekening_program->persentase_realisasi_rekening_program, 2, ",", "") . "%"  ?>
                                                                             </div>
                                                                         </div>
                                                                     </td>
@@ -248,13 +229,14 @@ foreach ($anggaran_total as $key_anggaran_total) :
                                                                                                         <p><i>Anggaran</i></p>
                                                                                                     </td>
                                                                                                     <td style="width:20%">
-                                                                                                        <b>0</b>
+                                                                                                        <b><?= "Rp " . number_format($key_rekening_kegiatan->total_realisasi_rekening_kegiatan, 0, ",", ".") . ",-"  ?></b>
                                                                                                         <p><i>Realisasi</i></p>
                                                                                                     </td>
                                                                                                     <td style="width:20%">
                                                                                                         <div class="progress progress-xl m-2">
-                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 70%;">
-                                                                                                                70%
+                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
+                                                                                                                style="width: <?= number_format($key_rekening_kegiatan->persentase_realisasi_rekening_kegiatan, 0, ',', '')  ?>%;">
+                                                                                                                <?= number_format($key_rekening_kegiatan->persentase_realisasi_rekening_kegiatan, 2, ",", "") . "%"  ?>
                                                                                                             </div>
                                                                                                         </div>
                                                                                                     </td>
@@ -291,13 +273,14 @@ foreach ($anggaran_total as $key_anggaran_total) :
                                                                                                                                         <p><i>Anggaran</i></p>
                                                                                                                                     </td>
                                                                                                                                     <td style="width:20%">
-                                                                                                                                        <b>0</b>
+                                                                                                                                        <b><?= "Rp " . number_format($key_rekening_kegiatan_sub->total_realisasi_rekening_kegiatan_sub, 0, ",", ".") . ",-"  ?></b>
                                                                                                                                         <p><i>Realisasi</i></p>
                                                                                                                                     </td>
                                                                                                                                     <td style="width:20%">
                                                                                                                                         <div class="progress progress-xl m-2">
-                                                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 70%;">
-                                                                                                                                                70%
+                                                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
+                                                                                                                                                style="width: <?= number_format($key_rekening_kegiatan_sub->persentase_realisasi_rekening_kegiatan_sub, 0, ',', '')  ?>%;">
+                                                                                                                                                <?= number_format($key_rekening_kegiatan_sub->persentase_realisasi_rekening_kegiatan_sub, 2, ",", "") . "%"  ?>
                                                                                                                                             </div>
                                                                                                                                         </div>
                                                                                                                                     </td>
@@ -315,11 +298,6 @@ foreach ($anggaran_total as $key_anggaran_total) :
                                                                                                                                     <div class="toggle toggle-primary toggle-sm">
 
                                                                                                                                         <?php
-                                                                                                                                        // $key_rekening_belanja_index = 0;
-                                                                                                                                        // foreach ($rekening_belanja as $key_rekening_belanja) :
-                                                                                                                                        //     if ($key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja->id_rekening_kegiatan_sub && $key_rekening_belanja_index != $key_rekening_belanja->id_rekening_belanja) {
-                                                                                                                                        //         $key_rekening_belanja_index = $key_rekening_belanja->id_rekening_belanja;
-
                                                                                                                                         foreach ($rekening_belanja as $key_rekening_belanja) :
                                                                                                                                             if ($key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja->id_rekening_kegiatan_sub) {
                                                                                                                                         ?>
@@ -342,13 +320,14 @@ foreach ($anggaran_total as $key_anggaran_total) :
                                                                                                                                                                         <p><i>Anggaran</i></p>
                                                                                                                                                                     </td>
                                                                                                                                                                     <td style="width:20%">
-                                                                                                                                                                        <b>0</b>
+                                                                                                                                                                        <b><?= "Rp " . number_format($key_rekening_belanja->total_realisasi_rekening_belanja, 0, ",", ".") . ",-"  ?></b>
                                                                                                                                                                         <p><i>Realisasi</i></p>
                                                                                                                                                                     </td>
                                                                                                                                                                     <td style="width:20%">
                                                                                                                                                                         <div class="progress progress-xl m-2">
-                                                                                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 70%;">
-                                                                                                                                                                                70%
+                                                                                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
+                                                                                                                                                                                style="width: <?= number_format($key_rekening_belanja->persentase_realisasi_rekening_belanja, 0, ',', '')  ?>%;">
+                                                                                                                                                                                <?= number_format($key_rekening_belanja->persentase_realisasi_rekening_belanja, 2, ",", "") . "%"  ?>
                                                                                                                                                                             </div>
                                                                                                                                                                         </div>
                                                                                                                                                                     </td>
@@ -363,35 +342,6 @@ foreach ($anggaran_total as $key_anggaran_total) :
 
                                                                                                                                                                 <div class="col-lg-12">
                                                                                                                                                                     <div class="toggle toggle-primary toggle-sm">
-
-                                                                                                                                                                        <?php
-
-                                                                                                                                                                        // $total_anggaran_rekening_belanja_sub_rincian_X = 0;
-                                                                                                                                                                        // $total_anggaran_rekening_belanja_sub_rincian_Y;
-
-                                                                                                                                                                        // $key_rekening_belanja_sub_index = 0;
-                                                                                                                                                                        // foreach ($rekening_belanja_sub as $key_rekening_belanja_sub) :
-
-                                                                                                                                                                        //     if (
-                                                                                                                                                                        //         $key_rekening_belanja->id_rekening_belanja == $key_rekening_belanja_sub->id_rekening_belanja
-                                                                                                                                                                        //         && $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja_sub->id_rekening_kegiatan_sub
-                                                                                                                                                                        //         && $key_rekening_belanja_sub_index != $key_rekening_belanja_sub->id_rekening_belanja_sub
-                                                                                                                                                                        //     ) {
-                                                                                                                                                                        //         $key_rekening_belanja_sub_index = $key_rekening_belanja_sub->id_rekening_belanja_sub;
-
-
-                                                                                                                                                                        //         // TOTAL PENJUMLAHAN REKENING SUB BELANJA RINCIAN
-                                                                                                                                                                        //         foreach ($rekening_belanja_sub_rincian as $key_rekening_belanja_sub_rincian) :
-                                                                                                                                                                        //             if (
-                                                                                                                                                                        //                 $key_rekening_belanja_sub->id_rekening_belanja_sub == $key_rekening_belanja_sub_rincian->id_rekening_belanja_sub
-                                                                                                                                                                        //                 && $key_rekening_belanja->id_rekening_belanja == $key_rekening_belanja_sub_rincian->id_rekening_belanja
-                                                                                                                                                                        //                 && $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja_sub_rincian->id_rekening_kegiatan_sub
-                                                                                                                                                                        //             ) {
-                                                                                                                                                                        //                 $total_anggaran_rekening_belanja_sub_rincian_X += $key_rekening_belanja_sub_rincian->nominal_anggaran;
-                                                                                                                                                                        //             }
-                                                                                                                                                                        //         endforeach;
-                                                                                                                                                                        //         $total_anggaran_rekening_belanja_sub_rincian_Y = $total_anggaran_rekening_belanja_sub_rincian_X;
-                                                                                                                                                                        ?>
 
                                                                                                                                                                         <?php
                                                                                                                                                                         foreach ($rekening_belanja_sub as $key_rekening_belanja_sub) :
@@ -418,13 +368,14 @@ foreach ($anggaran_total as $key_anggaran_total) :
                                                                                                                                                                                                         <p><i>Anggaran</i></p>
                                                                                                                                                                                                     </td>
                                                                                                                                                                                                     <td style="width:20%">
-                                                                                                                                                                                                        <b>0</b>
+                                                                                                                                                                                                        <b><?= "Rp " . number_format($key_rekening_belanja_sub->total_realisasi_rekening_belanja_sub, 0, ",", ".") . ",-"  ?></b>
                                                                                                                                                                                                         <p><i>Realisasi</i></p>
                                                                                                                                                                                                     </td>
                                                                                                                                                                                                     <td style="width:20%">
                                                                                                                                                                                                         <div class="progress progress-xl m-2">
-                                                                                                                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 70%;">
-                                                                                                                                                                                                                70%
+                                                                                                                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
+                                                                                                                                                                                                                style="width: <?= number_format($key_rekening_belanja_sub->persentase_realisasi_rekening_belanja_sub, 0, ',', '')  ?>%;">
+                                                                                                                                                                                                                <?= number_format($key_rekening_belanja_sub->persentase_realisasi_rekening_belanja_sub, 2, ",", "") . "%"  ?>
                                                                                                                                                                                                             </div>
                                                                                                                                                                                                         </div>
                                                                                                                                                                                                     </td>
@@ -469,13 +420,17 @@ foreach ($anggaran_total as $key_anggaran_total) :
                                                                                                                                                                                                                                         <p><i>Anggaran</i></p>
                                                                                                                                                                                                                                     </td>
                                                                                                                                                                                                                                     <td style="width:20%">
-                                                                                                                                                                                                                                        <b>0</b>
+                                                                                                                                                                                                                                        <b><?= "Rp " . number_format($key_rekening_belanja_sub_rincian->total_realisasi, 0, ",", ".") . ",-"  ?></b>
                                                                                                                                                                                                                                         <p><i>Realisasi</i></p>
                                                                                                                                                                                                                                     </td>
                                                                                                                                                                                                                                     <td style="width:20%">
                                                                                                                                                                                                                                         <div class="progress progress-xl m-2">
-                                                                                                                                                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 10%;">
-                                                                                                                                                                                                                                                10%
+                                                                                                                                                                                                                                            <?php
+                                                                                                                                                                                                                                            $persentase_realisasi_belanja_sub_rincian = $key_rekening_belanja_sub_rincian->total_realisasi * 100 / $key_rekening_belanja_sub_rincian->nominal_anggaran;
+                                                                                                                                                                                                                                            ?>
+                                                                                                                                                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
+                                                                                                                                                                                                                                                style="width: <?= number_format($persentase_realisasi_belanja_sub_rincian, 0, ',', '')  ?>%;">
+                                                                                                                                                                                                                                                <?= number_format($persentase_realisasi_belanja_sub_rincian, 2, ",", "") . "%"  ?>
                                                                                                                                                                                                                                             </div>
                                                                                                                                                                                                                                         </div>
                                                                                                                                                                                                                                     </td>
