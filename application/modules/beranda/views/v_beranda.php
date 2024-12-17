@@ -1,5 +1,5 @@
 <div class="row">
-    <div class="col-lg-12">
+    <!-- <div class="col-lg-12">
         <section class="card card-featured-left card-featured-primary mb-4">
             <div class="card-body">
                 <div class="widget-summary">
@@ -19,6 +19,19 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
+    </div> -->
+    <div class="col-lg-12 col-xl-12">
+        <section class="card mt-12">
+            <header class="card-header bg-primary">
+                <div class="card-header-icon">
+                    <i class="fas fa-list-check"></i>
+                </div>
+            </header>
+            <div class="card-body text-center">
+                <h3 class="font-weight-semibold mt-3 text-center"><strong class="amount">Sistem Informasi Monitoring Dinas PUPR Kota Kediri</strong></h3>
+                <p class="text-center">Selamat Datang</p>
             </div>
         </section>
     </div>
@@ -46,7 +59,7 @@
                                 </div>
                             </div>
                             <div class="summary-footer">
-                                <a class="text-muted text-uppercase"><?= $key_anggaran_total->tahun ?></a>
+                                <h3><b><a class="text-muted text-uppercase"><?= $key_anggaran_total->tahun ?></a></b></h3>
                             </div>
                         </div>
                     </div>
@@ -74,7 +87,7 @@
                                 </div>
                             </div>
                             <div class="summary-footer">
-                                <a class="text-muted text-uppercase"><?= $key_anggaran_total->tahun ?></a>
+                                <h3><b><a class="text-muted text-uppercase"><?= $key_anggaran_total->tahun ?></a></b></h3>
                             </div>
                         </div>
                     </div>
@@ -101,7 +114,7 @@
                                 </div>
                             </div>
                             <div class="summary-footer">
-                                <a class="text-muted text-uppercase"><?= $key_anggaran_total->tahun ?></a>
+                                <h3><b><a class="text-muted text-uppercase"><?= $key_anggaran_total->tahun ?></a></b></h3>
                             </div>
                         </div>
                     </div>
@@ -112,7 +125,43 @@
 <?php endforeach ?>
 
 <div class="row">
+    <div class="col-lg-4">
+        <section class="card card-featured-top card-featured-primary mb-4">
+            <header class="card-header">
+                <h2 class="card-title"></h2>
+            </header>
+            <div class="card-body">
 
+                <form id="form" action="<?= base_url('beranda/filter') ?>" class="form-horizontal" method="POST">
+                    <div class="row form-group pb-12">
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label class="col-form-label" for="formGroupExampleInput"><b>Pilih Tahun</b></label>
+                                <select class="form-control" name="filter_tahun" id="formGroupExampleInput">
+                                    <option value="-">-- pilih tahun --</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2027">2027</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label class="col-form-label" for="formGroupExampleInput">/</label>
+                                <button type="submit" class="btn btn-primary form-control" id="formGroupExampleInput">FILTER</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </section>
+    </div>
+</div>
+
+<div class="row">
 
     <div class="col-lg-12">
         <h4 class="font-weight-bold text-dark">BELANJA</h4>
@@ -120,7 +169,7 @@
         <!-- BIDANG -->
         <div class="toggle toggle-primary" data-plugin-toggle>
 
-            <?php foreach ($bidang as $key_bidang) : ?>
+            <?php foreach ($anggaran_bidang as $key_bidang) : ?>
 
                 <section class="toggle">
                     <label><?= $key_bidang->nama_bidang ?></label>

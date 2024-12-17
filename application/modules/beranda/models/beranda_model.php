@@ -9,7 +9,7 @@ class Beranda_model extends CI_Model
         return $this->db->get($table); //sama aja dengan SELECT * FROM table
     }
 
-    public function get_total_anggaran()
+    public function get_total_anggaran($tahun)
     {
         $this->db->select('SUM(nominal_anggaran) AS total_anggaran, 
                             SUM(total_realisasi) AS total_realisasi_anggaran, 
@@ -17,11 +17,12 @@ class Beranda_model extends CI_Model
                             (SUM(total_realisasi) * 100 / SUM(nominal_anggaran)) AS persentase_realisasi_anggaran,
                             (SUM(nominal_anggaran-total_realisasi) * 100 / SUM(nominal_anggaran)) AS persentase_sisa_anggaran,
                             tahun')
+            ->where('tahun = ' . $tahun)
             ->from('view_anggaran_realisasi_rincian');
         return $this->db->get();
     }
 
-    public function get_anggaran_join_bidang()
+    public function get_anggaran_join_bidang($tahun)
     {
         $this->db->select('bidang.id_bidang, bidang.nama_bidang, 
                             SUM(nominal_anggaran) AS total_anggaran_bidang, 
@@ -30,11 +31,12 @@ class Beranda_model extends CI_Model
                             (SUM(total_realisasi) * 100 / SUM(nominal_anggaran)) AS persentase_realisasi_anggaran_bidang')
             ->from('view_anggaran_realisasi_rincian')
             ->join('bidang', 'view_anggaran_realisasi_rincian.id_bidang = bidang.id_bidang', 'right')
+            ->where('tahun = ' . $tahun)
             ->group_by('bidang.id_bidang');
         return $this->db->get();
     }
 
-    public function get_anggaran_join_rekening_program()
+    public function get_anggaran_join_rekening_program($tahun)
     {
         $this->db->select('*, 
                             SUM(nominal_anggaran) AS total_rekening_program, 
@@ -43,11 +45,12 @@ class Beranda_model extends CI_Model
                             (SUM(total_realisasi) * 100 / SUM(nominal_anggaran)) AS persentase_realisasi_rekening_program')
             ->from('view_anggaran_realisasi_rincian')
             ->join('rekening_program', 'view_anggaran_realisasi_rincian.id_rekening_program = rekening_program.id_rekening_program')
+            ->where('tahun = ' . $tahun)
             ->group_by('view_anggaran_realisasi_rincian.id_rekening_program');
         return $this->db->get();
     }
 
-    public function get_anggaran_join_rekening_kegiatan()
+    public function get_anggaran_join_rekening_kegiatan($tahun)
     {
         $this->db->select('*, 
                             SUM(nominal_anggaran) AS total_rekening_kegiatan, 
@@ -56,11 +59,12 @@ class Beranda_model extends CI_Model
                             (SUM(total_realisasi) * 100 / SUM(nominal_anggaran)) AS persentase_realisasi_rekening_kegiatan')
             ->from('view_anggaran_realisasi_rincian')
             ->join('rekening_kegiatan', 'view_anggaran_realisasi_rincian.id_rekening_kegiatan = rekening_kegiatan.id_rekening_kegiatan')
+            ->where('tahun = ' . $tahun)
             ->group_by('view_anggaran_realisasi_rincian.id_rekening_kegiatan');
         return $this->db->get();
     }
 
-    public function get_anggaran_join_rekening_kegiatan_sub()
+    public function get_anggaran_join_rekening_kegiatan_sub($tahun)
     {
         $this->db->select('*, 
                             SUM(nominal_anggaran) AS total_rekening_kegiatan_sub, 
@@ -69,11 +73,12 @@ class Beranda_model extends CI_Model
                             (SUM(total_realisasi) * 100 / SUM(nominal_anggaran)) AS persentase_realisasi_rekening_kegiatan_sub')
             ->from('view_anggaran_realisasi_rincian')
             ->join('rekening_kegiatan_sub', 'view_anggaran_realisasi_rincian.id_rekening_kegiatan_sub = rekening_kegiatan_sub.id_rekening_kegiatan_sub')
+            ->where('tahun = ' . $tahun)
             ->group_by('view_anggaran_realisasi_rincian.id_rekening_kegiatan_sub');
         return $this->db->get();
     }
 
-    public function get_anggaran_join_rekening_belanja()
+    public function get_anggaran_join_rekening_belanja($tahun)
     {
         $this->db->select('*, 
                             SUM(nominal_anggaran) AS total_rekening_belanja, 
@@ -82,11 +87,12 @@ class Beranda_model extends CI_Model
                             (SUM(total_realisasi) * 100 / SUM(nominal_anggaran)) AS persentase_realisasi_rekening_belanja')
             ->from('view_anggaran_realisasi_rincian')
             ->join('rekening_belanja', 'view_anggaran_realisasi_rincian.id_rekening_belanja = rekening_belanja.id_rekening_belanja')
+            ->where('tahun = ' . $tahun)
             ->group_by('view_anggaran_realisasi_rincian.id_rekening_kegiatan_sub, view_anggaran_realisasi_rincian.id_rekening_belanja');
         return $this->db->get();
     }
 
-    public function get_anggaran_join_rekening_belanja_sub()
+    public function get_anggaran_join_rekening_belanja_sub($tahun)
     {
         $this->db->select('*,
                             SUM(nominal_anggaran) AS total_rekening_belanja_sub, 
@@ -95,15 +101,17 @@ class Beranda_model extends CI_Model
                             (SUM(total_realisasi) * 100 / SUM(nominal_anggaran)) AS persentase_realisasi_rekening_belanja_sub')
             ->from('view_anggaran_realisasi_rincian')
             ->join('rekening_belanja_sub', 'view_anggaran_realisasi_rincian.id_rekening_belanja_sub = rekening_belanja_sub.id_rekening_belanja_sub')
+            ->where('tahun = ' . $tahun)
             ->group_by('view_anggaran_realisasi_rincian.id_rekening_kegiatan_sub, view_anggaran_realisasi_rincian.id_rekening_belanja, view_anggaran_realisasi_rincian.id_rekening_belanja_sub');
         return $this->db->get();
     }
 
-    public function get_anggaran_join_rekening_belanja_sub_rincian()
+    public function get_anggaran_join_rekening_belanja_sub_rincian($tahun)
     {
         $this->db->select('*')
             ->from('view_anggaran_realisasi_rincian')
-            ->join('rekening_belanja_sub_rincian', 'view_anggaran_realisasi_rincian.id_rekening_belanja_sub_rincian = rekening_belanja_sub_rincian.id_rekening_belanja_sub_rincian');
+            ->join('rekening_belanja_sub_rincian', 'view_anggaran_realisasi_rincian.id_rekening_belanja_sub_rincian = rekening_belanja_sub_rincian.id_rekening_belanja_sub_rincian')
+            ->where('tahun = ' . $tahun);
         return $this->db->get();
     }
 
