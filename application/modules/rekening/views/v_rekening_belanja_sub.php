@@ -49,7 +49,7 @@
                             $no++; ?>
                             <tr>
                                 <td><?= $no ?></td>
-                                <td><?= $key_rekening_belanja_sub->nama_rekening ?></td>
+                                <td><?= $key_rekening_belanja_sub->nama_rekening_belanja_sub ?></td>
                                 <td><a href="#"><i class="fa-solid fa-gear"></i></a> | <a href="#"><i class="fa-solid fa-trash"></i></a></td>
                             </tr>
                         <?php endforeach ?>

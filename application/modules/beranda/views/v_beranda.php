@@ -115,7 +115,7 @@
                             <div class="form-group">
                                 <label class="col-form-label" for="formGroupExampleInput"><b>Pilih Tahun</b></label>
                                 <select class="form-control" name="filter_tahun" id="formGroupExampleInput">
-                                    <option value="-">-- pilih tahun --</option>
+                                    <option value="">-- pilih tahun --</option>
                                     <option value="2023">2023</option>
                                     <option value="2024">2024</option>
                                     <option value="2025">2025</option>
@@ -193,7 +193,7 @@
                                             if ($key_bidang->id_bidang == $key_rekening_program->id_bidang) { ?>
 
                                                 <section class="toggle">
-                                                    <label><?= $key_rekening_program->kode_rekening ?> - <?= $key_rekening_program->nama_rekening ?></label>
+                                                    <label><?= $key_rekening_program->kode_rekening_program ?> - <?= $key_rekening_program->nama_rekening_program ?></label>
                                                     <div class="toggle-content">
 
                                                         <!-- CONTENT -->
@@ -202,8 +202,8 @@
                                                             <tbody>
                                                                 <tr>
                                                                     <td style="width:40%">
-                                                                        <b><?= $key_rekening_program->nama_rekening ?></b>
-                                                                        <p><span class="badge badge-success">PROGRAM</span><i> Kode : <?= $key_rekening_program->kode_rekening ?></i></p>
+                                                                        <b><?= $key_rekening_program->nama_rekening_program ?></b>
+                                                                        <p><span class="badge badge-success">PROGRAM</span><i> Kode : <?= $key_rekening_program->kode_rekening_program ?></i></p>
                                                                     </td>
                                                                     <td style="width:20%">
                                                                         <b><?= "Rp " . number_format($key_rekening_program->total_rekening_program, 0, ",", ".") . ",-"  ?></b>
@@ -238,7 +238,7 @@
                                                                             if ($key_rekening_program->id_rekening_program == $key_rekening_kegiatan->id_rekening_program) { ?>
 
                                                                                 <section class="toggle">
-                                                                                    <label><?= $key_rekening_kegiatan->kode_rekening ?> - <?= $key_rekening_kegiatan->nama_rekening ?></label>
+                                                                                    <label><?= $key_rekening_kegiatan->kode_rekening_kegiatan ?> - <?= $key_rekening_kegiatan->nama_rekening_kegiatan ?></label>
                                                                                     <div class="toggle-content">
 
                                                                                         <!-- CONTENT -->
@@ -247,8 +247,8 @@
                                                                                             <tbody>
                                                                                                 <tr>
                                                                                                     <td style="width:40%">
-                                                                                                        <b><?= $key_rekening_kegiatan->nama_rekening ?></b>
-                                                                                                        <p><span class="badge badge-success">KEGIATAN</span><i> Kode : <?= $key_rekening_kegiatan->kode_rekening ?></i></p>
+                                                                                                        <b><?= $key_rekening_kegiatan->nama_rekening_kegiatan ?></b>
+                                                                                                        <p><span class="badge badge-success">KEGIATAN</span><i> Kode : <?= $key_rekening_kegiatan->kode_rekening_kegiatan ?></i></p>
                                                                                                     </td>
                                                                                                     <td style="width:20%">
                                                                                                         <b><?= "Rp " . number_format($key_rekening_kegiatan->total_rekening_kegiatan, 0, ",", ".") . ",-"  ?></b>
@@ -282,7 +282,7 @@
                                                                                                             if ($key_rekening_kegiatan->id_rekening_kegiatan == $key_rekening_kegiatan_sub->id_rekening_kegiatan) { ?>
 
                                                                                                                 <section class="toggle">
-                                                                                                                    <label><?= $key_rekening_kegiatan_sub->kode_rekening ?> - <?= $key_rekening_kegiatan_sub->nama_rekening ?></label>
+                                                                                                                    <label><?= $key_rekening_kegiatan_sub->kode_rekening_kegiatan_sub ?> - <?= $key_rekening_kegiatan_sub->nama_rekening_kegiatan_sub ?></label>
                                                                                                                     <div class="toggle-content">
 
                                                                                                                         <!-- CONTENT -->
@@ -291,8 +291,8 @@
                                                                                                                             <tbody>
                                                                                                                                 <tr>
                                                                                                                                     <td style="width:40%">
-                                                                                                                                        <b><?= $key_rekening_kegiatan_sub->nama_rekening ?></b>
-                                                                                                                                        <p><span class="badge badge-success">SUB KEGIATAN</span><i> Kode : <?= $key_rekening_kegiatan_sub->kode_rekening ?></i></p>
+                                                                                                                                        <b><?= $key_rekening_kegiatan_sub->nama_rekening_kegiatan_sub ?></b>
+                                                                                                                                        <p><span class="badge badge-success">SUB KEGIATAN</span><i> Kode : <?= $key_rekening_kegiatan_sub->kode_rekening_kegiatan_sub ?></i></p>
                                                                                                                                     </td>
                                                                                                                                     <td style="width:20%">
                                                                                                                                         <b><?= "Rp " . number_format($key_rekening_kegiatan_sub->total_rekening_kegiatan_sub, 0, ",", ".") . ",-"  ?></b>
@@ -329,7 +329,7 @@
                                                                                                                                         ?>
 
                                                                                                                                                 <section class="toggle">
-                                                                                                                                                    <label><?= $key_rekening_belanja->kode_rekening ?> - <?= $key_rekening_belanja->nama_rekening ?></label>
+                                                                                                                                                    <label><?= $key_rekening_belanja->kode_rekening_belanja ?> - <?= $key_rekening_belanja->nama_rekening_belanja ?></label>
                                                                                                                                                     <div class="toggle-content">
 
                                                                                                                                                         <!-- CONTENT -->
@@ -338,8 +338,8 @@
                                                                                                                                                             <tbody>
                                                                                                                                                                 <tr>
                                                                                                                                                                     <td style="width:40%">
-                                                                                                                                                                        <b><?= $key_rekening_belanja->nama_rekening ?></b>
-                                                                                                                                                                        <p><span class="badge badge-success">BELANJA</span><i> Kode : <?= $key_rekening_belanja->kode_rekening ?></i></p>
+                                                                                                                                                                        <b><?= $key_rekening_belanja->nama_rekening_belanja ?></b>
+                                                                                                                                                                        <p><span class="badge badge-success">BELANJA</span><i> Kode : <?= $key_rekening_belanja->kode_rekening_belanja ?></i></p>
                                                                                                                                                                     </td>
                                                                                                                                                                     <td style="width:20%">
                                                                                                                                                                         <b><?= "Rp " . number_format($key_rekening_belanja->total_rekening_belanja, 0, ",", ".") . ",-"  ?></b>
@@ -377,7 +377,7 @@
                                                                                                                                                                             ) { ?>
 
                                                                                                                                                                                 <section class="toggle">
-                                                                                                                                                                                    <label><?= $key_rekening_belanja_sub->nama_rekening ?></label>
+                                                                                                                                                                                    <label><?= $key_rekening_belanja_sub->nama_rekening_belanja_sub ?></label>
                                                                                                                                                                                     <div class="toggle-content">
 
                                                                                                                                                                                         <!-- CONTENT -->
@@ -386,7 +386,7 @@
                                                                                                                                                                                             <tbody>
                                                                                                                                                                                                 <tr>
                                                                                                                                                                                                     <td style="width:40%">
-                                                                                                                                                                                                        <b><?= $key_rekening_belanja_sub->nama_rekening ?></b>
+                                                                                                                                                                                                        <b><?= $key_rekening_belanja_sub->nama_rekening_belanja_sub ?></b>
                                                                                                                                                                                                         <p><span class="badge badge-success">SUB BELANJA</span></p>
                                                                                                                                                                                                     </td>
                                                                                                                                                                                                     <td style="width:20%">
@@ -429,7 +429,7 @@
                                                                                                                                                                                                         ?>
 
                                                                                                                                                                                                                 <section class="toggle">
-                                                                                                                                                                                                                    <label><?= $key_rekening_belanja_sub_rincian->nama_rekening ?></label>
+                                                                                                                                                                                                                    <label><?= $key_rekening_belanja_sub_rincian->nama_rekening_belanja_sub_rincian ?></label>
                                                                                                                                                                                                                     <div class="toggle-content">
 
                                                                                                                                                                                                                         <!-- CONTENT -->
@@ -438,7 +438,7 @@
                                                                                                                                                                                                                             <tbody>
                                                                                                                                                                                                                                 <tr>
                                                                                                                                                                                                                                     <td style="width:40%">
-                                                                                                                                                                                                                                        <b><?= $key_rekening_belanja_sub_rincian->nama_rekening ?></b>
+                                                                                                                                                                                                                                        <b><?= $key_rekening_belanja_sub_rincian->nama_rekening_belanja_sub_rincian ?></b>
                                                                                                                                                                                                                                         <p><span class="badge badge-success">SUB BELANJA RINCIAN</span><i> Spesifikasi : <?= $key_rekening_belanja_sub_rincian->spesifikasi ?></i></p>
                                                                                                                                                                                                                                     </td>
                                                                                                                                                                                                                                     <td style="width:20%">

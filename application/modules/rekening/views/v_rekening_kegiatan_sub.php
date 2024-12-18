@@ -57,8 +57,8 @@
                             $no++; ?>
                             <tr>
                                 <td><?= $no ?></td>
-                                <td><?= $key_rekening_kegiatan_sub->kode_rekening ?></td>
-                                <td><?= $key_rekening_kegiatan_sub->nama_rekening ?></td>
+                                <td><?= $key_rekening_kegiatan_sub->kode_rekening_kegiatan_sub ?></td>
+                                <td><?= $key_rekening_kegiatan_sub->nama_rekening_kegiatan_sub ?></td>
                                 <td><a href="#"><i class="fa-solid fa-gear"></i></a> | <a href="#"><i class="fa-solid fa-trash"></i></a></td>
                             </tr>
                         <?php endforeach ?>

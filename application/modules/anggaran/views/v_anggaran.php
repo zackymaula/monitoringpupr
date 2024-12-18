@@ -101,9 +101,9 @@
                     </div>
 
                     <div class="form-group row pb-3">
-                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Sub Belanja</b></label>
+                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Sub Belanja</b><span class="required">*</span></label>
                         <div class="col-lg-6">
-                            <select id="5" name="5" data-plugin-selectTwo class="form-control populate">
+                            <select id="5" name="5" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
                                 <option value="">Pilih Sub Belanja</option>
                                 <option value="1">1</option>
                                 <option value="2">2</option>
@@ -121,9 +121,9 @@
                     </div>
 
                     <div class="form-group row pb-3">
-                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Sub Belanja Rincian</b></label>
+                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Sub Belanja Rincian</b><span class="required">*</span></label>
                         <div class="col-lg-6">
-                            <select id="6" name="6" data-plugin-selectTwo class="form-control populate">
+                            <select id="6" name="6" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
                                 <option value="">Pilih Sub Belanja Rincian</option>
                                 <option value="1">1</option>
                                 <option value="2">2</option>
@@ -147,15 +147,17 @@
                         </div>
                     </div>
 
+
                     <div class="form-group row pb-3">
-                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Tahun</b> <span class="required">*</span></label>
+                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Tahun</b><span class="required">*</span></label>
                         <div class="col-lg-6">
-                            <select class="form-control mb-3">
-                                <option>2024</option>
-                                <option>2025</option>
-                                <option>2026</option>
-                                <option>2027</option>
-                                <option>2028</option>
+                            <select id="7" name="7" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                                <option value="">-- pilih tahun --</option>
+                                <option value="2023">2023</option>
+                                <option value="2024">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                                <option value="2027">2027</option>
                             </select>
                         </div>
                     </div>
@@ -179,82 +181,35 @@
             </header>
             <div class="card-body">
 
-                <table class="table table-bordered table-striped mb-0" id="datatable-tabletools">
+                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-tabletools">
 
                     <thead>
                         <tr>
                             <th>No</th>
-                            <th>Kode Rekening</th>
-                            <th>Nama Kegiatan dan Rincian</th>
-                            <th>Anggaran</th>
-                            <th>Edit</th>
+                            <th>BIDANG</th>
+                            <th>SUB KEGIATAN</th>
+                            <th>BELANJA</th>
+                            <th>ANGGARAN BELANJA</th>
+                            <th>TAHUN</th>
+                            <th>EDIT</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>1.03.02</td>
-                            <td>PROGRAM PENGELOLAAN SUMBER DAYA AIR (SDA)</td>
-                            <td>6.000.000.000</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>1.03.02.2.01</td>
-                            <td>Pengelolaan SDA dan Bangunan Pengaman Pantai pada Wilayah Sungai (WS) dalam 1 (Satu) Daerah Kabupaten/Kota</td>
-                            <td>6.000.000.000</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>1.03.02.2.01.0115</td>
-                            <td>Pembangunan Tanggul Sungai</td>
-                            <td>6.000.000.000</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td>5.2.04.02.04.0005</td>
-                            <td>Belanja Modal Bangunan Pengaman Pengamanan Sungai/Pantai</td>
-                            <td>6.000.000.000</td>
-                            <td><a href="#"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-                        <!-- <tr>
-                            <td>5</td>
-                            <td></td>
-                            <td>[ - ] Pembangunan Parapet dan Dinding Penahan Kel. Tamanan</td>
-                            <td>6.000.000.000</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>6</td>
-                            <td></td>
-                            <td>Fisik</td>
-                            <td>6.000.000.000</td>
-                            <td><a href="#"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>7</td>
-                            <td></td>
-                            <td>Perencanaan</td>
-                            <td>6.000.000.000</td>
-                            <td><a href="#"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>8</td>
-                            <td></td>
-                            <td>Pengawasan</td>
-                            <td>6.000.000.000</td>
-                            <td><a href="#"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>9</td>
-                            <td></td>
-                            <td>Biaya Umum</td>
-                            <td>6.000.000.000</td>
-                            <td><a href="#"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr> -->
 
+                    <tbody>
+                        <?php
+                        $no = 0;
+                        foreach ($anggaran as $key_anggaran) :
+                            $no++; ?>
+                            <tr>
+                                <td><?= $no ?></td>
+                                <td><?= $key_anggaran->nama_bidang ?></td>
+                                <td><i><?= $key_anggaran->kode_rekening_kegiatan_sub ?></i> <br> <?= $key_anggaran->nama_rekening_kegiatan_sub ?></td>
+                                <td><i><?= $key_anggaran->kode_rekening_belanja ?></i> <br> <?= $key_anggaran->nama_rekening_belanja ?></td>
+                                <td><?= "Rp " . number_format($key_anggaran->total_rekening_belanja, 0, ",", ".") . ",-" ?></td>
+                                <td><?= $key_anggaran->tahun ?></td>
+                                <td><a href="#"><i class="fa-solid fa-gear"></i></a></td> <!-- | <a href="#"><i class="fa-solid fa-trash"></i></a> -->
+                            </tr>
+                        <?php endforeach ?>
                     </tbody>
                 </table>
             </div>
