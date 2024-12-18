@@ -1,6 +1,9 @@
 <div class="row">
     <div class="col-lg-12">
-        <form id="form" action="#" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');">
+
+        <?= $this->session->flashdata('pesan'); ?>
+
+        <form id="form" action="<?= base_url('rekening/rekening_kegiatan_sub/insert') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');">
             <section class="card card-primary">
                 <header class="card-header">
                     <h2 class="card-title">Tambah <?= $title ?></h2>
@@ -10,14 +13,14 @@
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2"><b>Kode <?= $title ?></b> <span class="required">*</span></label>
                         <div class="col-sm-6">
-                            <input type="text" name="rekening" class="form-control" required autofocus>
+                            <input type="text" name="kode_rekening_kegiatan_sub" class="form-control" required autofocus>
                         </div>
                     </div>
 
                     <div class="form-group row pb-3">
                         <label class="col-sm-3 control-label text-sm-end pt-2" for="textareaAutosize"><b>Nama Sub Kegiatan</b> <span class="required">*</span></label>
                         <div class="col-sm-6">
-                            <textarea class="form-control" rows="3" id="textareaAutosize" data-plugin-textarea-autosize required></textarea>
+                            <textarea class="form-control" name="nama_rekening_kegiatan_sub" rows="3" id="textareaAutosize" data-plugin-textarea-autosize required></textarea>
                         </div>
                     </div>
 
