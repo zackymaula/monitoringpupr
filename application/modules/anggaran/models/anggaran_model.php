@@ -21,6 +21,16 @@ class Anggaran_model extends CI_Model
         return $this->db->get();
     }
 
+    public function get_data_pilih($pilih_bidang, $pilih_rekening_program)
+    {
+        $this->db->select('*')
+            ->from('bidang, rekening_program')
+            // ->join('rekening_program', 'NATURAL')
+            ->where('id_bidang', $pilih_bidang)
+            ->where('id_rekening_program', $pilih_rekening_program);
+        return $this->db->get();
+    }
+
     public function insert_data($data, $table)
     {
         $this->db->insert($table, $data);
