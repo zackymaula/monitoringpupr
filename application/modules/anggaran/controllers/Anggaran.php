@@ -31,12 +31,8 @@ class Anggaran extends CI_Controller
 
     public function input_rincian()
     {
-        $data['title'] = 'Anggaran Input Rincian';
+        $data['title'] = ' Tambah Anggaran Rincian';
 
-        // $data['data_pilih'] = array(
-        //     'pilih_tahun' => $this->input->post('pilih_tahun'),
-        //     'pilih_bidang' => $this->input->post('pilih_bidang'),
-        // );
 
         $pilih_tahun = $this->input->post('pilih_tahun');
         $pilih_bidang = $this->input->post('pilih_bidang');
@@ -46,11 +42,37 @@ class Anggaran extends CI_Controller
         $pilih_rekening_belanja = $this->input->post('pilih_rekening_belanja');
         $pilih_rekening_belanja_sub = $this->input->post('pilih_rekening_belanja_sub');
 
-        $data['data_pilih'] = $this->anggaran_model->get_data_pilih($pilih_bidang, $pilih_rekening_program)->result();
+        $data['pilih_tahun'] = array(
+            'pilih_tahun' =>  $pilih_tahun
+        );
+
+
+        $data['data_pilih'] = $this->anggaran_model->get_data_pilih(
+            $pilih_bidang,
+            $pilih_rekening_program,
+            $pilih_rekening_kegiatan,
+            $pilih_rekening_kegiatan_sub,
+            $pilih_rekening_belanja,
+            $pilih_rekening_belanja_sub
+        )->result();
+
+        $data['data_pilih_belanja_sub_rincian'] = $this->anggaran_model->get_data_pilih_belanja_sub_rincian(
+            $pilih_bidang,
+            $pilih_rekening_program,
+            $pilih_rekening_kegiatan,
+            $pilih_rekening_kegiatan_sub,
+            $pilih_rekening_belanja,
+            $pilih_rekening_belanja_sub,
+            $pilih_tahun
+        )->result();
+
+        $data['rekening_belanja_sub_rincian'] = $this->anggaran_model->get_data('rekening_belanja_sub_rincian')->result();
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
         $this->load->view('v_anggaran_input_rincian');
         $this->load->view('../../templates/footer');
     }
+
+    public function input_rincian_proses() {}
 }

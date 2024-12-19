@@ -31,6 +31,7 @@
                                     <option value="<?= $key_bidang->id_bidang ?>"><?= $key_bidang->nama_bidang ?></option>
                                 <?php endforeach ?>
                             </select>
+                            <span class="help-block"><code>Catatan : Jika belum tersedia silahkan ditambahkan pada menu Input Rekening & Kegiatan</code></span>
                         </div>
                     </div>
 
@@ -46,6 +47,7 @@
                                     </option>
                                 <?php endforeach ?>
                             </select>
+                            <span class="help-block"><code>Catatan : Jika belum tersedia silahkan ditambahkan pada menu Input Rekening & Kegiatan</code></span>
                         </div>
                     </div>
                     <div class="form-group row pb-3">
@@ -60,6 +62,7 @@
                                     </option>
                                 <?php endforeach ?>
                             </select>
+                            <span class="help-block"><code>Catatan : Jika belum tersedia silahkan ditambahkan pada menu Input Rekening & Kegiatan</code></span>
                         </div>
                     </div>
                     <div class="form-group row pb-3">
@@ -74,6 +77,7 @@
                                     </option>
                                 <?php endforeach ?>
                             </select>
+                            <span class="help-block"><code>Catatan : Jika belum tersedia silahkan ditambahkan pada menu Input Rekening & Kegiatan</code></span>
                         </div>
                     </div>
                     <div class="form-group row pb-3">
@@ -88,6 +92,7 @@
                                     </option>
                                 <?php endforeach ?>
                             </select>
+                            <span class="help-block"><code>Catatan : Jika belum tersedia silahkan ditambahkan pada menu Input Rekening & Kegiatan</code></span>
                         </div>
                     </div>
 
@@ -102,37 +107,9 @@
                                     </option>
                                 <?php endforeach ?>
                             </select>
+                            <span class="help-block"><code>Catatan : Jika belum tersedia silahkan ditambahkan pada menu Input Rekening & Kegiatan</code></span>
                         </div>
                     </div>
-
-                    <!-- <div class="form-group row pb-3">
-                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Pilih Sub Belanja Rincian</b><span class="required">*</span></label>
-                        <div class="col-lg-6">
-                            <select id="6" name="6" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
-                                <option value="">Pilih Sub Belanja Rincian</option>
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                                <option value="4">4</option>
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                                <option value="4">4</option>
-                                <option value="5">5</option>
-                            </select>
-                        </div>
-                    </div> -->
-
-                    <!-- <div class="form-group row pb-3">
-                        <label class="col-lg-3 control-label text-lg-end pt-2"><b>Anggaran</b> <span class="required">*</span></label>
-                        <div class="col-lg-6">
-                            <input type="number" name="anggaran" class="form-control" title="Mohon isi nominal anggaran" required>
-                        </div>
-                    </div> -->
-
-
 
                 </div>
                 <footer class="card-footer text-end">

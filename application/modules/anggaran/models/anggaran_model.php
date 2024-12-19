@@ -21,13 +21,50 @@ class Anggaran_model extends CI_Model
         return $this->db->get();
     }
 
-    public function get_data_pilih($pilih_bidang, $pilih_rekening_program)
-    {
+    public function get_data_pilih(
+        $pilih_bidang,
+        $pilih_rekening_program,
+        $pilih_rekening_kegiatan,
+        $pilih_rekening_kegiatan_sub,
+        $pilih_rekening_belanja,
+        $pilih_rekening_belanja_sub
+    ) {
         $this->db->select('*')
-            ->from('bidang, rekening_program')
-            // ->join('rekening_program', 'NATURAL')
+            ->from('bidang, rekening_program, rekening_kegiatan, rekening_kegiatan_sub, rekening_belanja, rekening_belanja_sub')
             ->where('id_bidang', $pilih_bidang)
-            ->where('id_rekening_program', $pilih_rekening_program);
+            ->where('id_rekening_program', $pilih_rekening_program)
+            ->where('id_rekening_kegiatan', $pilih_rekening_kegiatan)
+            ->where('id_rekening_kegiatan_sub', $pilih_rekening_kegiatan_sub)
+            ->where('id_rekening_belanja', $pilih_rekening_belanja)
+            ->where('id_rekening_belanja_sub', $pilih_rekening_belanja_sub);
+        return $this->db->get();
+    }
+
+    public function get_data_pilih_belanja_sub_rincian(
+        $pilih_bidang,
+        $pilih_rekening_program,
+        $pilih_rekening_kegiatan,
+        $pilih_rekening_kegiatan_sub,
+        $pilih_rekening_belanja,
+        $pilih_rekening_belanja_sub,
+        $pilih_tahun
+    ) {
+        $this->db->select('*')
+            ->from('anggaran')
+            ->join('bidang', 'anggaran.id_bidang = bidang.id_bidang')
+            ->join('rekening_program', 'anggaran.id_rekening_program = rekening_program.id_rekening_program')
+            ->join('rekening_kegiatan', 'anggaran.id_rekening_kegiatan = rekening_kegiatan.id_rekening_kegiatan')
+            ->join('rekening_kegiatan_sub', 'anggaran.id_rekening_kegiatan_sub = rekening_kegiatan_sub.id_rekening_kegiatan_sub')
+            ->join('rekening_belanja', 'anggaran.id_rekening_belanja = rekening_belanja.id_rekening_belanja')
+            ->join('rekening_belanja_sub', 'anggaran.id_rekening_belanja_sub = rekening_belanja_sub.id_rekening_belanja_sub')
+            ->join('rekening_belanja_sub_rincian', 'anggaran.id_rekening_belanja_sub_rincian = rekening_belanja_sub_rincian.id_rekening_belanja_sub_rincian')
+            ->where('anggaran.id_bidang', $pilih_bidang)
+            ->where('anggaran.id_rekening_program', $pilih_rekening_program)
+            ->where('anggaran.id_rekening_kegiatan', $pilih_rekening_kegiatan)
+            ->where('anggaran.id_rekening_kegiatan_sub', $pilih_rekening_kegiatan_sub)
+            ->where('anggaran.id_rekening_belanja', $pilih_rekening_belanja)
+            ->where('anggaran.id_rekening_belanja_sub', $pilih_rekening_belanja_sub)
+            ->where('anggaran.tahun', $pilih_tahun);
         return $this->db->get();
     }
 
