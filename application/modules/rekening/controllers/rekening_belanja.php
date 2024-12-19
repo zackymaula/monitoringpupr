@@ -59,4 +59,33 @@ class Rekening_Belanja extends CI_Controller
 												</div>');
         redirect('rekening/rekening_belanja');
     }
+
+
+    public function insert_belanja_sub()
+    {
+        $data = array(
+            'nama_rekening_belanja_sub' => $this->input->post('nama_rekening_belanja_sub'),
+        );
+
+        $this->rekening_model->insert_data($data, 'rekening_belanja_sub');
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													Data berhasil ditambahkan !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+        redirect('rekening/rekening_belanja/sub');
+    }
+
+    public function insert_belanja_sub_rincian()
+    {
+        $data = array(
+            'nama_rekening_belanja_sub_rincian' => $this->input->post('nama_rekening_belanja_sub_rincian'),
+        );
+
+        $this->rekening_model->insert_data($data, 'rekening_belanja_sub_rincian');
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													Data berhasil ditambahkan !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+        redirect('rekening/rekening_belanja/sub_rincian');
+    }
 }
