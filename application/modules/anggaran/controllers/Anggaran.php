@@ -29,24 +29,75 @@ class Anggaran extends CI_Controller
         $this->load->view('../../templates/footer');
     }
 
-    public function input_rincian()
+    public function input_rekening_belanja_sub_rincian()
     {
-        $data['title'] = ' Tambah Anggaran Rincian';
+        $this->menampilkan_data_anggaran_kembali('');
+    }
 
-
-        $pilih_tahun = $this->input->post('pilih_tahun');
-        $pilih_bidang = $this->input->post('pilih_bidang');
-        $pilih_rekening_program = $this->input->post('pilih_rekening_program');
-        $pilih_rekening_kegiatan = $this->input->post('pilih_rekening_kegiatan');
-        $pilih_rekening_kegiatan_sub = $this->input->post('pilih_rekening_kegiatan_sub');
-        $pilih_rekening_belanja = $this->input->post('pilih_rekening_belanja');
-        $pilih_rekening_belanja_sub = $this->input->post('pilih_rekening_belanja_sub');
-
-        $data['pilih_tahun'] = array(
-            'pilih_tahun' =>  $pilih_tahun
+    public function input_rekening_belanja_sub_rincian_proses()
+    {
+        //INPUT KE DATABASE
+        $data_input_anggaran = array(
+            'tahun' => $this->input->post('input_tahun'),
+            'id_bidang' => $this->input->post('input_bidang'),
+            'id_rekening_program' => $this->input->post('input_rekening_program'),
+            'id_rekening_kegiatan' => $this->input->post('input_rekening_kegiatan'),
+            'id_rekening_kegiatan_sub' => $this->input->post('input_rekening_kegiatan_sub'),
+            'id_rekening_belanja' => $this->input->post('input_rekening_belanja'),
+            'id_rekening_belanja_sub' => $this->input->post('input_rekening_belanja_sub'),
+            'id_rekening_belanja_sub_rincian' => $this->input->post('input_rekening_belanja_sub_rincian'),
+            'spesifikasi' => $this->input->post('input_spesifikasi'),
+            'nominal_anggaran' => $this->input->post('input_anggaran'),
         );
 
 
+        $this->anggaran_model->insert_data($data_input_anggaran, 'anggaran');
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													Data berhasil ditambahkan !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+
+        $this->menampilkan_data_anggaran_kembali('');
+    }
+
+    function delete_rekening_belanja_sub_rincian($id_anggaran)
+    {
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													Data berhasil dihapus !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+        $this->menampilkan_data_anggaran_kembali($id_anggaran);
+    }
+
+    //PROSES UNTUK MENAMPILKAN DATA KEMBALI KE HALAMAN INPUT belanja_sub_rincian
+    function menampilkan_data_anggaran_kembali($id_anggaran)
+    {
+        $data['title'] = ' Tambah Anggaran Rincian';
+
+        //GET DATA DARI DATABASE UNTUK DITAMPILKAN ULANG
+
+        $data_anggaran = $this->anggaran_model->get_data_anggaran($id_anggaran)->row_array();
+
+        if ($id_anggaran != '') {
+
+            $pilih_tahun = $data_anggaran['tahun'];
+            $pilih_bidang = $data_anggaran['id_bidang'];
+            $pilih_rekening_program = $data_anggaran['id_rekening_program'];
+            $pilih_rekening_kegiatan = $data_anggaran['id_rekening_kegiatan'];
+            $pilih_rekening_kegiatan_sub = $data_anggaran['id_rekening_kegiatan_sub'];
+            $pilih_rekening_belanja = $data_anggaran['id_rekening_belanja'];
+            $pilih_rekening_belanja_sub = $data_anggaran['id_rekening_belanja_sub'];
+        } else {
+            $pilih_tahun = $this->input->post('input_tahun');
+            $pilih_bidang = $this->input->post('input_bidang');
+            $pilih_rekening_program = $this->input->post('input_rekening_program');
+            $pilih_rekening_kegiatan = $this->input->post('input_rekening_kegiatan');
+            $pilih_rekening_kegiatan_sub = $this->input->post('input_rekening_kegiatan_sub');
+            $pilih_rekening_belanja = $this->input->post('input_rekening_belanja');
+            $pilih_rekening_belanja_sub = $this->input->post('input_rekening_belanja_sub');
+        }
+
+        //MENAMPILKAN DETAIL DATA YANG DI FORM
         $data['data_pilih'] = $this->anggaran_model->get_data_pilih(
             $pilih_bidang,
             $pilih_rekening_program,
@@ -55,7 +106,21 @@ class Anggaran extends CI_Controller
             $pilih_rekening_belanja,
             $pilih_rekening_belanja_sub
         )->result();
+        $data['pilih_tahun'] = array(
+            'pilih_tahun' =>  $pilih_tahun
+        );
 
+        //MENAMPIKAN LIST DATA belanja_sub_rincian YANG DI FORM DROPDOWN
+        $data['rekening_belanja_sub_rincian'] = $this->anggaran_model->get_data('rekening_belanja_sub_rincian')->result();
+
+        if ($id_anggaran != '') {
+            $where_anggaran = array('id_anggaran' => $id_anggaran);
+            $this->anggaran_model->delete_data($where_anggaran, 'anggaran');
+            $where_realisasi = array('id_anggaran' => $id_anggaran);
+            $this->anggaran_model->delete_data($where_realisasi, 'realisasi');
+        }
+
+        //MENAMPILKAN LIST DATA belanja_sub_rincian YANG DI LISTVIEW BAWAH
         $data['data_pilih_belanja_sub_rincian'] = $this->anggaran_model->get_data_pilih_belanja_sub_rincian(
             $pilih_bidang,
             $pilih_rekening_program,
@@ -66,13 +131,9 @@ class Anggaran extends CI_Controller
             $pilih_tahun
         )->result();
 
-        $data['rekening_belanja_sub_rincian'] = $this->anggaran_model->get_data('rekening_belanja_sub_rincian')->result();
-
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
         $this->load->view('v_anggaran_input_rincian');
         $this->load->view('../../templates/footer');
     }
-
-    public function input_rincian_proses() {}
 }

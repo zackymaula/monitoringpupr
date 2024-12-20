@@ -347,14 +347,14 @@ DROP TABLE IF EXISTS `rekening_belanja`;
 
 CREATE TABLE `rekening_belanja` (
   `id_rekening_belanja` int(10) NOT NULL AUTO_INCREMENT,
-  `kode_rekening` char(50) NOT NULL,
-  `nama_rekening` text DEFAULT NULL,
+  `kode_rekening_belanja` char(50) NOT NULL,
+  `nama_rekening_belanja` text DEFAULT NULL,
   PRIMARY KEY (`id_rekening_belanja`)
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `rekening_belanja` */
 
-insert  into `rekening_belanja`(`id_rekening_belanja`,`kode_rekening`,`nama_rekening`) values 
+insert  into `rekening_belanja`(`id_rekening_belanja`,`kode_rekening_belanja`,`nama_rekening_belanja`) values 
 (1,'5.1.02.01.01.0024','Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Tulis Kantor'),
 (2,'5.1.02.01.01.0026','Belanja Alat/Bahan untuk Kegiatan Kantor- Bahan Cetak'),
 (3,'5.1.02.01.01.0052','Belanja Makanan dan Minuman Rapat'),
@@ -367,7 +367,9 @@ insert  into `rekening_belanja`(`id_rekening_belanja`,`kode_rekening`,`nama_reke
 (10,'5.1.02.02.01.0016','Belanja Jasa Tenaga Penanganan Prasarana dan Sarana Umum'),
 (11,'5.1.02.03.03.0001','Belanja Pemeliharaan Bangunan Gedung-Bangunan Gedung Tempat Kerja-Bangunan Gedung Kantor'),
 (12,'5.2.04.02.06.0006','Belanja Modal Bangunan Air Bersih/Air Baku Lainnya'),
-(13,'5.2.04.02.07.0006','Belanja Modal Bangunan Air Kotor Lainnya');
+(13,'5.2.04.02.07.0006','Belanja Modal Bangunan Air Kotor Lainnya'),
+(14,'5.1.02.01.01.0025','Belanja Alat/Bahan untuk Kegiatan Kantor- Kertas dan Cover'),
+(15,'5.1.02.01.02.0012','Belanja Pipa-Pipa Plastik PVC (UPVC)');
 
 /*Table structure for table `rekening_belanja_sub` */
 
@@ -375,13 +377,13 @@ DROP TABLE IF EXISTS `rekening_belanja_sub`;
 
 CREATE TABLE `rekening_belanja_sub` (
   `id_rekening_belanja_sub` int(10) NOT NULL AUTO_INCREMENT,
-  `nama_rekening` text DEFAULT NULL,
+  `nama_rekening_belanja_sub` text DEFAULT NULL,
   PRIMARY KEY (`id_rekening_belanja_sub`)
-) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `rekening_belanja_sub` */
 
-insert  into `rekening_belanja_sub`(`id_rekening_belanja_sub`,`nama_rekening`) values 
+insert  into `rekening_belanja_sub`(`id_rekening_belanja_sub`,`nama_rekening_belanja_sub`) values 
 (1,'Belanja Alat tulis Kantor'),
 (2,'Kertas dan Cover'),
 (3,'Makan Minum Rapat'),
@@ -400,7 +402,10 @@ insert  into `rekening_belanja_sub`(`id_rekening_belanja_sub`,`nama_rekening`) v
 (16,'Operasi dan Pemeliharaan Sistem Penyediaan Air Minum'),
 (17,'Pembangunan IPLT Kota Kediri Sumber Dana : Dana Transfer Umum-Dana Alokasi Umum'),
 (18,'Pembangunan IPAL Pondok Lirboyo Sumber Dana : Dana Transfer Umum-Dana Alokasi Umum'),
-(19,'Pembangunan IPAL Pondok Lirboyo ( Sisi Barat Pondok Induk ) Sumber Dana : Dana Transfer Umum-Dana Alokasi Umum');
+(19,'Pembangunan IPAL Pondok Lirboyo ( Sisi Barat Pondok Induk ) Sumber Dana : Dana Transfer Umum-Dana Alokasi Umum'),
+(21,'Belanja Pipa-Pipa Lainnya'),
+(22,'Rehabilitasi Jembatan RT.04 RW.01 Jl. Ngampel Raya'),
+(23,'Rehabilitasi Pilar Jembatan Brawijaya');
 
 /*Table structure for table `rekening_belanja_sub_rincian` */
 
@@ -408,13 +413,13 @@ DROP TABLE IF EXISTS `rekening_belanja_sub_rincian`;
 
 CREATE TABLE `rekening_belanja_sub_rincian` (
   `id_rekening_belanja_sub_rincian` int(10) NOT NULL AUTO_INCREMENT,
-  `nama_rekening` text DEFAULT NULL,
+  `nama_rekening_belanja_sub_rincian` text DEFAULT NULL,
   PRIMARY KEY (`id_rekening_belanja_sub_rincian`)
-) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `rekening_belanja_sub_rincian` */
 
-insert  into `rekening_belanja_sub_rincian`(`id_rekening_belanja_sub_rincian`,`nama_rekening`) values 
+insert  into `rekening_belanja_sub_rincian`(`id_rekening_belanja_sub_rincian`,`nama_rekening_belanja_sub_rincian`) values 
 (1,'Ballpoint'),
 (2,'Binder Clips'),
 (3,'Kertas HVS'),
@@ -437,7 +442,12 @@ insert  into `rekening_belanja_sub_rincian`(`id_rekening_belanja_sub_rincian`,`n
 (21,'Tukang'),
 (22,'Pemeliharaan Rutin Gedung Negara'),
 (23,'Trigonal Clip'),
-(24,'Kaos Lapangan');
+(24,'Kaos Lapangan'),
+(25,'Pipa PVC'),
+(26,'Jembatan'),
+(27,'Jasa Konsultansi Perencanaan Konstruksi Lainnya (Non Bangunan Gedung Negara)'),
+(28,'Jasa Konsultansi Pengawasan Konstruksi Lainnya (Non Bangunan Gedung Negara)'),
+(29,'Biaya Pengelolaan Konstruksi Lainnya (Non Bangunan Gedung Negara)');
 
 /*Table structure for table `rekening_kegiatan` */
 
@@ -445,19 +455,20 @@ DROP TABLE IF EXISTS `rekening_kegiatan`;
 
 CREATE TABLE `rekening_kegiatan` (
   `id_rekening_kegiatan` int(10) NOT NULL AUTO_INCREMENT,
-  `kode_rekening` char(50) NOT NULL,
-  `nama_rekening` text DEFAULT NULL,
+  `kode_rekening_kegiatan` char(50) NOT NULL,
+  `nama_rekening_kegiatan` text DEFAULT NULL,
   PRIMARY KEY (`id_rekening_kegiatan`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `rekening_kegiatan` */
 
-insert  into `rekening_kegiatan`(`id_rekening_kegiatan`,`kode_rekening`,`nama_rekening`) values 
+insert  into `rekening_kegiatan`(`id_rekening_kegiatan`,`kode_rekening_kegiatan`,`nama_rekening_kegiatan`) values 
 (1,'1.03.01.2.01','Perencanaan, Penganggaran, dan Evaluasi Kinerja Perangkat Daerah'),
 (2,'1.03.01.2.02','Administrasi Keuangan Perangkat Daerah'),
 (3,'1.03.02.2.01','Pengelolaan SDA dan Bangunan Pengaman Pantai pada Wilayah Sungai (WS) dalam 1 (Satu) Daerah Kabupaten/Kota'),
 (4,'1.03.03.2.01','Pengelolaan dan Pengembangan Sistem Penyediaan Air Minum (SPAM) di Daerah Kabupaten/Kota'),
-(5,'1.03.05.2.01','Pengelolaan dan Pengembangan Sistem Air Limbah Domestik dalam Daerah Kabupaten/Kota');
+(5,'1.03.05.2.01','Pengelolaan dan Pengembangan Sistem Air Limbah Domestik dalam Daerah Kabupaten/Kota'),
+(6,'1.03.10.2.01','Penyelenggaraan Jalan Kabupaten/Kota');
 
 /*Table structure for table `rekening_kegiatan_sub` */
 
@@ -465,14 +476,14 @@ DROP TABLE IF EXISTS `rekening_kegiatan_sub`;
 
 CREATE TABLE `rekening_kegiatan_sub` (
   `id_rekening_kegiatan_sub` int(10) NOT NULL AUTO_INCREMENT,
-  `kode_rekening` char(50) NOT NULL,
-  `nama_rekening` text DEFAULT NULL,
+  `kode_rekening_kegiatan_sub` char(50) NOT NULL,
+  `nama_rekening_kegiatan_sub` text DEFAULT NULL,
   PRIMARY KEY (`id_rekening_kegiatan_sub`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `rekening_kegiatan_sub` */
 
-insert  into `rekening_kegiatan_sub`(`id_rekening_kegiatan_sub`,`kode_rekening`,`nama_rekening`) values 
+insert  into `rekening_kegiatan_sub`(`id_rekening_kegiatan_sub`,`kode_rekening_kegiatan_sub`,`nama_rekening_kegiatan_sub`) values 
 (1,'1.03.01.2.01.0001','Penyusunan Dokumen Perencanaan Perangkat Daerah'),
 (2,'1.03.01.2.01.0006','Koordinasi dan Penyusunan Laporan Capaian Kinerja dan Ikhtisar Realisasi Kinerja SKPD'),
 (3,'1.03.01.2.02.0001','Penyediaan Gaji dan Tunjangan ASN'),
@@ -481,7 +492,8 @@ insert  into `rekening_kegiatan_sub`(`id_rekening_kegiatan_sub`,`kode_rekening`,
 (6,'1.03.02.2.01.0115','Pembangunan Tanggul Sungai'),
 (7,'1.03.03.2.01.0029','Operasi dan Pemeliharaan Sistem Penyediaan Air Minum (SPAM)'),
 (8,'1.03.03.2.01.0032','Perluasan Sistem Penyediaan Air Minum (SPAM) Jaringan Perpipaan'),
-(9,'1.03.05.2.01.0031','Pembangunan Sistem Pengelolaan Air Limbah Domestik (SPALD) Terpusat Skala Kawasan Tertentu');
+(9,'1.03.05.2.01.0031','Pembangunan Sistem Pengelolaan Air Limbah Domestik (SPALD) Terpusat Skala Kawasan Tertentu'),
+(10,'1.03.10.2.01.0039','Rehabilitasi Jembatan');
 
 /*Table structure for table `rekening_program` */
 
@@ -489,18 +501,19 @@ DROP TABLE IF EXISTS `rekening_program`;
 
 CREATE TABLE `rekening_program` (
   `id_rekening_program` int(10) NOT NULL AUTO_INCREMENT,
-  `kode_rekening` char(50) NOT NULL,
-  `nama_rekening` text DEFAULT NULL,
+  `kode_rekening_program` char(50) NOT NULL,
+  `nama_rekening_program` text DEFAULT NULL,
   PRIMARY KEY (`id_rekening_program`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `rekening_program` */
 
-insert  into `rekening_program`(`id_rekening_program`,`kode_rekening`,`nama_rekening`) values 
+insert  into `rekening_program`(`id_rekening_program`,`kode_rekening_program`,`nama_rekening_program`) values 
 (1,'1.03.01','PROGRAM PENUNJANG URUSAN PEMERINTAHAN DAERAH KABUPATEN/KOTA'),
 (2,'1.03.02','PROGRAM PENGELOLAAN SUMBER DAYA AIR (SDA)'),
 (3,'1.03.03','PROGRAM PENGELOLAAN DAN PENGEMBANGAN SISTEM PENYEDIAAN AIR MINUM'),
-(4,'1.03.05','PROGRAM PENGELOLAAN DAN PENGEMBANGAN SISTEM AIR LIMBAH');
+(4,'1.03.05','PROGRAM PENGELOLAAN DAN PENGEMBANGAN SISTEM AIR LIMBAH'),
+(5,'1.03.10','PROGRAM PENYELENGGARAAN JALAN');
 
 /*Table structure for table `view_anggaran_realisasi_rincian` */
 

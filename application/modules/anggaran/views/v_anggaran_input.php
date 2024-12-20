@@ -1,7 +1,7 @@
 <div class="row">
 
     <div class="col-lg-12">
-        <form id="form" action="<?= base_url('anggaran/input_rincian') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk melanjutkan?');">
+        <form id="form" action="<?= base_url('anggaran/input_rekening_belanja_sub_rincian') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk melanjutkan?');">
             <section class="card card-primary">
                 <header class="card-header">
                     <h2 class="card-title">Tambah <?= $title ?></h2>
@@ -11,7 +11,7 @@
                     <div class="form-group row pb-3">
                         <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Tahun</b><span class="required">*</span></label>
                         <div class="col-lg-10">
-                            <select id="pilih_tahun" name="pilih_tahun" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                            <select id="pilih_tahun" name="input_tahun" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
                                 <option value="">-- pilih tahun --</option>
                                 <option value="2023">2023</option>
                                 <option value="2024">2024</option>
@@ -25,7 +25,7 @@
                     <div class="form-group row pb-3">
                         <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Bidang</b> <span class="required">*</span></label>
                         <div class="col-lg-10">
-                            <select id="pilih_bidang" name="pilih_bidang" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                            <select id="pilih_bidang" name="input_bidang" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
                                 <option value="">-- pilih bidang --</option>
                                 <?php foreach ($bidang as $key_bidang) : ?>
                                     <option value="<?= $key_bidang->id_bidang ?>"><?= $key_bidang->nama_bidang ?></option>
@@ -38,7 +38,7 @@
                     <div class="form-group row pb-3">
                         <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Rekening Program</b> <span class="required">*</span></label>
                         <div class="col-lg-10">
-                            <select id="pilih_rekening_program" name="pilih_rekening_program" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                            <select id="pilih_rekening_program" name="input_rekening_program" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
                                 <option value="">-- pilih rekening program --</option>
                                 <?php foreach ($rekening_program as $key_rekening_program) : ?>
                                     <option value="<?= $key_rekening_program->id_rekening_program ?>">
@@ -53,7 +53,7 @@
                     <div class="form-group row pb-3">
                         <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Rekening Kegiatan</b> <span class="required">*</span></label>
                         <div class="col-lg-10">
-                            <select id="pilih_rekening_kegiatan" name="pilih_rekening_kegiatan" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                            <select id="pilih_rekening_kegiatan" name="input_rekening_kegiatan" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
                                 <option value="">-- pilih rekening kegiatan --</option>
                                 <?php foreach ($rekening_kegiatan as $key_rekening_kegiatan) : ?>
                                     <option value="<?= $key_rekening_kegiatan->id_rekening_kegiatan ?>">
@@ -68,7 +68,7 @@
                     <div class="form-group row pb-3">
                         <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Rekening Sub Kegiatan</b> <span class="required">*</span></label>
                         <div class="col-lg-10">
-                            <select id="pilih_rekening_kegiatan_sub" name="pilih_rekening_kegiatan_sub" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                            <select id="pilih_rekening_kegiatan_sub" name="input_rekening_kegiatan_sub" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
                                 <option value="">-- pilih rekening sub kegiatan --</option>
                                 <?php foreach ($rekening_kegiatan_sub as $key_rekening_kegiatan_sub) : ?>
                                     <option value="<?= $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub ?>">
@@ -83,7 +83,7 @@
                     <div class="form-group row pb-3">
                         <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Rekening Belanja</b> <span class="required">*</span></label>
                         <div class="col-lg-10">
-                            <select id="pilih_rekening_belanja" name="pilih_rekening_belanja" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                            <select id="pilih_rekening_belanja" name="input_rekening_belanja" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
                                 <option value="">-- pilih rekening belanja --</option>
                                 <?php foreach ($rekening_belanja as $key_rekening_belanja) : ?>
                                     <option value="<?= $key_rekening_belanja->id_rekening_belanja ?>">
@@ -99,7 +99,7 @@
                     <div class="form-group row pb-3">
                         <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Sub Belanja</b><span class="required">*</span></label>
                         <div class="col-lg-10">
-                            <select id="pilih_rekening_belanja_sub" name="pilih_rekening_belanja_sub" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                            <select id="pilih_rekening_belanja_sub" name="input_rekening_belanja_sub" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
                                 <option value="">-- pilih sub belanja --</option>
                                 <?php foreach ($rekening_belanja_sub as $key_rekening_belanja_sub) : ?>
                                     <option value="<?= $key_rekening_belanja_sub->id_rekening_belanja_sub ?>">

@@ -9,17 +9,17 @@ class Anggaran_model extends CI_Model
         return $this->db->get($table); //sama aja dengan SELECT * FROM table
     }
 
-    public function get_anggaran_join_rekening()
-    {
-        $this->db->select('*, SUM(nominal_anggaran) AS total_rekening_belanja')
-            ->from('anggaran')
-            ->join('bidang', 'anggaran.id_bidang = bidang.id_bidang')
-            ->join('rekening_kegiatan_sub', 'anggaran.id_rekening_kegiatan_sub = rekening_kegiatan_sub.id_rekening_kegiatan_sub')
-            ->join('rekening_belanja', 'anggaran.id_rekening_belanja = rekening_belanja.id_rekening_belanja')
-            ->group_by('anggaran.id_rekening_kegiatan_sub, anggaran.id_rekening_belanja')
-            ->order_by('nama_bidang ASC, kode_rekening_kegiatan_sub ASC, kode_rekening_belanja ASC');
-        return $this->db->get();
-    }
+    // public function get_anggaran_join_rekening()
+    // {
+    //     $this->db->select('*, SUM(nominal_anggaran) AS total_rekening_belanja')
+    //         ->from('anggaran')
+    //         ->join('bidang', 'anggaran.id_bidang = bidang.id_bidang')
+    //         ->join('rekening_kegiatan_sub', 'anggaran.id_rekening_kegiatan_sub = rekening_kegiatan_sub.id_rekening_kegiatan_sub')
+    //         ->join('rekening_belanja', 'anggaran.id_rekening_belanja = rekening_belanja.id_rekening_belanja')
+    //         ->group_by('anggaran.id_rekening_kegiatan_sub, anggaran.id_rekening_belanja')
+    //         ->order_by('nama_bidang ASC, kode_rekening_kegiatan_sub ASC, kode_rekening_belanja ASC');
+    //     return $this->db->get();
+    // }
 
     public function get_data_pilih(
         $pilih_bidang,
@@ -70,7 +70,27 @@ class Anggaran_model extends CI_Model
 
     public function insert_data($data, $table)
     {
+        $this->db->trans_start();
         $this->db->insert($table, $data);
+
+        $insert_id = $this->db->insert_id();
+        $data_realisasi = array(
+            'id_anggaran' => $insert_id,
+            'bulan_1' => '0',
+            'bulan_2' => '0',
+            'bulan_3' => '0',
+            'bulan_4' => '0',
+            'bulan_5' => '0',
+            'bulan_6' => '0',
+            'bulan_7' => '0',
+            'bulan_8' => '0',
+            'bulan_9' => '0',
+            'bulan_10' => '0',
+            'bulan_11' => '0',
+            'bulan_12' => '0',
+        );
+        $this->db->insert('realisasi', $data_realisasi);
+        $this->db->trans_complete();
     }
 
     public function update_data($data, $table)
@@ -83,5 +103,13 @@ class Anggaran_model extends CI_Model
     {
         $this->db->where($where);
         $this->db->delete($table);
+    }
+
+    public function get_data_anggaran($where)
+    {
+        $this->db->select('*')
+            ->from('anggaran')
+            ->where('id_anggaran', $where);
+        return $this->db->get();
     }
 }
