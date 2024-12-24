@@ -34,7 +34,7 @@ CREATE TABLE `anggaran` (
   `tahun` int(5) DEFAULT NULL,
   `datetime` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id_anggaran`)
-) ENGINE=InnoDB AUTO_INCREMENT=92 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=95 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `anggaran` */
 
@@ -99,7 +99,9 @@ insert  into `anggaran`(`id_anggaran`,`id_bidang`,`id_rekening_program`,`id_reke
 (88,1,1,1,1,1,1,4,'Hitam','123456',2024,NULL),
 (89,1,1,1,1,1,1,14,'Hitam','1234567',2024,NULL),
 (90,2,1,1,1,1,2,3,'hvs','123456',2024,NULL),
-(91,2,1,1,1,1,2,5,'Hitam','12345',2024,NULL);
+(91,2,1,1,1,1,2,5,'Hitam','12345',2024,NULL),
+(93,1,1,1,1,1,1,1,'Hitam','100000',2023,NULL),
+(94,1,1,1,1,1,1,2,'Hitam','300000',2023,NULL);
 
 /*Table structure for table `bidang` */
 
@@ -152,7 +154,7 @@ CREATE TABLE `realisasi` (
   `bulan_11` int(10) DEFAULT NULL,
   `bulan_12` int(20) DEFAULT NULL,
   PRIMARY KEY (`id_realisasi`)
-) ENGINE=InnoDB AUTO_INCREMENT=68 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=71 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `realisasi` */
 
@@ -217,7 +219,9 @@ insert  into `realisasi`(`id_realisasi`,`id_anggaran`,`bulan_1`,`bulan_2`,`bulan
 (64,88,0,0,0,0,0,0,0,0,0,0,0,0),
 (65,89,0,0,0,0,0,0,0,0,0,0,0,0),
 (66,90,0,0,0,0,0,0,0,0,0,0,0,0),
-(67,91,0,0,0,0,0,0,0,0,0,0,0,0);
+(67,91,0,0,0,0,0,0,0,0,0,0,0,0),
+(69,93,0,0,0,0,117,0,0,0,0,0,0,0),
+(70,94,0,0,0,0,0,118,0,0,0,0,0,0);
 
 /*Table structure for table `realisasi_rincian` */
 
@@ -229,7 +233,7 @@ CREATE TABLE `realisasi_rincian` (
   `nominal_realisasi` char(21) DEFAULT NULL,
   `datetime` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id_realisasi_rincian`)
-) ENGINE=InnoDB AUTO_INCREMENT=117 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=119 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `realisasi_rincian` */
 
@@ -349,7 +353,9 @@ insert  into `realisasi_rincian`(`id_realisasi_rincian`,`rincian`,`nominal_reali
 (113,NULL,'10000000',NULL),
 (114,NULL,'10000000',NULL),
 (115,NULL,'200000',NULL),
-(116,NULL,'300000',NULL);
+(116,NULL,'300000',NULL),
+(117,NULL,'50000',NULL),
+(118,NULL,'30000',NULL);
 
 /*Table structure for table `rekening_belanja` */
 

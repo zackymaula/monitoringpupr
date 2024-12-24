@@ -25,6 +25,8 @@ class Beranda extends CI_Controller
         $data['rekening_belanja_sub'] = $this->beranda_model->get_anggaran_join_rekening_belanja_sub($tahun_default)->result();
         $data['rekening_belanja_sub_rincian'] = $this->beranda_model->get_anggaran_join_rekening_belanja_sub_rincian($tahun_default)->result();
 
+        $data['total_realisasi_per_bulan'] =  $this->beranda_model->get_total_realisasi_per_bulan($tahun_default)->result();
+
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
         $this->load->view('v_beranda');

@@ -113,7 +113,7 @@
 
                 </div>
                 <footer class="card-footer text-end">
-                    <button type="submit" class="btn btn-primary">Lanjutkan</button>
+                    <button type="submit" class="btn btn-primary">LANJUTKAN</button>
                     <!-- <button type="reset" class="btn btn-default">Reset</button> -->
                 </footer>
             </section>

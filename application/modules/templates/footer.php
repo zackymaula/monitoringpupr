@@ -51,6 +51,31 @@
 		<script src="<?= base_url('assets/template') ?>/vendor/autosize/autosize.js"></script>
 		<script src="<?= base_url('assets/template') ?>/vendor/bootstrap-fileupload/bootstrap-fileupload.min.js"></script>
 
+		<!-- Specific Page Vendor -->
+		<script src="<?= base_url('assets/template') ?>/vendor/jquery-appear/jquery.appear.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/jquery.easy-pie-chart/jquery.easypiechart.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/flot/jquery.flot.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/flot.tooltip/jquery.flot.tooltip.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/flot/jquery.flot.pie.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/flot/jquery.flot.categories.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/flot/jquery.flot.resize.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/jquery-sparkline/jquery.sparkline.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/raphael/raphael.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/morris/morris.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/gauge/gauge.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/snap.svg/snap.svg.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/liquid-meter/liquid.meter.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/chartist/chartist.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/jqvmap/jquery.vmap.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/jqvmap/data/jquery.vmap.sampledata.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/jqvmap/maps/jquery.vmap.world.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/jqvmap/maps/continents/jquery.vmap.africa.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/jqvmap/maps/continents/jquery.vmap.asia.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/jqvmap/maps/continents/jquery.vmap.australia.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/jqvmap/maps/continents/jquery.vmap.europe.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/jqvmap/maps/continents/jquery.vmap.north-america.js"></script>
+		<script src="<?= base_url('assets/template') ?>/vendor/jqvmap/maps/continents/jquery.vmap.south-america.js"></script>
+
 		<!-- Theme Base, Components and Settings -->
 		<script src="<?= base_url('assets/template') ?>/js/theme.js"></script>
 
@@ -69,6 +94,8 @@
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.timeline.js"></script>
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.advanced.form.js"></script>
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.treeview.js"></script>
+		<script src="<?= base_url('assets/template') ?>/js/examples/examples.charts.js"></script>
+		<script src="<?= base_url('assets/template') ?>/js/examples/examples.dashboard.js"></script>
 
 		</body>
 

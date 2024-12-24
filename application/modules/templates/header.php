@@ -48,9 +48,11 @@ if ($_SESSION['user'] == '') {
 	<link rel="stylesheet" href="<?= base_url('assets/template') ?>/vendor/pnotify/pnotify.custom.css" />
 	<link rel="stylesheet" href="<?= base_url('assets/template') ?>/vendor/datatables/media/css/dataTables.bootstrap5.css" />
 	<link rel="stylesheet" href="<?= base_url('assets/template') ?>/vendor/jstree/themes/default/style.css" />
+	<link rel="stylesheet" href="<?= base_url('assets/template') ?>/vendor/morris/morris.css" />
+	<link rel="stylesheet" href="<?= base_url('assets/template') ?>/vendor/chartist/chartist.min.css"
 
 
-	<!-- Theme CSS -->
+		<!-- Theme CSS -->
 	<link rel="stylesheet" href="<?= base_url('assets/template') ?>/css/theme.css" />
 
 	<!-- Skin CSS -->

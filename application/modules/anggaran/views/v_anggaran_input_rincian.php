@@ -107,7 +107,8 @@
 
                 </div>
                 <footer class="card-footer text-end">
-                    <button type="submit" class="btn btn-primary">Simpan</button>
+                    <a href="<?= base_url('anggaran') ?>" type="button" class="btn btn-default">Kembali</a>
+                    <button type="submit" class="btn btn-primary">SIMPAN</button>
                     <!-- <button type="reset" class="btn btn-default">Reset</button> -->
                 </footer>
             </section>
