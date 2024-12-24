@@ -431,7 +431,7 @@ CREATE TABLE `rekening_belanja_sub_rincian` (
   `id_rekening_belanja_sub_rincian` int(10) NOT NULL AUTO_INCREMENT,
   `nama_rekening_belanja_sub_rincian` text DEFAULT NULL,
   PRIMARY KEY (`id_rekening_belanja_sub_rincian`)
-) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `rekening_belanja_sub_rincian` */
 
@@ -463,7 +463,8 @@ insert  into `rekening_belanja_sub_rincian`(`id_rekening_belanja_sub_rincian`,`n
 (26,'Jembatan'),
 (27,'Jasa Konsultansi Perencanaan Konstruksi Lainnya (Non Bangunan Gedung Negara)'),
 (28,'Jasa Konsultansi Pengawasan Konstruksi Lainnya (Non Bangunan Gedung Negara)'),
-(29,'Biaya Pengelolaan Konstruksi Lainnya (Non Bangunan Gedung Negara)');
+(29,'Biaya Pengelolaan Konstruksi Lainnya (Non Bangunan Gedung Negara)'),
+(30,'Printer');
 
 /*Table structure for table `rekening_kegiatan` */
 
