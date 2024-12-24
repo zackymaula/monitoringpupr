@@ -88,7 +88,7 @@
 
 						<li>
 							<!-- <a class="nav-link" href="<?= base_url('realisasi') ?>"> -->
-							<a class="nav-link" href="#">
+							<a class="nav-link" href="<?= base_url('realisasi') ?>">
 								<i class="bx bx-collection" aria-hidden="true"></i>
 								<span>Input Realisasi</span>
 							</a>

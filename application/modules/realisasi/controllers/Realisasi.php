@@ -14,17 +14,6 @@ class Realisasi extends CI_Controller
         $this->load->view('../../templates/footer');
     }
 
-    // public function edit($x)
-    // {
-    //     if ($x == 0) {
-    //         $this->edit_realisasi_belanja_operasional();
-    //     } else if ($x == 1) {
-    //         $this->edit_realisasi_belanja_modal();
-    //     } else if ($x == 2) {
-    //         $this->edit_realisasi_belanja_modal_sub();
-    //     }
-    // }
-
     public function edit_realisasi_belanja_operasional()
     {
         $data['title'] = 'Edit Realisasi Belanja Operasional';
