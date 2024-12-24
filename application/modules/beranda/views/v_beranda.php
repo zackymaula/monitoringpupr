@@ -13,16 +13,6 @@
         </section>
     </div>
 </div>
-<?php
-$array_total_realisasi_per_bulan = [];
-
-foreach ($total_realisasi_per_bulan as $key_realisasi_per_bulan) :
-    $array_total_realisasi_per_bulan[] = [$key_realisasi_per_bulan->bulan, (int)$key_realisasi_per_bulan->total_realisasi_per_bulan];
-endforeach;
-
-echo json_encode($array_total_realisasi_per_bulan, JSON_PRETTY_PRINT);
-$json_array_total_realisasi_per_bulan = json_encode($array_total_realisasi_per_bulan, JSON_PRETTY_PRINT);
-?>
 
 <?php foreach ($anggaran_total as $key_anggaran_total) : ?>
 
@@ -37,75 +27,19 @@ $json_array_total_realisasi_per_bulan = json_encode($array_total_realisasi_per_b
 
                                 <h2>
                                     Realisasi <?= $key_anggaran_total->tahun ?>
-                                    <!-- <strong>
-                                        <select class="form-control" id="salesSelector">
-                                            <option value="Porto Admin" selected>Porto Admin</option>
-                                            <option value="Porto Drupal">Porto Drupal</option>
-                                            <option value="Porto Wordpress">Porto Wordpress</option>
-                                        </select>
-                                    </strong> -->
                                 </h2>
                                 <div id="salesSelectorItems" class="chart-data-selector-items mt-3">
                                     <!-- Flot: Sales Porto Admin -->
                                     <div class="chart chart-sm" data-sales-rel="Porto Admin" id="flotDashSales1" class="chart-active" style="height: 203px;"></div>
                                     <script>
                                         var flotDashSales1Data = [{
-                                            data: <?php echo $json_array_total_realisasi_per_bulan; ?>,
-                                            // [
-                                            //     ["Jan", 140],
-                                            //     ["Feb", 240],
-                                            //     ["Mar", 190],
-                                            //     ["Apr", 140],
-                                            //     ["May", 180],
-                                            //     ["Jun", 320],
-                                            //     ["Jul", 270],
-                                            //     ["Aug", 180]
-                                            // ],
+                                            data: <?= $statistik_total_realisasi_per_bulan; ?>,
                                             color: "#734ba9"
                                         }];
 
                                         // See: js/examples/examples.dashboard.js for more settings.
                                     </script>
 
-                                    <!-- Flot: Sales Porto Drupal -->
-                                    <!-- <div class="chart chart-sm" data-sales-rel="Porto Drupal" id="flotDashSales2" class="chart-hidden"></div> -->
-                                    <script>
-                                        // var flotDashSales2Data = [{
-                                        //     data: [
-                                        //         ["Jan", 240],
-                                        //         ["Feb", 240],
-                                        //         ["Mar", 290],
-                                        //         ["Apr", 540],
-                                        //         ["May", 480],
-                                        //         ["Jun", 220],
-                                        //         ["Jul", 170],
-                                        //         ["Aug", 190]
-                                        //     ],
-                                        //     color: "#2baab1"
-                                        // }];
-
-                                        // See: js/examples/examples.dashboard.js for more settings.
-                                    </script>
-
-                                    <!-- Flot: Sales Porto Wordpress -->
-                                    <!-- <div class="chart chart-sm" data-sales-rel="Porto Wordpress" id="flotDashSales3" class="chart-hidden"></div> -->
-                                    <script>
-                                        // var flotDashSales3Data = [{
-                                        //     data: [
-                                        //         ["Jan", 840],
-                                        //         ["Feb", 740],
-                                        //         ["Mar", 690],
-                                        //         ["Apr", 940],
-                                        //         ["May", 1180],
-                                        //         ["Jun", 820],
-                                        //         ["Jul", 570],
-                                        //         ["Aug", 780]
-                                        //     ],
-                                        //     color: "#734ba9"
-                                        // }];
-
-                                        // See: js/examples/examples.dashboard.js for more settings.
-                                    </script>
                                 </div>
 
                             </div>

@@ -25,7 +25,7 @@ class Beranda extends CI_Controller
         $data['rekening_belanja_sub'] = $this->beranda_model->get_anggaran_join_rekening_belanja_sub($tahun_default)->result();
         $data['rekening_belanja_sub_rincian'] = $this->beranda_model->get_anggaran_join_rekening_belanja_sub_rincian($tahun_default)->result();
 
-        $data['total_realisasi_per_bulan'] =  $this->beranda_model->get_total_realisasi_per_bulan($tahun_default)->result();
+        $data['statistik_total_realisasi_per_bulan'] = $this->statistik_total_realisasi_per_bulan($tahun_default);
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
@@ -48,31 +48,24 @@ class Beranda extends CI_Controller
         $data['rekening_belanja_sub'] = $this->beranda_model->get_anggaran_join_rekening_belanja_sub($tahun)->result();
         $data['rekening_belanja_sub_rincian'] = $this->beranda_model->get_anggaran_join_rekening_belanja_sub_rincian($tahun)->result();
 
+        $data['statistik_total_realisasi_per_bulan'] =  $this->statistik_total_realisasi_per_bulan($tahun);
+
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
         $this->load->view('v_beranda');
         $this->load->view('../../templates/footer');
     }
 
-    // public function detail_kegiatan()
-    // {
-    //     $data['title'] = 'Detail';
+    function statistik_total_realisasi_per_bulan($tahun)
+    {
+        $data_db =  $this->beranda_model->get_total_realisasi_per_bulan($tahun)->result();
 
-    //     $this->load->view('../../templates/header', $data);
-    //     $this->load->view('../../templates/sidebar', $data);
-    //     $this->load->view('v_detail');
-    //     $this->load->view('../../templates/footer');
-    // }
+        $array_total_realisasi_per_bulan = [];
 
-    // public function detail_kegiatan_belanja_modal()
-    // {
-    //     $data['title'] = 'Detail Belanja Modal';
+        foreach ($data_db as $key) :
+            $array_total_realisasi_per_bulan[] = [$key->bulan, (int)$key->total_realisasi_per_bulan];
+        endforeach;
 
-    //     $this->load->view('../../templates/header', $data);
-    //     $this->load->view('../../templates/sidebar', $data);
-    //     $this->load->view('v_detail_belanja_modal');
-    //     $this->load->view('../../templates/footer');
-    // }
-
-
+        return json_encode($array_total_realisasi_per_bulan, JSON_PRETTY_PRINT);
+    }
 }
