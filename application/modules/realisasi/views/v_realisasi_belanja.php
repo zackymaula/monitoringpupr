@@ -3,19 +3,19 @@
         <form id="form" action="#" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');">
             <section class="card card-primary">
                 <header class="card-header">
-                    <h2 class="card-title">Belanja Modal</h2>
+                    <h2 class="card-title">Belanja</h2>
                 </header>
                 <div class="card-body">
 
                     <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Kode Rekening Belanja Modal</b></label>
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Kode Rekening Belanja</b></label>
                         <div class="col-sm-6">
                             <input type="text" name="-" class="form-control" readonly="readonly" value="5.1.02.01.01.0001">
                         </div>
                     </div>
 
                     <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nama Belanja Modal</b></label>
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nama Belanja</b></label>
                         <div class="col-sm-6">
                             <input type="text" name="-" class="form-control" readonly="readonly" value="Belanja Bahan-Bahan Bangunan dan Konstruksi">
                         </div>
@@ -32,7 +32,7 @@
     <div class="col">
         <section class="card card-primary">
             <header class="card-header">
-                <h2 class="card-title">Rincian Realisasi Belanja Modal</h2>
+                <h2 class="card-title">Rincian Realisasi Belanja</h2>
             </header>
             <div class="card-body">
 
@@ -79,7 +79,7 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_modal_sub') ?>"><i class="fa-solid fa-gear"></i></a></td>
+                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
                         <tr>
                             <td>1</td>
@@ -97,7 +97,7 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_modal_sub') ?>"><i class="fa-solid fa-gear"></i></a></td>
+                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
                         <tr>
                             <td>1</td>
@@ -115,7 +115,7 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_modal_sub') ?>"><i class="fa-solid fa-gear"></i></a></td>
+                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
                         <tr>
                             <td>1</td>
@@ -133,7 +133,7 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_modal_sub') ?>"><i class="fa-solid fa-gear"></i></a></td>
+                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
 
                         <tr>
@@ -152,7 +152,7 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_modal_sub') ?>"><i class="fa-solid fa-gear"></i></a></td>
+                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
                         <tr>
                             <td>2</td>
@@ -170,7 +170,7 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_modal_sub') ?>"><i class="fa-solid fa-gear"></i></a></td>
+                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
                         <tr>
                             <td>2</td>
@@ -188,7 +188,7 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_modal_sub') ?>"><i class="fa-solid fa-gear"></i></a></td>
+                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
                         <tr>
                             <td>2</td>
@@ -206,7 +206,7 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_modal_sub') ?>"><i class="fa-solid fa-gear"></i></a></td>
+                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
 
                         <tr>
@@ -225,7 +225,7 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_modal_sub') ?>"><i class="fa-solid fa-gear"></i></a></td>
+                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
                         <tr>
                             <td>3</td>
@@ -243,7 +243,7 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_modal_sub') ?>"><i class="fa-solid fa-gear"></i></a></td>
+                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
                         <tr>
                             <td>3</td>
@@ -261,7 +261,7 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_modal_sub') ?>"><i class="fa-solid fa-gear"></i></a></td>
+                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
                         <tr>
                             <td>3</td>
@@ -279,7 +279,7 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_modal_sub') ?>"><i class="fa-solid fa-gear"></i></a></td>
+                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr>
 
                     </tbody>

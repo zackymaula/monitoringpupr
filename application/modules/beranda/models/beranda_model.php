@@ -46,7 +46,9 @@ class Beranda_model extends CI_Model
             ->from('view_anggaran_realisasi_rincian')
             ->join('rekening_program', 'view_anggaran_realisasi_rincian.id_rekening_program = rekening_program.id_rekening_program')
             ->where('tahun = ' . $tahun)
-            ->group_by('view_anggaran_realisasi_rincian.id_rekening_program');
+            ->group_by('
+                        view_anggaran_realisasi_rincian.id_bidang,
+                        view_anggaran_realisasi_rincian.id_rekening_program');
         return $this->db->get();
     }
 
@@ -60,7 +62,10 @@ class Beranda_model extends CI_Model
             ->from('view_anggaran_realisasi_rincian')
             ->join('rekening_kegiatan', 'view_anggaran_realisasi_rincian.id_rekening_kegiatan = rekening_kegiatan.id_rekening_kegiatan')
             ->where('tahun = ' . $tahun)
-            ->group_by('view_anggaran_realisasi_rincian.id_rekening_kegiatan');
+            ->group_by('
+                        view_anggaran_realisasi_rincian.id_bidang,
+                        view_anggaran_realisasi_rincian.id_rekening_program,
+                        view_anggaran_realisasi_rincian.id_rekening_kegiatan');
         return $this->db->get();
     }
 
@@ -74,7 +79,11 @@ class Beranda_model extends CI_Model
             ->from('view_anggaran_realisasi_rincian')
             ->join('rekening_kegiatan_sub', 'view_anggaran_realisasi_rincian.id_rekening_kegiatan_sub = rekening_kegiatan_sub.id_rekening_kegiatan_sub')
             ->where('tahun = ' . $tahun)
-            ->group_by('view_anggaran_realisasi_rincian.id_rekening_kegiatan_sub');
+            ->group_by('
+                        view_anggaran_realisasi_rincian.id_bidang,
+                        view_anggaran_realisasi_rincian.id_rekening_program,
+                        view_anggaran_realisasi_rincian.id_rekening_kegiatan,
+                        view_anggaran_realisasi_rincian.id_rekening_kegiatan_sub');
         return $this->db->get();
     }
 
@@ -88,7 +97,12 @@ class Beranda_model extends CI_Model
             ->from('view_anggaran_realisasi_rincian')
             ->join('rekening_belanja', 'view_anggaran_realisasi_rincian.id_rekening_belanja = rekening_belanja.id_rekening_belanja')
             ->where('tahun = ' . $tahun)
-            ->group_by('view_anggaran_realisasi_rincian.id_rekening_kegiatan_sub, view_anggaran_realisasi_rincian.id_rekening_belanja');
+            ->group_by('
+                        view_anggaran_realisasi_rincian.id_bidang,
+                        view_anggaran_realisasi_rincian.id_rekening_program,
+                        view_anggaran_realisasi_rincian.id_rekening_kegiatan,
+                        view_anggaran_realisasi_rincian.id_rekening_kegiatan_sub, 
+                        view_anggaran_realisasi_rincian.id_rekening_belanja');
         return $this->db->get();
     }
 
@@ -102,7 +116,13 @@ class Beranda_model extends CI_Model
             ->from('view_anggaran_realisasi_rincian')
             ->join('rekening_belanja_sub', 'view_anggaran_realisasi_rincian.id_rekening_belanja_sub = rekening_belanja_sub.id_rekening_belanja_sub')
             ->where('tahun = ' . $tahun)
-            ->group_by('view_anggaran_realisasi_rincian.id_rekening_kegiatan_sub, view_anggaran_realisasi_rincian.id_rekening_belanja, view_anggaran_realisasi_rincian.id_rekening_belanja_sub');
+            ->group_by('
+                        view_anggaran_realisasi_rincian.id_bidang,
+                        view_anggaran_realisasi_rincian.id_rekening_program,
+                        view_anggaran_realisasi_rincian.id_rekening_kegiatan,
+                        view_anggaran_realisasi_rincian.id_rekening_kegiatan_sub, 
+                        view_anggaran_realisasi_rincian.id_rekening_belanja, 
+                        view_anggaran_realisasi_rincian.id_rekening_belanja_sub');
         return $this->db->get();
     }
 
