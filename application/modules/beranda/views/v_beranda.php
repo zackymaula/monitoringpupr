@@ -371,7 +371,10 @@
                                                                     <div class="toggle toggle-quaternary">
 
                                                                         <?php foreach ($rekening_kegiatan as $key_rekening_kegiatan) :
-                                                                            if ($key_rekening_program->id_rekening_program == $key_rekening_kegiatan->id_rekening_program) { ?>
+                                                                            if (
+                                                                                $key_bidang->id_bidang == $key_rekening_kegiatan->id_bidang
+                                                                                && $key_rekening_program->id_rekening_program == $key_rekening_kegiatan->id_rekening_program
+                                                                            ) { ?>
 
                                                                                 <section class="toggle">
                                                                                     <label><?= $key_rekening_kegiatan->kode_rekening_kegiatan ?> - <?= $key_rekening_kegiatan->nama_rekening_kegiatan ?></label>
@@ -415,7 +418,11 @@
                                                                                                     <div class="toggle toggle-quaternary">
 
                                                                                                         <?php foreach ($rekening_kegiatan_sub as $key_rekening_kegiatan_sub) :
-                                                                                                            if ($key_rekening_kegiatan->id_rekening_kegiatan == $key_rekening_kegiatan_sub->id_rekening_kegiatan) { ?>
+                                                                                                            if (
+                                                                                                                $key_bidang->id_bidang == $key_rekening_kegiatan_sub->id_bidang
+                                                                                                                && $key_rekening_program->id_rekening_program == $key_rekening_kegiatan_sub->id_rekening_program
+                                                                                                                && $key_rekening_kegiatan->id_rekening_kegiatan == $key_rekening_kegiatan_sub->id_rekening_kegiatan
+                                                                                                            ) { ?>
 
                                                                                                                 <section class="toggle">
                                                                                                                     <label><?= $key_rekening_kegiatan_sub->kode_rekening_kegiatan_sub ?> - <?= $key_rekening_kegiatan_sub->nama_rekening_kegiatan_sub ?></label>
@@ -461,7 +468,12 @@
 
                                                                                                                                         <?php
                                                                                                                                         foreach ($rekening_belanja as $key_rekening_belanja) :
-                                                                                                                                            if ($key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja->id_rekening_kegiatan_sub) {
+                                                                                                                                            if (
+                                                                                                                                                $key_bidang->id_bidang == $key_rekening_belanja->id_bidang
+                                                                                                                                                && $key_rekening_program->id_rekening_program == $key_rekening_belanja->id_rekening_program
+                                                                                                                                                && $key_rekening_kegiatan->id_rekening_kegiatan == $key_rekening_belanja->id_rekening_kegiatan
+                                                                                                                                                && $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja->id_rekening_kegiatan_sub
+                                                                                                                                            ) {
                                                                                                                                         ?>
 
                                                                                                                                                 <section class="toggle">
@@ -508,8 +520,11 @@
                                                                                                                                                                         <?php
                                                                                                                                                                         foreach ($rekening_belanja_sub as $key_rekening_belanja_sub) :
                                                                                                                                                                             if (
-                                                                                                                                                                                $key_rekening_belanja->id_rekening_belanja == $key_rekening_belanja_sub->id_rekening_belanja
+                                                                                                                                                                                $key_bidang->id_bidang == $key_rekening_belanja_sub->id_bidang
+                                                                                                                                                                                && $key_rekening_program->id_rekening_program == $key_rekening_belanja_sub->id_rekening_program
+                                                                                                                                                                                && $key_rekening_kegiatan->id_rekening_kegiatan == $key_rekening_belanja_sub->id_rekening_kegiatan
                                                                                                                                                                                 && $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja_sub->id_rekening_kegiatan_sub
+                                                                                                                                                                                && $key_rekening_belanja->id_rekening_belanja == $key_rekening_belanja_sub->id_rekening_belanja
                                                                                                                                                                             ) { ?>
 
                                                                                                                                                                                 <section class="toggle">
@@ -558,9 +573,12 @@
                                                                                                                                                                                                         foreach ($rekening_belanja_sub_rincian as $key_rekening_belanja_sub_rincian) :
 
                                                                                                                                                                                                             if (
-                                                                                                                                                                                                                $key_rekening_belanja_sub->id_rekening_belanja_sub == $key_rekening_belanja_sub_rincian->id_rekening_belanja_sub
-                                                                                                                                                                                                                && $key_rekening_belanja->id_rekening_belanja == $key_rekening_belanja_sub_rincian->id_rekening_belanja
+                                                                                                                                                                                                                $key_bidang->id_bidang == $key_rekening_belanja_sub_rincian->id_bidang
+                                                                                                                                                                                                                && $key_rekening_program->id_rekening_program == $key_rekening_belanja_sub_rincian->id_rekening_program
+                                                                                                                                                                                                                && $key_rekening_kegiatan->id_rekening_kegiatan == $key_rekening_belanja_sub_rincian->id_rekening_kegiatan
                                                                                                                                                                                                                 && $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub == $key_rekening_belanja_sub_rincian->id_rekening_kegiatan_sub
+                                                                                                                                                                                                                && $key_rekening_belanja->id_rekening_belanja == $key_rekening_belanja_sub_rincian->id_rekening_belanja
+                                                                                                                                                                                                                && $key_rekening_belanja_sub->id_rekening_belanja_sub == $key_rekening_belanja_sub_rincian->id_rekening_belanja_sub
                                                                                                                                                                                                             ) {
                                                                                                                                                                                                         ?>
 
