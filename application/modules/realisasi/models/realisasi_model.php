@@ -13,8 +13,8 @@ class Realisasi_model extends CI_Model
     {
         $this->db->select('*')
             ->from('view_anggaran_detail')
-            ->where('tahun = ' . '2024')
-            ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, id_rekening_belanja');
+            //->where('tahun = ' . '2024')
+            ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, id_rekening_belanja, tahun');
         return $this->db->get();
     }
 
