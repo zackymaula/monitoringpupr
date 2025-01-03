@@ -34,7 +34,7 @@ CREATE TABLE `anggaran` (
   `tahun` int(5) DEFAULT NULL,
   `datetime` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id_anggaran`)
-) ENGINE=InnoDB AUTO_INCREMENT=95 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=104 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `anggaran` */
 
@@ -101,7 +101,16 @@ insert  into `anggaran`(`id_anggaran`,`id_bidang`,`id_rekening_program`,`id_reke
 (90,2,1,1,1,1,2,3,'hvs','123456',2024,NULL),
 (91,2,1,1,1,1,2,5,'Hitam','12345',2024,NULL),
 (93,1,1,1,1,1,1,1,'Hitam','100000',2023,NULL),
-(94,1,1,1,1,1,1,2,'Hitam','300000',2023,NULL);
+(94,1,1,1,1,1,1,2,'Hitam','300000',2023,NULL),
+(95,2,1,1,1,1,1,3,'-','100000',2024,NULL),
+(96,2,3,3,3,3,3,2,'-','100000',2024,NULL),
+(97,2,3,3,3,3,3,4,'-','200000',2024,NULL),
+(98,2,3,3,3,3,3,5,'-','300000',2024,NULL),
+(99,2,3,3,3,3,3,4,'-','400000',2023,NULL),
+(100,2,3,3,3,3,3,3,'-','1000000',2023,NULL),
+(101,2,3,3,3,1,10,9,'-','300000',2023,NULL),
+(102,2,3,3,3,1,10,1,'-','300000',2023,NULL),
+(103,2,3,3,3,1,10,5,'-','500000',2023,NULL);
 
 /*Table structure for table `bidang` */
 
@@ -154,7 +163,7 @@ CREATE TABLE `realisasi` (
   `bulan_11` int(10) DEFAULT NULL,
   `bulan_12` int(20) DEFAULT NULL,
   PRIMARY KEY (`id_realisasi`)
-) ENGINE=InnoDB AUTO_INCREMENT=71 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=80 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `realisasi` */
 
@@ -221,7 +230,16 @@ insert  into `realisasi`(`id_realisasi`,`id_anggaran`,`bulan_1`,`bulan_2`,`bulan
 (66,90,0,0,0,0,0,0,0,0,0,0,0,0),
 (67,91,0,0,0,0,0,0,0,0,0,0,0,0),
 (69,93,0,0,0,0,117,0,0,0,0,0,0,0),
-(70,94,0,0,0,0,0,118,0,0,0,0,0,0);
+(70,94,0,0,0,0,0,118,0,0,0,0,0,0),
+(71,95,0,0,0,0,0,0,0,0,0,0,0,0),
+(72,96,0,0,0,0,0,0,0,0,0,0,0,0),
+(73,97,0,0,0,0,0,0,0,0,0,0,0,0),
+(74,98,0,0,0,0,0,0,0,0,0,0,0,0),
+(75,99,0,0,0,0,0,0,0,0,0,0,0,0),
+(76,100,0,0,0,0,0,0,0,0,0,0,0,0),
+(77,101,0,0,0,0,0,0,0,0,0,0,0,0),
+(78,102,0,0,0,0,0,0,0,0,0,0,0,0),
+(79,103,0,0,0,0,0,0,0,0,0,0,0,0);
 
 /*Table structure for table `realisasi_rincian` */
 
@@ -532,6 +550,38 @@ insert  into `rekening_program`(`id_rekening_program`,`kode_rekening_program`,`n
 (4,'1.03.05','PROGRAM PENGELOLAAN DAN PENGEMBANGAN SISTEM AIR LIMBAH'),
 (5,'1.03.10','PROGRAM PENYELENGGARAAN JALAN');
 
+/*Table structure for table `view_anggaran_detail` */
+
+DROP TABLE IF EXISTS `view_anggaran_detail`;
+
+/*!50001 DROP VIEW IF EXISTS `view_anggaran_detail` */;
+/*!50001 DROP TABLE IF EXISTS `view_anggaran_detail` */;
+
+/*!50001 CREATE TABLE  `view_anggaran_detail`(
+ `id_bidang` int(10) ,
+ `nama_bidang` char(30) ,
+ `id_rekening_program` int(10) ,
+ `kode_rekening_program` char(50) ,
+ `nama_rekening_program` text ,
+ `id_rekening_kegiatan` int(10) ,
+ `kode_rekening_kegiatan` char(50) ,
+ `nama_rekening_kegiatan` text ,
+ `id_rekening_kegiatan_sub` int(10) ,
+ `kode_rekening_kegiatan_sub` char(50) ,
+ `nama_rekening_kegiatan_sub` text ,
+ `id_rekening_belanja` int(10) ,
+ `kode_rekening_belanja` char(50) ,
+ `nama_rekening_belanja` text ,
+ `id_rekening_belanja_sub` int(10) ,
+ `nama_rekening_belanja_sub` text ,
+ `id_rekening_belanja_sub_rincian` int(10) ,
+ `nama_rekening_belanja_sub_rincian` text ,
+ `id_anggaran` int(10) ,
+ `spesifikasi` text ,
+ `nominal_anggaran` char(21) ,
+ `tahun` int(5) 
+)*/;
+
 /*Table structure for table `view_anggaran_realisasi_rincian` */
 
 DROP TABLE IF EXISTS `view_anggaran_realisasi_rincian`;
@@ -577,6 +627,13 @@ DROP TABLE IF EXISTS `view_anggaran_realisasi_rincian`;
  `nominal_bulan_12` varchar(21) ,
  `total_realisasi` double 
 )*/;
+
+/*View structure for view view_anggaran_detail */
+
+/*!50001 DROP TABLE IF EXISTS `view_anggaran_detail` */;
+/*!50001 DROP VIEW IF EXISTS `view_anggaran_detail` */;
+
+/*!50001 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_anggaran_detail` AS select `bidang`.`id_bidang` AS `id_bidang`,`bidang`.`nama_bidang` AS `nama_bidang`,`rekening_program`.`id_rekening_program` AS `id_rekening_program`,`rekening_program`.`kode_rekening_program` AS `kode_rekening_program`,`rekening_program`.`nama_rekening_program` AS `nama_rekening_program`,`rekening_kegiatan`.`id_rekening_kegiatan` AS `id_rekening_kegiatan`,`rekening_kegiatan`.`kode_rekening_kegiatan` AS `kode_rekening_kegiatan`,`rekening_kegiatan`.`nama_rekening_kegiatan` AS `nama_rekening_kegiatan`,`rekening_kegiatan_sub`.`id_rekening_kegiatan_sub` AS `id_rekening_kegiatan_sub`,`rekening_kegiatan_sub`.`kode_rekening_kegiatan_sub` AS `kode_rekening_kegiatan_sub`,`rekening_kegiatan_sub`.`nama_rekening_kegiatan_sub` AS `nama_rekening_kegiatan_sub`,`rekening_belanja`.`id_rekening_belanja` AS `id_rekening_belanja`,`rekening_belanja`.`kode_rekening_belanja` AS `kode_rekening_belanja`,`rekening_belanja`.`nama_rekening_belanja` AS `nama_rekening_belanja`,`rekening_belanja_sub`.`id_rekening_belanja_sub` AS `id_rekening_belanja_sub`,`rekening_belanja_sub`.`nama_rekening_belanja_sub` AS `nama_rekening_belanja_sub`,`rekening_belanja_sub_rincian`.`id_rekening_belanja_sub_rincian` AS `id_rekening_belanja_sub_rincian`,`rekening_belanja_sub_rincian`.`nama_rekening_belanja_sub_rincian` AS `nama_rekening_belanja_sub_rincian`,`anggaran`.`id_anggaran` AS `id_anggaran`,`anggaran`.`spesifikasi` AS `spesifikasi`,`anggaran`.`nominal_anggaran` AS `nominal_anggaran`,`anggaran`.`tahun` AS `tahun` from (((((((`anggaran` join `bidang` on(`anggaran`.`id_bidang` = `bidang`.`id_bidang`)) join `rekening_program` on(`anggaran`.`id_rekening_program` = `rekening_program`.`id_rekening_program`)) join `rekening_kegiatan` on(`anggaran`.`id_rekening_kegiatan` = `rekening_kegiatan`.`id_rekening_kegiatan`)) join `rekening_kegiatan_sub` on(`anggaran`.`id_rekening_kegiatan_sub` = `rekening_kegiatan_sub`.`id_rekening_kegiatan_sub`)) join `rekening_belanja` on(`anggaran`.`id_rekening_belanja` = `rekening_belanja`.`id_rekening_belanja`)) join `rekening_belanja_sub` on(`anggaran`.`id_rekening_belanja_sub` = `rekening_belanja_sub`.`id_rekening_belanja_sub`)) join `rekening_belanja_sub_rincian` on(`anggaran`.`id_rekening_belanja_sub_rincian` = `rekening_belanja_sub_rincian`.`id_rekening_belanja_sub_rincian`)) */;
 
 /*View structure for view view_anggaran_realisasi_rincian */
 

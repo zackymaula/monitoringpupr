@@ -6,26 +6,47 @@
                     <h2 class="card-title">Belanja</h2>
                 </header>
                 <div class="card-body">
-                    <div class="form-group row pb-4">
-                        <label class="col-lg-2 control-label text-lg-end pt-1"><b>Tahun</b></label>
-                        <div class="col-lg-10">
-                            <p class="form-control-static mb-0">2024</p>
+                    <?php
+                    foreach ($realisasi_belanja as $key_realisasi_belanja) :
+                    ?>
+                        <div class="form-group row pb-4">
+                            <label class="col-lg-2 control-label text-lg-end pt-1"><b>Bidang</b></label>
+                            <div class="col-lg-10">
+                                <p class="form-control-static mb-0"><?= $key_realisasi_belanja->nama_bidang ?></p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Kode Rekening Belanja</b></label>
-                        <div class="col-sm-6">
-                            <input type="text" name="-" class="form-control" readonly="readonly" value="5.1.02.01.01.0001">
-                        </div>
-                    </div>
 
-                    <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nama Belanja</b></label>
-                        <div class="col-sm-6">
-                            <input type="text" name="-" class="form-control" readonly="readonly" value="Belanja Bahan-Bahan Bangunan dan Konstruksi">
+                        <div class="form-group row pb-4">
+                            <label class="col-lg-2 control-label text-lg-end pt-1"><b>Program</b></label>
+                            <div class="col-lg-10">
+                                <p class="form-control-static mb-0"><?= $key_realisasi_belanja->kode_rekening_program . '<br>' . $key_realisasi_belanja->nama_rekening_program ?></p>
+                            </div>
                         </div>
-                    </div>
 
+                        <div class="form-group row pb-4">
+                            <label class="col-lg-2 control-label text-lg-end pt-1"><b>Kegiatan</b></label>
+                            <div class="col-lg-10">
+                                <p class="form-control-static mb-0"><?= $key_realisasi_belanja->kode_rekening_kegiatan . '<br>' . $key_realisasi_belanja->nama_rekening_kegiatan ?></p>
+                            </div>
+                        </div>
+
+                        <div class="form-group row pb-4">
+                            <label class="col-lg-2 control-label text-lg-end pt-1"><b>Sub Kegiatan</b></label>
+                            <div class="col-lg-10">
+                                <p class="form-control-static mb-0"><?= $key_realisasi_belanja->kode_rekening_kegiatan_sub . '<br>' . $key_realisasi_belanja->nama_rekening_kegiatan_sub ?></p>
+                            </div>
+                        </div>
+
+                        <div class="form-group row pb-4">
+                            <label class="col-lg-2 control-label text-lg-end pt-1"><b>Belanja</b></label>
+                            <div class="col-lg-10">
+                                <p class="form-control-static mb-0"><?= $key_realisasi_belanja->kode_rekening_belanja . '<br>' . $key_realisasi_belanja->nama_rekening_belanja ?></p>
+                            </div>
+                        </div>
+                    <?php
+                        break;
+                    endforeach;
+                    ?>
                 </div>
             </section>
         </form>
@@ -65,10 +86,9 @@
                             <th>Desember</th>
                         </tr>
                     </thead>
+                    <b><i>Catatan : Silahkan klik pada angka realisasi untuk mengubah nominal realisasi</i></b>
+                    <br><br>
                     <tbody>
-                        <tr>
-                            <b><i>Catatan : Silahkan klik pada angka realisasi untuk mengubah nominal realisasi</i></b>
-                        </tr>
                         <?php
                         $no = 0;
                         foreach ($realisasi_belanja as $key_realisasi_belanja) :
@@ -79,7 +99,8 @@
                                 <td><?= $key_realisasi_belanja->nama_rekening_belanja_sub_rincian ?><br>
                                     <i>Spesifikasi : <?= $key_realisasi_belanja->spesifikasi ?> </i>
                                 </td>
-                                <td><a href="<?= base_url('realisasi/edit_realisasi_belanja_rincian/') . $key_realisasi_belanja->bulan_1 ?>"><?= "Rp " . number_format($key_realisasi_belanja->nominal_bulan_1, 0, ",", ".") . ",-"  ?></a></td>
+                                <td><a href="#edit<?= $key_realisasi_belanja->bulan_1 ?>" class="mb-1 mt-1 me-1 modal-basic"><?= "Rp " . number_format($key_realisasi_belanja->nominal_bulan_1, 0, ",", ".") . ",-"  ?></a></td>
+                                <!-- <td><a href="<?= base_url('realisasi/edit_realisasi_belanja_rincian/') . $key_realisasi_belanja->bulan_1 ?>"><?= "Rp " . number_format($key_realisasi_belanja->nominal_bulan_1, 0, ",", ".") . ",-"  ?></a></td> -->
                                 <td><a href="<?= base_url('realisasi/edit_realisasi_belanja_rincian/') . $key_realisasi_belanja->bulan_2 ?>"><?= "Rp " . number_format($key_realisasi_belanja->nominal_bulan_2, 0, ",", ".") . ",-"  ?></a></td>
                                 <td><a href="<?= base_url('realisasi/edit_realisasi_belanja_rincian/') . $key_realisasi_belanja->bulan_3 ?>"><?= "Rp " . number_format($key_realisasi_belanja->nominal_bulan_3, 0, ",", ".") . ",-"  ?></a></td>
                                 <td><a href="<?= base_url('realisasi/edit_realisasi_belanja_rincian/') . $key_realisasi_belanja->bulan_4 ?>"><?= "Rp " . number_format($key_realisasi_belanja->nominal_bulan_4, 0, ",", ".") . ",-"  ?></a></td>
@@ -112,206 +133,6 @@
                             <td></td>
                             <td></td>
                             <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td></td>
-                            <td>Perencanaan</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td></td>
-                            <td>Pengawasan</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td></td>
-                            <td>Biaya Umum</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-
-                        <tr>
-                            <td>2</td>
-                            <td>Pembangunan Plengsengan Bawang-Betet</td>
-                            <td>Fisik</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td></td>
-                            <td>Perencanaan</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td></td>
-                            <td>Pengawasan</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td></td>
-                            <td>Biaya Umum</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-
-                        <tr>
-                            <td>3</td>
-                            <td>Pembangunan Plengsengan Kali Kandang Kel. Ngletih</td>
-                            <td>Fisik</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td></td>
-                            <td>Perencanaan</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td></td>
-                            <td>Pengawasan</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td></td>
-                            <td>Biaya Umum</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_detail') ?>"><i class="fa-solid fa-gear"></i></a></td>
                         </tr> -->
 
                     </tbody>
@@ -320,3 +141,50 @@
         </section>
     </div>
 </div>
+
+<!-- EDIT DATA -->
+
+<?php foreach ($realisasi_belanja as $key_realisasi_belanja) : ?>
+    <div id="edit<?= $key_realisasi_belanja->bulan_1 ?>" class="modal-block modal-header-color modal-block-primary mfp-hide">
+        <form action="<?= base_url('realisasi/edit_realisasi_belanja_rincian/' .
+                            $key_realisasi_belanja->id_bidang . '-' .
+                            $key_realisasi_belanja->id_rekening_program . '-' .
+                            $key_realisasi_belanja->id_rekening_kegiatan . '-' .
+                            $key_realisasi_belanja->id_rekening_kegiatan_sub . '-' .
+                            $key_realisasi_belanja->id_rekening_belanja . '-' .
+                            $key_realisasi_belanja->tahun . '-' .
+                            $key_realisasi_belanja->bulan_1) ?>" class="form-horizontal" method="POST">
+            <section class="card">
+                <header class="card-header">
+                    <h2 class="card-title">Edit Realisasi<?php
+                                                            echo $key_realisasi_belanja->id_bidang . '-' .
+                                                                $key_realisasi_belanja->id_rekening_program . '-' .
+                                                                $key_realisasi_belanja->id_rekening_kegiatan . '-' .
+                                                                $key_realisasi_belanja->id_rekening_kegiatan_sub . '-' .
+                                                                $key_realisasi_belanja->id_rekening_belanja . '-' .
+                                                                $key_realisasi_belanja->tahun . '-' .
+                                                                $key_realisasi_belanja->bulan_1 ?></h2>
+                </header>
+                <div class="card-body">
+                    <div class="modal-wrapper">
+
+                        <div class="form-group row pb-3">
+                            <label class="col-sm-2 control-label text-sm-end pt-2">Nominal </label>
+                            <div class="col-sm-10">
+                                <input type="text" name="nama_siswa" class="form-control" value="<?= $key_realisasi_belanja->nominal_bulan_1 ?>" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <footer class="card-footer">
+                    <div class="row">
+                        <div class="col-md-12 text-end">
+                            <button type="submit" class="btn btn-primary">Simpan</button>
+                            <button type="reset" class="btn btn-default modal-dismiss">Cancel</button>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+        </form>
+    </div>
+<?php endforeach ?>
