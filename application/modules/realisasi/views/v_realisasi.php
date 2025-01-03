@@ -66,7 +66,13 @@
                                     <br><?= $key_anggaran_detail->nama_rekening_belanja ?>
                                 </td>
                                 <td><?= $key_anggaran_detail->tahun ?></td>
-                                <td><a href="#"><i class="fa-solid fa-gear"></i></a></td> <!-- | <a href="#"><i class="fa-solid fa-trash"></i></a> -->
+                                <td><a href="<?= base_url('realisasi/edit_realisasi_belanja/') .
+                                                    $key_anggaran_detail->id_bidang . '-' .
+                                                    $key_anggaran_detail->id_rekening_program . '-' .
+                                                    $key_anggaran_detail->id_rekening_kegiatan . '-' .
+                                                    $key_anggaran_detail->id_rekening_kegiatan_sub . '-' .
+                                                    $key_anggaran_detail->id_rekening_belanja . '-' .
+                                                    $key_anggaran_detail->tahun ?>"><i class="fa-solid fa-gear"></i></a></td> <!-- | <a href="#"><i class="fa-solid fa-trash"></i></a> -->
                             </tr>
                         <?php endforeach ?>
                     </tbody>

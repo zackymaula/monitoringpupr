@@ -22,9 +22,13 @@ class Realisasi extends CI_Controller
         $this->load->view('../../templates/footer');
     }
 
-    public function edit_realisasi_belanja()
+    public function edit_realisasi_belanja($id)
     {
-        $data['title'] = 'Edit Realisasi Belanja';
+        $data['title'] = 'Realisasi Belanja';
+
+        list($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $id_rekening_belanja, $tahun) = explode('-', $id);
+
+        $data['realisasi_belanja'] = $this->realisasi_model->get_realisasi_belanja($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $id_rekening_belanja, $tahun)->result();
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
@@ -32,13 +36,13 @@ class Realisasi extends CI_Controller
         $this->load->view('../../templates/footer');
     }
 
-    public function edit_realisasi_belanja_detail()
+    public function edit_realisasi_belanja_rincian()
     {
         $data['title'] = 'Edit Realisasi Belanja';
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
-        $this->load->view('v_realisasi_belanja_detail');
+        $this->load->view('v_realisasi_belanja_rincian');
         $this->load->view('../../templates/footer');
     }
 

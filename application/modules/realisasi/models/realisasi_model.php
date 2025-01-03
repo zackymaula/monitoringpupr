@@ -13,8 +13,23 @@ class Realisasi_model extends CI_Model
     {
         $this->db->select('*')
             ->from('view_anggaran_detail')
-            //->where('tahun = ' . '2024')
-            ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, id_rekening_belanja, tahun');
+            ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, id_rekening_belanja, tahun')
+            ->order_by('tahun', 'DESC');
+        return $this->db->get();
+    }
+
+    public function get_realisasi_belanja($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $id_rekening_belanja, $tahun)
+    {
+        $this->db->select('*')
+            ->from('view_anggaran_detail')
+            ->join('view_anggaran_realisasi_rincian', 'view_anggaran_detail.id_anggaran = view_anggaran_realisasi_rincian.id_anggaran')
+            ->where('view_anggaran_detail.id_bidang', $id_bidang)
+            ->where('view_anggaran_detail.id_rekening_program', $id_rekening_program)
+            ->where('view_anggaran_detail.id_rekening_kegiatan', $id_rekening_kegiatan)
+            ->where('view_anggaran_detail.id_rekening_kegiatan_sub', $id_rekening_kegiatan_sub)
+            ->where('view_anggaran_detail.id_rekening_belanja', $id_rekening_belanja)
+            ->where('view_anggaran_detail.tahun', $tahun)
+            ->order_by('view_anggaran_detail.id_rekening_belanja_sub', 'ASC');
         return $this->db->get();
     }
 
