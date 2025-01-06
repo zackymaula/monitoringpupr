@@ -70,24 +70,64 @@ class Anggaran_model extends CI_Model
 
     public function insert_data($data, $table)
     {
+        //INSERT ANGGARAN
         $this->db->trans_start();
         $this->db->insert($table, $data);
+        $insert_id_anggaran = $this->db->insert_id();
 
-        $insert_id = $this->db->insert_id();
+        //INSERT REALISASI RINCIAN
+        $data_realisasi_rincian_bulan_1 = array('id_anggaran' => $insert_id_anggaran, 'nominal_realisasi' => '0');
+        $this->db->insert('realisasi_rincian', $data_realisasi_rincian_bulan_1);
+        $insert_id_realisasi_rincian_bulan_1 = $this->db->insert_id();
+        $data_realisasi_rincian_bulan_2 = array('id_anggaran' => $insert_id_anggaran, 'nominal_realisasi' => '0');
+        $this->db->insert('realisasi_rincian', $data_realisasi_rincian_bulan_2);
+        $insert_id_realisasi_rincian_bulan_2 = $this->db->insert_id();
+        $data_realisasi_rincian_bulan_3 = array('id_anggaran' => $insert_id_anggaran, 'nominal_realisasi' => '0');
+        $this->db->insert('realisasi_rincian', $data_realisasi_rincian_bulan_3);
+        $insert_id_realisasi_rincian_bulan_3 = $this->db->insert_id();
+        $data_realisasi_rincian_bulan_4 = array('id_anggaran' => $insert_id_anggaran, 'nominal_realisasi' => '0');
+        $this->db->insert('realisasi_rincian', $data_realisasi_rincian_bulan_4);
+        $insert_id_realisasi_rincian_bulan_4 = $this->db->insert_id();
+        $data_realisasi_rincian_bulan_5 = array('id_anggaran' => $insert_id_anggaran, 'nominal_realisasi' => '0');
+        $this->db->insert('realisasi_rincian', $data_realisasi_rincian_bulan_5);
+        $insert_id_realisasi_rincian_bulan_5 = $this->db->insert_id();
+        $data_realisasi_rincian_bulan_6 = array('id_anggaran' => $insert_id_anggaran, 'nominal_realisasi' => '0');
+        $this->db->insert('realisasi_rincian', $data_realisasi_rincian_bulan_6);
+        $insert_id_realisasi_rincian_bulan_6 = $this->db->insert_id();
+        $data_realisasi_rincian_bulan_7 = array('id_anggaran' => $insert_id_anggaran, 'nominal_realisasi' => '0');
+        $this->db->insert('realisasi_rincian', $data_realisasi_rincian_bulan_7);
+        $insert_id_realisasi_rincian_bulan_7 = $this->db->insert_id();
+        $data_realisasi_rincian_bulan_8 = array('id_anggaran' => $insert_id_anggaran, 'nominal_realisasi' => '0');
+        $this->db->insert('realisasi_rincian', $data_realisasi_rincian_bulan_8);
+        $insert_id_realisasi_rincian_bulan_8 = $this->db->insert_id();
+        $data_realisasi_rincian_bulan_9 = array('id_anggaran' => $insert_id_anggaran, 'nominal_realisasi' => '0');
+        $this->db->insert('realisasi_rincian', $data_realisasi_rincian_bulan_9);
+        $insert_id_realisasi_rincian_bulan_9 = $this->db->insert_id();
+        $data_realisasi_rincian_bulan_10 = array('id_anggaran' => $insert_id_anggaran, 'nominal_realisasi' => '0');
+        $this->db->insert('realisasi_rincian', $data_realisasi_rincian_bulan_10);
+        $insert_id_realisasi_rincian_bulan_10 = $this->db->insert_id();
+        $data_realisasi_rincian_bulan_11 = array('id_anggaran' => $insert_id_anggaran, 'nominal_realisasi' => '0');
+        $this->db->insert('realisasi_rincian', $data_realisasi_rincian_bulan_11);
+        $insert_id_realisasi_rincian_bulan_11 = $this->db->insert_id();
+        $data_realisasi_rincian_bulan_12 = array('id_anggaran' => $insert_id_anggaran, 'nominal_realisasi' => '0');
+        $this->db->insert('realisasi_rincian', $data_realisasi_rincian_bulan_12);
+        $insert_id_realisasi_rincian_bulan_12 = $this->db->insert_id();
+
+        //INSERT REALISASI
         $data_realisasi = array(
-            'id_anggaran' => $insert_id,
-            'bulan_1' => '0',
-            'bulan_2' => '0',
-            'bulan_3' => '0',
-            'bulan_4' => '0',
-            'bulan_5' => '0',
-            'bulan_6' => '0',
-            'bulan_7' => '0',
-            'bulan_8' => '0',
-            'bulan_9' => '0',
-            'bulan_10' => '0',
-            'bulan_11' => '0',
-            'bulan_12' => '0',
+            'id_anggaran' => $insert_id_anggaran,
+            'bulan_1' => $insert_id_realisasi_rincian_bulan_1,
+            'bulan_2' => $insert_id_realisasi_rincian_bulan_2,
+            'bulan_3' => $insert_id_realisasi_rincian_bulan_3,
+            'bulan_4' => $insert_id_realisasi_rincian_bulan_4,
+            'bulan_5' => $insert_id_realisasi_rincian_bulan_5,
+            'bulan_6' => $insert_id_realisasi_rincian_bulan_6,
+            'bulan_7' => $insert_id_realisasi_rincian_bulan_7,
+            'bulan_8' => $insert_id_realisasi_rincian_bulan_8,
+            'bulan_9' => $insert_id_realisasi_rincian_bulan_9,
+            'bulan_10' => $insert_id_realisasi_rincian_bulan_10,
+            'bulan_11' => $insert_id_realisasi_rincian_bulan_11,
+            'bulan_12' => $insert_id_realisasi_rincian_bulan_12,
         );
         $this->db->insert('realisasi', $data_realisasi);
         $this->db->trans_complete();

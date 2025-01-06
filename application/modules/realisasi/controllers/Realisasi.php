@@ -36,16 +36,22 @@ class Realisasi extends CI_Controller
         $this->load->view('../../templates/footer');
     }
 
-    public function edit_realisasi_belanja_rincian($id)
+    public function edit_realisasi_belanja_rincian($id_realisasi_rincian, $id)
     {
-        $data['title'] = 'Edit Realisasi Belanja';
+        $data['title'] = 'Realisasi Belanja';
 
+        $data_update = array(
+            'id_realisasi_rincian' => $id_realisasi_rincian,
+            'nominal_realisasi' => $this->input->post('nominal_realisasi'),
+        );
 
+        $this->realisasi_model->update_data_realisasi_rincian($data_update, 'realisasi_rincian');
 
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													Data realisasi berhasil diupdate !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
 
-        // $this->load->view('../../templates/header', $data);
-        // $this->load->view('../../templates/sidebar', $data);
-        // $this->load->view('v_realisasi_belanja_rincian');
-        // $this->load->view('../../templates/footer');
+        redirect('realisasi/edit_realisasi_belanja/' . $id);
     }
 }

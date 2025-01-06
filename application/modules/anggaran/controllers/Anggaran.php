@@ -113,11 +113,17 @@ class Anggaran extends CI_Controller
         //MENAMPIKAN LIST DATA belanja_sub_rincian YANG DI FORM DROPDOWN
         $data['rekening_belanja_sub_rincian'] = $this->anggaran_model->get_data('rekening_belanja_sub_rincian')->result();
 
+        //DELETE DATA
         if ($id_anggaran != '') {
+            //DELETE DATA ANGGARAN
             $where_anggaran = array('id_anggaran' => $id_anggaran);
             $this->anggaran_model->delete_data($where_anggaran, 'anggaran');
+            //DELETE DATA REALISASI
             $where_realisasi = array('id_anggaran' => $id_anggaran);
             $this->anggaran_model->delete_data($where_realisasi, 'realisasi');
+            //DELETE DATA REALISASI RINCIAN
+            $where_realisasi_rincian = array('id_anggaran' => $id_anggaran);
+            $this->anggaran_model->delete_data($where_realisasi_rincian, 'realisasi_rincian');
         }
 
         //MENAMPILKAN LIST DATA belanja_sub_rincian YANG DI LISTVIEW BAWAH

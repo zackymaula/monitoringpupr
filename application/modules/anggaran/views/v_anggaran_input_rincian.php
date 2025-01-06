@@ -101,7 +101,7 @@
                     <div class="form-group row pb-4">
                         <label class="col-lg-2 control-label text-lg-end pt-1"><b>Anggaran</b> <span class="required">*</span></label>
                         <div class="col-lg-10">
-                            <input type="number" name="input_anggaran" class="form-control" title="Mohon isi nominal anggaran" required>
+                            <input type="number" name="input_anggaran" class="form-control" title="Mohon isi nominal anggaran" min="0" required>
                         </div>
                     </div>
 

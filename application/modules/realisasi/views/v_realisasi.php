@@ -20,25 +20,6 @@
                             <th>Edit</th>
                         </tr>
                     </thead>
-                    <!-- <tbody> -->
-                    <!-- <tr>
-                            <td>1</td>
-                            <td>1.03.02</td>
-                            <td>PROGRAM PENGELOLAAN SUMBER DAYA AIR (SDA)</td>
-                            <td>6.000.000.000</td>
-                            <td>6.000.000.000</td>
-                            <td></td>
-                        </tr> -->
-                    <!-- <tr>
-                            <td>5</td>
-                            <td>5.2.04.02.04.0005</td>
-                            <td>Belanja Modal Bangunan Pengaman Pengamanan Sungai/Pantai</td>
-                            <td>6.000.000.000</td>
-                            <td>6.000.000.000</td>
-                            <td><a href="<?php echo base_url('realisasi/edit_realisasi_belanja_modal') ?>"><i class="fa-solid fa-gear"></i></a></td>
-                        </tr> -->
-
-                    <!-- </tbody> -->
 
                     <tbody>
                         <?php

@@ -44,6 +44,12 @@ class Realisasi_model extends CI_Model
         $this->db->update($table, $data);
     }
 
+    public function update_data_realisasi_rincian($data, $table)
+    {
+        $this->db->where('id_realisasi_rincian', $data['id_realisasi_rincian']);
+        $this->db->update($table, $data);
+    }
+
     public function delete_data($where, $table)
     {
         $this->db->where($where);
