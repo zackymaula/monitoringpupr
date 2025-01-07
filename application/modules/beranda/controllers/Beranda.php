@@ -26,6 +26,7 @@ class Beranda extends CI_Controller
         $data['rekening_belanja_sub_rincian'] = $this->beranda_model->get_anggaran_join_rekening_belanja_sub_rincian($tahun_default)->result();
 
         $data['statistik_total_realisasi_per_bulan'] = $this->statistik_total_realisasi_per_bulan($tahun_default);
+        $data['list_sub_kegiatan'] = $this->beranda_model->get_list_sub_kegiatan($tahun_default)->result();
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
@@ -49,6 +50,7 @@ class Beranda extends CI_Controller
         $data['rekening_belanja_sub_rincian'] = $this->beranda_model->get_anggaran_join_rekening_belanja_sub_rincian($tahun)->result();
 
         $data['statistik_total_realisasi_per_bulan'] =  $this->statistik_total_realisasi_per_bulan($tahun);
+        $data['list_sub_kegiatan'] = $this->beranda_model->get_list_sub_kegiatan($tahun)->result();
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
@@ -67,5 +69,20 @@ class Beranda extends CI_Controller
         endforeach;
 
         return json_encode($array_total_realisasi_per_bulan, JSON_PRETTY_PRINT);
+    }
+
+    public function belanja_detail($id)
+    {
+        $data['title'] = 'Detail Anggaran';
+
+        list($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun) = explode('-', $id);
+
+        $data['list_belanja'] = $this->beranda_model->get_list_belanja($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+        $data['list_belanja_rincian'] = $this->beranda_model->get_list_belanja_rincian($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+
+        $this->load->view('../../templates/header', $data);
+        $this->load->view('../../templates/sidebar', $data);
+        $this->load->view('v_belanja_detail');
+        $this->load->view('../../templates/footer');
     }
 }

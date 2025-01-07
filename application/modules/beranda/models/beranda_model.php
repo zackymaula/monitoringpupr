@@ -211,6 +211,54 @@ class Beranda_model extends CI_Model
             . " UNION " . $query_bulan_12);
     }
 
+    // LIST SUB KEGIATAN DI BERANDA
+    public function get_list_sub_kegiatan($tahun)
+    {
+        $this->db->select('*')
+            ->from('view_anggaran_detail')
+            ->where('tahun = ' . $tahun)
+            ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, tahun')
+            ->order_by('id_bidang', 'ASC');
+        return $this->db->get();
+    }
+
+    //LIST DI DETAIL SUB KEGIATAN
+    public function get_list_belanja($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)
+    {
+        $this->db->select('*')
+            ->from('view_anggaran_detail')
+            ->join('view_anggaran_realisasi_rincian', 'view_anggaran_detail.id_anggaran = view_anggaran_realisasi_rincian.id_anggaran')
+            ->where('view_anggaran_detail.id_bidang', $id_bidang)
+            ->where('view_anggaran_detail.id_rekening_program', $id_rekening_program)
+            ->where('view_anggaran_detail.id_rekening_kegiatan', $id_rekening_kegiatan)
+            ->where('view_anggaran_detail.id_rekening_kegiatan_sub', $id_rekening_kegiatan_sub)
+            ->where('view_anggaran_detail.tahun', $tahun)
+            ->group_by('
+                        view_anggaran_detail.id_bidang,
+                        view_anggaran_detail.id_rekening_program,
+                        view_anggaran_detail.id_rekening_kegiatan,
+                        view_anggaran_detail.id_rekening_kegiatan_sub, 
+                        view_anggaran_detail.id_rekening_belanja, 
+                        view_anggaran_detail.id_rekening_belanja_sub,
+                        view_anggaran_detail.tahun')
+            ->order_by('view_anggaran_detail.id_rekening_kegiatan_sub', 'ASC');
+        return $this->db->get();
+    }
+
+    //LIST DI DETAIL BELANJA
+    public function get_list_belanja_rincian($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)
+    {
+        $this->db->select('*')
+            ->from('view_anggaran_detail')
+            ->join('view_anggaran_realisasi_rincian', 'view_anggaran_detail.id_anggaran = view_anggaran_realisasi_rincian.id_anggaran')
+            ->where('view_anggaran_detail.id_bidang', $id_bidang)
+            ->where('view_anggaran_detail.id_rekening_program', $id_rekening_program)
+            ->where('view_anggaran_detail.id_rekening_kegiatan', $id_rekening_kegiatan)
+            ->where('view_anggaran_detail.id_rekening_kegiatan_sub', $id_rekening_kegiatan_sub)
+            ->where('view_anggaran_detail.tahun', $tahun);
+        return $this->db->get();
+    }
+
     public function insert_data($data, $table)
     {
         $this->db->insert($table, $data);
