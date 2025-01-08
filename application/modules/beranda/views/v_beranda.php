@@ -536,19 +536,23 @@
                                                                                                                                                                                         <table class="table table-responsive-md table-striped mb-0">
                                                                                                                                                                                             <tbody>
                                                                                                                                                                                                 <tr>
-                                                                                                                                                                                                    <td style="width:40%">
+                                                                                                                                                                                                    <!-- <td style="width:40%">
                                                                                                                                                                                                         <b><?= $key_rekening_belanja_sub->nama_rekening_belanja_sub ?></b>
-                                                                                                                                                                                                        <p><span class="badge badge-success">SUB BELANJA</span></p>
-                                                                                                                                                                                                    </td>
-                                                                                                                                                                                                    <td style="width:20%">
+                                                                                                                                                                                                        <p><span class="badge badge-success">-</span></p>
+                                                                                                                                                                                                    </td> -->
+                                                                                                                                                                                                    <td style="width:25%">
                                                                                                                                                                                                         <b><?= "Rp " . number_format($key_rekening_belanja_sub->total_rekening_belanja_sub, 0, ",", ".") . ",-"  ?></b>
                                                                                                                                                                                                         <p><i>Anggaran</i></p>
                                                                                                                                                                                                     </td>
-                                                                                                                                                                                                    <td style="width:20%">
+                                                                                                                                                                                                    <td style="width:25%">
                                                                                                                                                                                                         <b><?= "Rp " . number_format($key_rekening_belanja_sub->total_realisasi_rekening_belanja_sub, 0, ",", ".") . ",-"  ?></b>
                                                                                                                                                                                                         <p><i>Realisasi</i></p>
                                                                                                                                                                                                     </td>
-                                                                                                                                                                                                    <td style="width:20%">
+                                                                                                                                                                                                    <td style="width:25%">
+                                                                                                                                                                                                        <b><?= "Rp " . number_format($key_rekening_belanja_sub->total_sisa_rekening_belanja_sub, 0, ",", ".") . ",-"  ?></b>
+                                                                                                                                                                                                        <p><i>Sisa</i></p>
+                                                                                                                                                                                                    </td>
+                                                                                                                                                                                                    <td style="width:25%">
                                                                                                                                                                                                         <div class="progress progress-xl m-2">
                                                                                                                                                                                                             <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
                                                                                                                                                                                                                 style="width: <?= number_format($key_rekening_belanja_sub->persentase_realisasi_rekening_belanja_sub, 0, ',', '')  ?>%;">
@@ -562,14 +566,38 @@
 
                                                                                                                                                                                         <!-- REKENING SUB BELANJA RINCIAN -->
 
-                                                                                                                                                                                        <section class="card card-featured card-featured-dark mb-12">
+                                                                                                                                                                                        <section class="card">
                                                                                                                                                                                             <div class="card-body">
 
-                                                                                                                                                                                                <div class="col-lg-12">
-                                                                                                                                                                                                    <div class="toggle toggle-primary toggle-sm">
-
+                                                                                                                                                                                                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0">
+                                                                                                                                                                                                    <thead>
+                                                                                                                                                                                                        <tr>
+                                                                                                                                                                                                            <th rowspan="2" style="text-align: center;">No</th>
+                                                                                                                                                                                                            <!-- <th rowspan="2" style="text-align: center;">NAMA</th> -->
+                                                                                                                                                                                                            <th rowspan="2" style="text-align: center;">RINCIAN</th>
+                                                                                                                                                                                                            <th rowspan="2" style="text-align: center;">NOMINAL ANGGARAN</th>
+                                                                                                                                                                                                            <th colspan="12" style="text-align: center;">REALISASI</th>
+                                                                                                                                                                                                            <th rowspan="2" style="text-align: center;">TOTAL REALISASI</th>
+                                                                                                                                                                                                            <th rowspan="2" style="text-align: center;">SISA ANGGARAN</th>
+                                                                                                                                                                                                        </tr>
+                                                                                                                                                                                                        <tr>
+                                                                                                                                                                                                            <th>Januari</th>
+                                                                                                                                                                                                            <th>Februari</th>
+                                                                                                                                                                                                            <th>Maret</th>
+                                                                                                                                                                                                            <th>April</th>
+                                                                                                                                                                                                            <th>Mei</th>
+                                                                                                                                                                                                            <th>Juni</th>
+                                                                                                                                                                                                            <th>Juli</th>
+                                                                                                                                                                                                            <th>Agustus</th>
+                                                                                                                                                                                                            <th>September</th>
+                                                                                                                                                                                                            <th>Oktober</th>
+                                                                                                                                                                                                            <th>November</th>
+                                                                                                                                                                                                            <th>Desember</th>
+                                                                                                                                                                                                        </tr>
+                                                                                                                                                                                                    </thead>
+                                                                                                                                                                                                    <tbody>
                                                                                                                                                                                                         <?php
-
+                                                                                                                                                                                                        $no = 0;
                                                                                                                                                                                                         foreach ($rekening_belanja_sub_rincian as $key_rekening_belanja_sub_rincian) :
 
                                                                                                                                                                                                             if (
@@ -580,53 +608,32 @@
                                                                                                                                                                                                                 && $key_rekening_belanja->id_rekening_belanja == $key_rekening_belanja_sub_rincian->id_rekening_belanja
                                                                                                                                                                                                                 && $key_rekening_belanja_sub->id_rekening_belanja_sub == $key_rekening_belanja_sub_rincian->id_rekening_belanja_sub
                                                                                                                                                                                                             ) {
-                                                                                                                                                                                                        ?>
+                                                                                                                                                                                                                $no++; ?>
+                                                                                                                                                                                                                <tr>
+                                                                                                                                                                                                                    <td><?= $no ?></td>
+                                                                                                                                                                                                                    <td><?= $key_rekening_belanja_sub_rincian->nama_rekening_belanja_sub_rincian ?><br>
+                                                                                                                                                                                                                        <i>Spesifikasi : <?= $key_rekening_belanja_sub_rincian->spesifikasi ?> </i>
+                                                                                                                                                                                                                    </td>
+                                                                                                                                                                                                                    <td><?= "Rp " . number_format($key_rekening_belanja_sub_rincian->nominal_anggaran, 0, ",", ".") . ",-"  ?></td>
 
-                                                                                                                                                                                                                <section class="toggle">
-                                                                                                                                                                                                                    <label><?= $key_rekening_belanja_sub_rincian->nama_rekening_belanja_sub_rincian ?></label>
-                                                                                                                                                                                                                    <div class="toggle-content">
+                                                                                                                                                                                                                    <!-- VIEW NOMINAL REALISASI BULAN 1-12 -->
+                                                                                                                                                                                                                    <?php for ($i = 1; $i <= 12; $i++) {
+                                                                                                                                                                                                                        $bulan = 'bulan_' . $i;
+                                                                                                                                                                                                                        $nominal_bulan = 'nominal_bulan_' . $i; ?>
 
-                                                                                                                                                                                                                        <!-- CONTENT -->
+                                                                                                                                                                                                                        <td><a href="#edit<?= $key_rekening_belanja_sub_rincian->$bulan ?>" class="mb-1 mt-1 me-1 modal-basic"><?= "Rp " . number_format($key_rekening_belanja_sub_rincian->$nominal_bulan, 0, ",", ".") . ",-"  ?></a></td>
+                                                                                                                                                                                                                    <?php }; ?>
 
-                                                                                                                                                                                                                        <table class="table table-responsive-md table-striped mb-0">
-                                                                                                                                                                                                                            <tbody>
-                                                                                                                                                                                                                                <tr>
-                                                                                                                                                                                                                                    <td style="width:40%">
-                                                                                                                                                                                                                                        <b><?= $key_rekening_belanja_sub_rincian->nama_rekening_belanja_sub_rincian ?></b>
-                                                                                                                                                                                                                                        <p><span class="badge badge-success">SUB BELANJA RINCIAN</span><i> Spesifikasi : <?= $key_rekening_belanja_sub_rincian->spesifikasi ?></i></p>
-                                                                                                                                                                                                                                    </td>
-                                                                                                                                                                                                                                    <td style="width:20%">
-                                                                                                                                                                                                                                        <b><?= "Rp " . number_format($key_rekening_belanja_sub_rincian->nominal_anggaran, 0, ",", ".") . ",-"  ?></b>
-                                                                                                                                                                                                                                        <p><i>Anggaran</i></p>
-                                                                                                                                                                                                                                    </td>
-                                                                                                                                                                                                                                    <td style="width:20%">
-                                                                                                                                                                                                                                        <b><?= "Rp " . number_format($key_rekening_belanja_sub_rincian->total_realisasi, 0, ",", ".") . ",-"  ?></b>
-                                                                                                                                                                                                                                        <p><i>Realisasi</i></p>
-                                                                                                                                                                                                                                    </td>
-                                                                                                                                                                                                                                    <td style="width:20%">
-                                                                                                                                                                                                                                        <div class="progress progress-xl m-2">
-                                                                                                                                                                                                                                            <?php
-                                                                                                                                                                                                                                            $persentase_realisasi_belanja_sub_rincian = $key_rekening_belanja_sub_rincian->total_realisasi * 100 / $key_rekening_belanja_sub_rincian->nominal_anggaran;
-                                                                                                                                                                                                                                            ?>
-                                                                                                                                                                                                                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
-                                                                                                                                                                                                                                                style="width: <?= number_format($persentase_realisasi_belanja_sub_rincian, 0, ',', '')  ?>%;">
-                                                                                                                                                                                                                                                <?= number_format($persentase_realisasi_belanja_sub_rincian, 2, ",", "") . "%"  ?>
-                                                                                                                                                                                                                                            </div>
-                                                                                                                                                                                                                                        </div>
-                                                                                                                                                                                                                                    </td>
-                                                                                                                                                                                                                                </tr>
-                                                                                                                                                                                                                            </tbody>
-                                                                                                                                                                                                                        </table>
+                                                                                                                                                                                                                    <td><?= "Rp " . number_format($key_rekening_belanja_sub_rincian->total_realisasi, 0, ",", ".") . ",-"  ?></td>
+                                                                                                                                                                                                                    <td><?= "Rp " . number_format($key_rekening_belanja_sub_rincian->sisa_anggaran, 0, ",", ".") . ",-"  ?></td>
 
-                                                                                                                                                                                                                    </div>
-                                                                                                                                                                                                                </section>
-                                                                                                                                                                                                            <?php } ?>
+                                                                                                                                                                                                                </tr>
+                                                                                                                                                                                                        <?php };
+                                                                                                                                                                                                        endforeach ?>
+                                                                                                                                                                                                    </tbody>
+                                                                                                                                                                                                </table>
 
-                                                                                                                                                                                                        <?php endforeach;
-                                                                                                                                                                                                        ?>
 
-                                                                                                                                                                                                    </div>
-                                                                                                                                                                                                </div>
 
                                                                                                                                                                                             </div>
                                                                                                                                                                                         </section>
@@ -636,9 +643,7 @@
                                                                                                                                                                                 </section>
                                                                                                                                                                             <?php } ?>
 
-                                                                                                                                                                        <?php endforeach;
-                                                                                                                                                                        //$total_anggaran_rekening_belanja_sub_rincian_X = 0; 
-                                                                                                                                                                        ?>
+                                                                                                                                                                        <?php endforeach; ?>
 
                                                                                                                                                                     </div>
                                                                                                                                                                 </div>
@@ -763,3 +768,49 @@
         </section>
     </div>
 </div>
+
+
+
+<!-- VIEW DATA REALISASI- BULAN 1-12 -->
+<?php for ($i = 1; $i <= 12; $i++) {
+    $bulan = 'bulan_' . $i;
+    $nominal_bulan = 'nominal_bulan_' . $i;
+    $rincian_bulan = 'rincian_bulan_' . $i; ?>
+
+    <?php foreach ($rekening_belanja_sub_rincian as $key_belanja) : ?>
+        <div id="edit<?= $key_belanja->$bulan ?>" class="modal-block modal-header-color modal-block-primary mfp-hide">
+            <form action="#" class="form-horizontal" method="POST">
+                <section class="card">
+                    <header class="card-header">
+                        <h2 class="card-title">Realisasi</h2>
+                    </header>
+                    <div class="card-body">
+                        <div class="modal-wrapper">
+                            <div class="form-group row pb-3">
+
+                                <label class="col-lg-2 control-label text-lg-end pt-1"><b>Nominal</b></label>
+                                <div class="col-lg-10">
+                                    <p class="form-control-static mb-0"><?= "Rp " . number_format($key_belanja->$nominal_bulan, 0, ",", ".") . ",-"  ?></p>
+                                </div>
+
+                                <label class="col-lg-2 control-label text-lg-end pt-1"><b>Rincian</b></label>
+                                <div class="col-lg-10">
+                                    <p class="form-control-static mb-0"><?= $key_belanja->$rincian_bulan ?></p>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="card-footer">
+                        <div class="row">
+                            <div class="col-md-12 text-end">
+                                <!-- <button type="submit" class="btn btn-primary">Simpan</button> -->
+                                <button type="reset" class="btn btn-default modal-dismiss">Tutup</button>
+                            </div>
+                        </div>
+                    </footer>
+                </section>
+            </form>
+        </div>
+    <?php endforeach ?>
+<?php }; ?>

@@ -79,6 +79,40 @@
                                                             <div class="toggle-content">
 
 
+
+                                                                <!-- CONTENT -->
+
+                                                                <table class="table table-responsive-md table-striped mb-0">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <!-- <td style="width:40%">
+                                                                                <b><?= $key_belanja_sub->nama_rekening_belanja_sub ?></b>
+                                                                                <p><span class="badge badge-success">-</span></p>
+                                                                            </td> -->
+                                                                            <td style="width:25%">
+                                                                                <b><?= "Rp " . number_format($key_belanja_sub->total_rekening_belanja_sub, 0, ",", ".") . ",-"  ?></b>
+                                                                                <p><i>Anggaran</i></p>
+                                                                            </td>
+                                                                            <td style="width:25%">
+                                                                                <b><?= "Rp " . number_format($key_belanja_sub->total_realisasi_rekening_belanja_sub, 0, ",", ".") . ",-"  ?></b>
+                                                                                <p><i>Realisasi</i></p>
+                                                                            </td>
+                                                                            <td style="width:25%">
+                                                                                <b><?= "Rp " . number_format($key_belanja_sub->total_sisa_rekening_belanja_sub, 0, ",", ".") . ",-"  ?></b>
+                                                                                <p><i>Sisa</i></p>
+                                                                            </td>
+                                                                            <td style="width:25%">
+                                                                                <div class="progress progress-xl m-2">
+                                                                                    <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
+                                                                                        style="width: <?= number_format($key_belanja_sub->persentase_realisasi_rekening_belanja_sub, 0, ',', '')  ?>%;">
+                                                                                        <?= number_format($key_belanja_sub->persentase_realisasi_rekening_belanja_sub, 2, ",", "") . "%"  ?>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+
                                                                 <!-- TABLE -->
                                                                 <section class="card">
                                                                     <div class="card-body">
