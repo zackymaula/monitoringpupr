@@ -222,7 +222,7 @@ class Beranda_model extends CI_Model
         return $this->db->get();
     }
 
-    //LIST DI DETAIL SUB KEGIATAN
+    //LIST DI DETAIL LIST BELANJA
     public function get_list_belanja($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)
     {
         $this->db->select('*')
@@ -239,14 +239,13 @@ class Beranda_model extends CI_Model
                         view_anggaran_detail.id_rekening_kegiatan,
                         view_anggaran_detail.id_rekening_kegiatan_sub, 
                         view_anggaran_detail.id_rekening_belanja, 
-                        view_anggaran_detail.id_rekening_belanja_sub,
                         view_anggaran_detail.tahun')
             ->order_by('view_anggaran_detail.id_rekening_kegiatan_sub', 'ASC');
         return $this->db->get();
     }
 
-    //LIST DI DETAIL BELANJA
-    public function get_list_belanja_rincian($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)
+    //LIST DI DETAIL LIST SUB BELANJA
+    public function get_list_belanja_sub($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)
     {
         $this->db->select('*')
             ->from('view_anggaran_detail')
@@ -255,7 +254,31 @@ class Beranda_model extends CI_Model
             ->where('view_anggaran_detail.id_rekening_program', $id_rekening_program)
             ->where('view_anggaran_detail.id_rekening_kegiatan', $id_rekening_kegiatan)
             ->where('view_anggaran_detail.id_rekening_kegiatan_sub', $id_rekening_kegiatan_sub)
-            ->where('view_anggaran_detail.tahun', $tahun);
+            ->where('view_anggaran_detail.tahun', $tahun)
+            ->group_by('
+                        view_anggaran_detail.id_bidang,
+                        view_anggaran_detail.id_rekening_program,
+                        view_anggaran_detail.id_rekening_kegiatan,
+                        view_anggaran_detail.id_rekening_kegiatan_sub, 
+                        view_anggaran_detail.id_rekening_belanja, 
+                        view_anggaran_detail.id_rekening_belanja_sub, 
+                        view_anggaran_detail.tahun')
+            ->order_by('view_anggaran_detail.id_rekening_belanja_sub', 'ASC');
+        return $this->db->get();
+    }
+
+    //LIST DI DETAIL LIST BELANJA SUB RINCIAN
+    public function get_list_belanja_sub_rincian($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)
+    {
+        $this->db->select('*')
+            ->from('view_anggaran_detail')
+            ->join('view_anggaran_realisasi_rincian', 'view_anggaran_detail.id_anggaran = view_anggaran_realisasi_rincian.id_anggaran')
+            ->where('view_anggaran_detail.id_bidang', $id_bidang)
+            ->where('view_anggaran_detail.id_rekening_program', $id_rekening_program)
+            ->where('view_anggaran_detail.id_rekening_kegiatan', $id_rekening_kegiatan)
+            ->where('view_anggaran_detail.id_rekening_kegiatan_sub', $id_rekening_kegiatan_sub)
+            ->where('view_anggaran_detail.tahun', $tahun)
+            ->order_by('view_anggaran_detail.id_rekening_belanja_sub', 'ASC');
         return $this->db->get();
     }
 

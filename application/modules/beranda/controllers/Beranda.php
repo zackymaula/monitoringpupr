@@ -12,7 +12,8 @@ class Beranda extends CI_Controller
 
     public function index()
     {
-        $tahun_default = date("Y");
+        // $tahun_default = date("Y");
+        $tahun_default = '2024';
 
         $data['title'] = 'Dashboard';
         // $data['bidang'] = $this->beranda_model->get_data('bidang')->result();
@@ -78,7 +79,8 @@ class Beranda extends CI_Controller
         list($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun) = explode('-', $id);
 
         $data['list_belanja'] = $this->beranda_model->get_list_belanja($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
-        $data['list_belanja_rincian'] = $this->beranda_model->get_list_belanja_rincian($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+        $data['list_belanja_sub'] = $this->beranda_model->get_list_belanja_sub($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+        $data['list_belanja_sub_rincian'] = $this->beranda_model->get_list_belanja_sub_rincian($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);

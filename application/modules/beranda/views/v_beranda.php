@@ -723,8 +723,6 @@
                             <th>PROGRAM</th>
                             <th>KEGIATAN</th>
                             <th>SUB KEGIATAN</th>
-                            <!-- <th>BELANJA</th> -->
-                            <th>TAHUN</th>
                             <th>Detail</th>
                         </tr>
                     </thead>
@@ -750,11 +748,6 @@
                                     <b><i><?= $key_anggaran_detail->kode_rekening_kegiatan_sub ?></i></b>
                                     <br><?= $key_anggaran_detail->nama_rekening_kegiatan_sub ?>
                                 </td>
-                                <!-- <td>
-                                    <b><i><?= $key_anggaran_detail->kode_rekening_belanja ?></i></b>
-                                    <br><?= $key_anggaran_detail->nama_rekening_belanja ?>
-                                </td> -->
-                                <td><?= $key_anggaran_detail->tahun ?></td>
                                 <td><a href="<?= base_url('beranda/belanja_detail/') .
                                                     $key_anggaran_detail->id_bidang . '-' .
                                                     $key_anggaran_detail->id_rekening_program . '-' .
