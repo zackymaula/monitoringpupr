@@ -34,7 +34,7 @@ CREATE TABLE `anggaran` (
   `tahun` int(5) DEFAULT NULL,
   `datetime` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id_anggaran`)
-) ENGINE=InnoDB AUTO_INCREMENT=108 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=111 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `anggaran` */
 
@@ -112,7 +112,10 @@ insert  into `anggaran`(`id_anggaran`,`id_bidang`,`id_rekening_program`,`id_reke
 (102,2,3,3,3,1,10,1,'-','300000',2023,NULL),
 (103,2,3,3,3,1,10,5,'-','500000',2023,NULL),
 (104,1,1,1,1,1,1,5,'-','100000',2024,NULL),
-(107,1,1,1,1,1,1,3,'-','400000',2024,NULL);
+(107,1,1,1,1,1,1,3,'-','400000',2024,NULL),
+(108,2,3,3,3,3,3,4,'-','1000000',2024,NULL),
+(109,1,1,1,1,1,4,15,'-','1000000',2024,NULL),
+(110,1,1,1,1,1,4,12,'-','500000',2024,NULL);
 
 /*Table structure for table `bidang` */
 
@@ -165,7 +168,7 @@ CREATE TABLE `realisasi` (
   `bulan_11` int(10) DEFAULT NULL,
   `bulan_12` int(20) DEFAULT NULL,
   PRIMARY KEY (`id_realisasi`)
-) ENGINE=InnoDB AUTO_INCREMENT=84 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=87 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `realisasi` */
 
@@ -243,7 +246,10 @@ insert  into `realisasi`(`id_realisasi`,`id_anggaran`,`bulan_1`,`bulan_2`,`bulan
 (78,102,0,0,0,0,0,0,0,0,0,0,0,0),
 (79,103,0,0,0,0,0,0,0,0,0,0,0,0),
 (80,104,119,120,121,122,123,124,125,126,127,128,129,130),
-(83,107,155,156,157,158,159,160,161,162,163,164,165,166);
+(83,107,155,156,157,158,159,160,161,162,163,164,165,166),
+(84,108,167,168,169,170,171,172,173,174,175,176,177,178),
+(85,109,179,180,181,182,183,184,185,186,187,188,189,190),
+(86,110,191,192,193,194,195,196,197,198,199,200,201,202);
 
 /*Table structure for table `realisasi_rincian` */
 
@@ -256,7 +262,7 @@ CREATE TABLE `realisasi_rincian` (
   `nominal_realisasi` char(21) DEFAULT NULL,
   `datetime` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id_realisasi_rincian`)
-) ENGINE=InnoDB AUTO_INCREMENT=167 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=203 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `realisasi_rincian` */
 
@@ -391,7 +397,7 @@ insert  into `realisasi_rincian`(`id_realisasi_rincian`,`id_anggaran`,`rincian`,
 (128,NULL,NULL,'0',NULL),
 (129,NULL,NULL,'0',NULL),
 (130,NULL,NULL,'0',NULL),
-(155,107,NULL,'1000',NULL),
+(155,107,NULL,'80000',NULL),
 (156,107,NULL,'0',NULL),
 (157,107,NULL,'0',NULL),
 (158,107,NULL,'3000',NULL),
@@ -402,7 +408,43 @@ insert  into `realisasi_rincian`(`id_realisasi_rincian`,`id_anggaran`,`rincian`,
 (163,107,NULL,'0',NULL),
 (164,107,NULL,'0',NULL),
 (165,107,NULL,'0',NULL),
-(166,107,NULL,'300',NULL);
+(166,107,NULL,'300',NULL),
+(167,108,NULL,'3000',NULL),
+(168,108,NULL,'0',NULL),
+(169,108,NULL,'0',NULL),
+(170,108,NULL,'0',NULL),
+(171,108,NULL,'0',NULL),
+(172,108,NULL,'0',NULL),
+(173,108,NULL,'0',NULL),
+(174,108,NULL,'0',NULL),
+(175,108,NULL,'0',NULL),
+(176,108,NULL,'0',NULL),
+(177,108,NULL,'0',NULL),
+(178,108,'Test4','5000',NULL),
+(179,109,NULL,'0',NULL),
+(180,109,NULL,'0',NULL),
+(181,109,NULL,'0',NULL),
+(182,109,NULL,'0',NULL),
+(183,109,NULL,'0',NULL),
+(184,109,NULL,'0',NULL),
+(185,109,NULL,'0',NULL),
+(186,109,NULL,'0',NULL),
+(187,109,'Test3','1',NULL),
+(188,109,NULL,'0',NULL),
+(189,109,NULL,'0',NULL),
+(190,109,NULL,'0',NULL),
+(191,110,NULL,'0',NULL),
+(192,110,NULL,'0',NULL),
+(193,110,NULL,'0',NULL),
+(194,110,NULL,'0',NULL),
+(195,110,NULL,'0',NULL),
+(196,110,NULL,'0',NULL),
+(197,110,NULL,'0',NULL),
+(198,110,NULL,'0',NULL),
+(199,110,'Test2','1',NULL),
+(200,110,NULL,'0',NULL),
+(201,110,NULL,'0',NULL),
+(202,110,'Test1','1',NULL);
 
 /*Table structure for table `rekening_belanja` */
 
@@ -633,29 +675,42 @@ DROP TABLE IF EXISTS `view_anggaran_realisasi_rincian`;
  `id_realisasi` int(10) ,
  `bulan_1` int(10) ,
  `nominal_bulan_1` varchar(21) ,
+ `rincian_bulan_1` text ,
  `bulan_2` int(10) ,
  `nominal_bulan_2` varchar(21) ,
+ `rincian_bulan_2` text ,
  `bulan_3` int(10) ,
  `nominal_bulan_3` varchar(21) ,
+ `rincian_bulan_3` text ,
  `bulan_4` int(10) ,
  `nominal_bulan_4` varchar(21) ,
+ `rincian_bulan_4` text ,
  `bulan_5` int(10) ,
  `nominal_bulan_5` varchar(21) ,
+ `rincian_bulan_5` text ,
  `bulan_6` int(10) ,
  `nominal_bulan_6` varchar(21) ,
+ `rincian_bulan_6` text ,
  `bulan_7` int(10) ,
  `nominal_bulan_7` varchar(21) ,
+ `rincian_bulan_7` text ,
  `bulan_8` int(10) ,
  `nominal_bulan_8` varchar(21) ,
+ `rincian_bulan_8` text ,
  `bulan_9` int(10) ,
  `nominal_bulan_9` varchar(21) ,
+ `rincian_bulan_9` text ,
  `bulan_10` int(10) ,
  `nominal_bulan_10` varchar(21) ,
+ `rincian_bulan_10` text ,
  `bulan_11` int(10) ,
  `nominal_bulan_11` varchar(21) ,
+ `rincian_bulan_11` text ,
  `bulan_12` int(20) ,
  `nominal_bulan_12` varchar(21) ,
- `total_realisasi` double 
+ `rincian_bulan_12` text ,
+ `total_realisasi` double ,
+ `sisa_anggaran` double 
 )*/;
 
 /*View structure for view view_anggaran_detail */
@@ -670,7 +725,7 @@ DROP TABLE IF EXISTS `view_anggaran_realisasi_rincian`;
 /*!50001 DROP TABLE IF EXISTS `view_anggaran_realisasi_rincian` */;
 /*!50001 DROP VIEW IF EXISTS `view_anggaran_realisasi_rincian` */;
 
-/*!50001 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_anggaran_realisasi_rincian` AS select `anggaran`.`id_anggaran` AS `id_anggaran`,`anggaran`.`id_bidang` AS `id_bidang`,`anggaran`.`id_rekening_program` AS `id_rekening_program`,`anggaran`.`id_rekening_kegiatan` AS `id_rekening_kegiatan`,`anggaran`.`id_rekening_kegiatan_sub` AS `id_rekening_kegiatan_sub`,`anggaran`.`id_rekening_belanja` AS `id_rekening_belanja`,`anggaran`.`id_rekening_belanja_sub` AS `id_rekening_belanja_sub`,`anggaran`.`id_rekening_belanja_sub_rincian` AS `id_rekening_belanja_sub_rincian`,`anggaran`.`spesifikasi` AS `spesifikasi`,`anggaran`.`tahun` AS `tahun`,`anggaran`.`nominal_anggaran` AS `nominal_anggaran`,`realisasi`.`id_realisasi` AS `id_realisasi`,`realisasi`.`bulan_1` AS `bulan_1`,ifnull(`rr1`.`nominal_realisasi`,0) AS `nominal_bulan_1`,`realisasi`.`bulan_2` AS `bulan_2`,ifnull(`rr2`.`nominal_realisasi`,0) AS `nominal_bulan_2`,`realisasi`.`bulan_3` AS `bulan_3`,ifnull(`rr3`.`nominal_realisasi`,0) AS `nominal_bulan_3`,`realisasi`.`bulan_4` AS `bulan_4`,ifnull(`rr4`.`nominal_realisasi`,0) AS `nominal_bulan_4`,`realisasi`.`bulan_5` AS `bulan_5`,ifnull(`rr5`.`nominal_realisasi`,0) AS `nominal_bulan_5`,`realisasi`.`bulan_6` AS `bulan_6`,ifnull(`rr6`.`nominal_realisasi`,0) AS `nominal_bulan_6`,`realisasi`.`bulan_7` AS `bulan_7`,ifnull(`rr7`.`nominal_realisasi`,0) AS `nominal_bulan_7`,`realisasi`.`bulan_8` AS `bulan_8`,ifnull(`rr8`.`nominal_realisasi`,0) AS `nominal_bulan_8`,`realisasi`.`bulan_9` AS `bulan_9`,ifnull(`rr9`.`nominal_realisasi`,0) AS `nominal_bulan_9`,`realisasi`.`bulan_10` AS `bulan_10`,ifnull(`rr10`.`nominal_realisasi`,0) AS `nominal_bulan_10`,`realisasi`.`bulan_11` AS `bulan_11`,ifnull(`rr11`.`nominal_realisasi`,0) AS `nominal_bulan_11`,`realisasi`.`bulan_12` AS `bulan_12`,ifnull(`rr12`.`nominal_realisasi`,0) AS `nominal_bulan_12`,sum(ifnull(`rr1`.`nominal_realisasi`,0) + ifnull(`rr2`.`nominal_realisasi`,0) + ifnull(`rr3`.`nominal_realisasi`,0) + ifnull(`rr4`.`nominal_realisasi`,0) + ifnull(`rr5`.`nominal_realisasi`,0) + ifnull(`rr6`.`nominal_realisasi`,0) + ifnull(`rr7`.`nominal_realisasi`,0) + ifnull(`rr8`.`nominal_realisasi`,0) + ifnull(`rr9`.`nominal_realisasi`,0) + ifnull(`rr10`.`nominal_realisasi`,0) + ifnull(`rr11`.`nominal_realisasi`,0) + ifnull(`rr12`.`nominal_realisasi`,0)) AS `total_realisasi` from (((((((((((((`anggaran` left join `realisasi` on(`anggaran`.`id_anggaran` = `realisasi`.`id_anggaran`)) left join `realisasi_rincian` `rr1` on(`realisasi`.`bulan_1` = `rr1`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr2` on(`realisasi`.`bulan_2` = `rr2`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr3` on(`realisasi`.`bulan_3` = `rr3`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr4` on(`realisasi`.`bulan_4` = `rr4`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr5` on(`realisasi`.`bulan_5` = `rr5`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr6` on(`realisasi`.`bulan_6` = `rr6`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr7` on(`realisasi`.`bulan_7` = `rr7`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr8` on(`realisasi`.`bulan_8` = `rr8`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr9` on(`realisasi`.`bulan_9` = `rr9`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr10` on(`realisasi`.`bulan_10` = `rr10`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr11` on(`realisasi`.`bulan_11` = `rr11`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr12` on(`realisasi`.`bulan_12` = `rr12`.`id_realisasi_rincian`)) group by `realisasi`.`id_anggaran` */;
+/*!50001 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_anggaran_realisasi_rincian` AS select `anggaran`.`id_anggaran` AS `id_anggaran`,`anggaran`.`id_bidang` AS `id_bidang`,`anggaran`.`id_rekening_program` AS `id_rekening_program`,`anggaran`.`id_rekening_kegiatan` AS `id_rekening_kegiatan`,`anggaran`.`id_rekening_kegiatan_sub` AS `id_rekening_kegiatan_sub`,`anggaran`.`id_rekening_belanja` AS `id_rekening_belanja`,`anggaran`.`id_rekening_belanja_sub` AS `id_rekening_belanja_sub`,`anggaran`.`id_rekening_belanja_sub_rincian` AS `id_rekening_belanja_sub_rincian`,`anggaran`.`spesifikasi` AS `spesifikasi`,`anggaran`.`tahun` AS `tahun`,`anggaran`.`nominal_anggaran` AS `nominal_anggaran`,`realisasi`.`id_realisasi` AS `id_realisasi`,`realisasi`.`bulan_1` AS `bulan_1`,ifnull(`rr1`.`nominal_realisasi`,0) AS `nominal_bulan_1`,`rr1`.`rincian` AS `rincian_bulan_1`,`realisasi`.`bulan_2` AS `bulan_2`,ifnull(`rr2`.`nominal_realisasi`,0) AS `nominal_bulan_2`,`rr2`.`rincian` AS `rincian_bulan_2`,`realisasi`.`bulan_3` AS `bulan_3`,ifnull(`rr3`.`nominal_realisasi`,0) AS `nominal_bulan_3`,`rr3`.`rincian` AS `rincian_bulan_3`,`realisasi`.`bulan_4` AS `bulan_4`,ifnull(`rr4`.`nominal_realisasi`,0) AS `nominal_bulan_4`,`rr4`.`rincian` AS `rincian_bulan_4`,`realisasi`.`bulan_5` AS `bulan_5`,ifnull(`rr5`.`nominal_realisasi`,0) AS `nominal_bulan_5`,`rr5`.`rincian` AS `rincian_bulan_5`,`realisasi`.`bulan_6` AS `bulan_6`,ifnull(`rr6`.`nominal_realisasi`,0) AS `nominal_bulan_6`,`rr6`.`rincian` AS `rincian_bulan_6`,`realisasi`.`bulan_7` AS `bulan_7`,ifnull(`rr7`.`nominal_realisasi`,0) AS `nominal_bulan_7`,`rr7`.`rincian` AS `rincian_bulan_7`,`realisasi`.`bulan_8` AS `bulan_8`,ifnull(`rr8`.`nominal_realisasi`,0) AS `nominal_bulan_8`,`rr8`.`rincian` AS `rincian_bulan_8`,`realisasi`.`bulan_9` AS `bulan_9`,ifnull(`rr9`.`nominal_realisasi`,0) AS `nominal_bulan_9`,`rr9`.`rincian` AS `rincian_bulan_9`,`realisasi`.`bulan_10` AS `bulan_10`,ifnull(`rr10`.`nominal_realisasi`,0) AS `nominal_bulan_10`,`rr10`.`rincian` AS `rincian_bulan_10`,`realisasi`.`bulan_11` AS `bulan_11`,ifnull(`rr11`.`nominal_realisasi`,0) AS `nominal_bulan_11`,`rr11`.`rincian` AS `rincian_bulan_11`,`realisasi`.`bulan_12` AS `bulan_12`,ifnull(`rr12`.`nominal_realisasi`,0) AS `nominal_bulan_12`,`rr12`.`rincian` AS `rincian_bulan_12`,sum(ifnull(`rr1`.`nominal_realisasi`,0) + ifnull(`rr2`.`nominal_realisasi`,0) + ifnull(`rr3`.`nominal_realisasi`,0) + ifnull(`rr4`.`nominal_realisasi`,0) + ifnull(`rr5`.`nominal_realisasi`,0) + ifnull(`rr6`.`nominal_realisasi`,0) + ifnull(`rr7`.`nominal_realisasi`,0) + ifnull(`rr8`.`nominal_realisasi`,0) + ifnull(`rr9`.`nominal_realisasi`,0) + ifnull(`rr10`.`nominal_realisasi`,0) + ifnull(`rr11`.`nominal_realisasi`,0) + ifnull(`rr12`.`nominal_realisasi`,0)) AS `total_realisasi`,sum(`anggaran`.`nominal_anggaran` - (ifnull(`rr1`.`nominal_realisasi`,0) + ifnull(`rr2`.`nominal_realisasi`,0) + ifnull(`rr3`.`nominal_realisasi`,0) + ifnull(`rr4`.`nominal_realisasi`,0) + ifnull(`rr5`.`nominal_realisasi`,0) + ifnull(`rr6`.`nominal_realisasi`,0) + ifnull(`rr7`.`nominal_realisasi`,0) + ifnull(`rr8`.`nominal_realisasi`,0) + ifnull(`rr9`.`nominal_realisasi`,0) + ifnull(`rr10`.`nominal_realisasi`,0) + ifnull(`rr11`.`nominal_realisasi`,0) + ifnull(`rr12`.`nominal_realisasi`,0))) AS `sisa_anggaran` from (((((((((((((`anggaran` left join `realisasi` on(`anggaran`.`id_anggaran` = `realisasi`.`id_anggaran`)) left join `realisasi_rincian` `rr1` on(`realisasi`.`bulan_1` = `rr1`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr2` on(`realisasi`.`bulan_2` = `rr2`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr3` on(`realisasi`.`bulan_3` = `rr3`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr4` on(`realisasi`.`bulan_4` = `rr4`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr5` on(`realisasi`.`bulan_5` = `rr5`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr6` on(`realisasi`.`bulan_6` = `rr6`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr7` on(`realisasi`.`bulan_7` = `rr7`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr8` on(`realisasi`.`bulan_8` = `rr8`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr9` on(`realisasi`.`bulan_9` = `rr9`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr10` on(`realisasi`.`bulan_10` = `rr10`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr11` on(`realisasi`.`bulan_11` = `rr11`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr12` on(`realisasi`.`bulan_12` = `rr12`.`id_realisasi_rincian`)) group by `realisasi`.`id_anggaran` */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
