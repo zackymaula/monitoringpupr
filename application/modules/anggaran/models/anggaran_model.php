@@ -4,22 +4,126 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 class Anggaran_model extends CI_Model
 {
-    public function get_data($table)
+    // public function get_data($table)
+    // {
+    //     return $this->db->get($table); //sama aja dengan SELECT * FROM table
+    // }
+
+    public function get_data($table, $order_by_column)
     {
-        return $this->db->get($table); //sama aja dengan SELECT * FROM table
+        return $this->db->order_by($order_by_column)->get($table); //sama aja dengan SELECT * FROM table
     }
 
-    // public function get_anggaran_join_rekening()
-    // {
-    //     $this->db->select('*, SUM(nominal_anggaran) AS total_rekening_belanja')
-    //         ->from('anggaran')
-    //         ->join('bidang', 'anggaran.id_bidang = bidang.id_bidang')
-    //         ->join('rekening_kegiatan_sub', 'anggaran.id_rekening_kegiatan_sub = rekening_kegiatan_sub.id_rekening_kegiatan_sub')
-    //         ->join('rekening_belanja', 'anggaran.id_rekening_belanja = rekening_belanja.id_rekening_belanja')
-    //         ->group_by('anggaran.id_rekening_kegiatan_sub, anggaran.id_rekening_belanja')
-    //         ->order_by('nama_bidang ASC, kode_rekening_kegiatan_sub ASC, kode_rekening_belanja ASC');
-    //     return $this->db->get();
-    // }
+    public function get_data_penggun_prioritas_3()
+    {
+        $this->db->select('*')
+            ->from('pengguna')
+            ->where('hak_akses', '3')
+            ->order_by('nip', 'ASC');
+        return $this->db->get();
+    }
+
+    //LIST DI DETAIL LIST BELANJA
+    public function get_list_belanja($id_pengguna, $id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)
+    {
+        $this->db->select('*,
+                            SUM(view_anggaran_realisasi_rincian.nominal_anggaran) AS total_rekening_belanja, 
+                            SUM(view_anggaran_realisasi_rincian.total_realisasi) AS total_realisasi_rekening_belanja, 
+                            SUM(view_anggaran_realisasi_rincian.nominal_anggaran-total_realisasi) AS total_sisa_rekening_belanja,
+                            (SUM(view_anggaran_realisasi_rincian.total_realisasi) * 100 / SUM(view_anggaran_realisasi_rincian.nominal_anggaran)) AS persentase_realisasi_rekening_belanja')
+            ->from('view_anggaran_detail')
+            ->join('view_anggaran_realisasi_rincian', 'view_anggaran_detail.id_anggaran = view_anggaran_realisasi_rincian.id_anggaran')
+            ->where('view_anggaran_detail.id_bidang', $id_bidang)
+            ->where('view_anggaran_detail.id_rekening_program', $id_rekening_program)
+            ->where('view_anggaran_detail.id_rekening_kegiatan', $id_rekening_kegiatan)
+            ->where('view_anggaran_detail.id_rekening_kegiatan_sub', $id_rekening_kegiatan_sub)
+            ->where('view_anggaran_detail.tahun', $tahun)
+            ->where('view_anggaran_detail.id_pengguna', $id_pengguna)
+            ->group_by('
+                        view_anggaran_detail.id_bidang,
+                        view_anggaran_detail.id_rekening_program,
+                        view_anggaran_detail.id_rekening_kegiatan,
+                        view_anggaran_detail.id_rekening_kegiatan_sub, 
+                        view_anggaran_detail.id_rekening_belanja, 
+                        view_anggaran_detail.tahun')
+            ->order_by('view_anggaran_detail.kode_rekening_belanja', 'ASC');
+        return $this->db->get();
+    }
+
+
+    //LIST DI DETAIL LIST SUB BELANJA
+    public function get_list_belanja_sub($id_pengguna, $id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)
+    {
+        $this->db->select('*,
+                            SUM(view_anggaran_realisasi_rincian.nominal_anggaran) AS total_rekening_belanja_sub, 
+                            SUM(view_anggaran_realisasi_rincian.total_realisasi) AS total_realisasi_rekening_belanja_sub, 
+                            SUM(view_anggaran_realisasi_rincian.nominal_anggaran-total_realisasi) AS total_sisa_rekening_belanja_sub,
+                            (SUM(view_anggaran_realisasi_rincian.total_realisasi) * 100 / SUM(view_anggaran_realisasi_rincian.nominal_anggaran)) AS persentase_realisasi_rekening_belanja_sub')
+            ->from('view_anggaran_detail')
+            ->join('view_anggaran_realisasi_rincian', 'view_anggaran_detail.id_anggaran = view_anggaran_realisasi_rincian.id_anggaran')
+            ->where('view_anggaran_detail.id_bidang', $id_bidang)
+            ->where('view_anggaran_detail.id_rekening_program', $id_rekening_program)
+            ->where('view_anggaran_detail.id_rekening_kegiatan', $id_rekening_kegiatan)
+            ->where('view_anggaran_detail.id_rekening_kegiatan_sub', $id_rekening_kegiatan_sub)
+            ->where('view_anggaran_detail.tahun', $tahun)
+            ->where('view_anggaran_detail.id_pengguna', $id_pengguna)
+            ->group_by('
+                        view_anggaran_detail.id_bidang,
+                        view_anggaran_detail.id_rekening_program,
+                        view_anggaran_detail.id_rekening_kegiatan,
+                        view_anggaran_detail.id_rekening_kegiatan_sub, 
+                        view_anggaran_detail.id_rekening_belanja, 
+                        view_anggaran_detail.id_rekening_belanja_sub, 
+                        view_anggaran_detail.tahun')
+            ->order_by('view_anggaran_detail.nama_rekening_belanja_sub', 'ASC');
+        return $this->db->get();
+    }
+
+    //LIST DI DETAIL LIST BELANJA SUB RINCIAN
+    public function get_list_belanja_sub_rincian($id_pengguna, $id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)
+    {
+        $this->db->select('*')
+            ->from('view_anggaran_detail')
+            ->join('view_anggaran_realisasi_rincian', 'view_anggaran_detail.id_anggaran = view_anggaran_realisasi_rincian.id_anggaran')
+            ->where('view_anggaran_detail.id_bidang', $id_bidang)
+            ->where('view_anggaran_detail.id_rekening_program', $id_rekening_program)
+            ->where('view_anggaran_detail.id_rekening_kegiatan', $id_rekening_kegiatan)
+            ->where('view_anggaran_detail.id_rekening_kegiatan_sub', $id_rekening_kegiatan_sub)
+            ->where('view_anggaran_detail.tahun', $tahun)
+            ->where('view_anggaran_detail.id_pengguna', $id_pengguna)
+            ->order_by('view_anggaran_detail.nama_rekening_belanja_sub_rincian', 'ASC');
+        return $this->db->get();
+    }
+
+    //CHECK APAKAH ADA DATANYA
+    public function get_data_anggaran_detail(
+        $where_id_pengguna,
+        $where_id_bidang,
+        $where_id_rekening_program,
+        $where_id_rekening_kegiatan,
+        $where_id_rekening_kegiatan_sub,
+        $where_tahun
+    ) {
+        $this->db->select('*')
+            ->from('view_anggaran_detail')
+            ->where('id_bidang', $where_id_bidang)
+            ->where('id_rekening_program', $where_id_rekening_program)
+            ->where('id_rekening_kegiatan', $where_id_rekening_kegiatan)
+            ->where('id_rekening_kegiatan_sub', $where_id_rekening_kegiatan_sub)
+            ->where('tahun', $where_tahun)
+            ->where('id_pengguna', $where_id_pengguna);
+        return $this->db->get();
+    }
+
+
+
+
+
+
+    //======================================================
+    //======================================================
+    //======================================================
+    //======================================================
 
     public function get_data_pilih(
         $pilih_bidang,
@@ -131,12 +235,6 @@ class Anggaran_model extends CI_Model
         );
         $this->db->insert('realisasi', $data_realisasi);
         $this->db->trans_complete();
-    }
-
-    public function update_data($data, $table)
-    {
-        $this->db->where('id_anggaran', $data['id_anggaran']);
-        $this->db->update($table, $data);
     }
 
     public function delete_data($where, $table)

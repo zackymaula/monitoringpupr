@@ -14,20 +14,89 @@ class Anggaran extends CI_Controller
     {
         $data['title'] = 'Anggaran';
 
-        //$data['anggaran'] = $this->anggaran_model->get_anggaran_join_rekening()->result();
-
-        $data['bidang'] = $this->anggaran_model->get_data('bidang')->result();
-        $data['rekening_program'] = $this->anggaran_model->get_data('rekening_program')->result();
-        $data['rekening_kegiatan'] = $this->anggaran_model->get_data('rekening_kegiatan')->result();
-        $data['rekening_kegiatan_sub'] = $this->anggaran_model->get_data('rekening_kegiatan_sub')->result();
-        $data['rekening_belanja'] = $this->anggaran_model->get_data('rekening_belanja')->result();
-        $data['rekening_belanja_sub'] = $this->anggaran_model->get_data('rekening_belanja_sub')->result();
+        $data['pengguna'] = $this->anggaran_model->get_data_penggun_prioritas_3()->result();
+        $data['bidang'] = $this->anggaran_model->get_data('bidang', 'id_bidang', 'asc')->result();
+        $data['rekening_program'] = $this->anggaran_model->get_data('rekening_program', 'kode_rekening_program', 'asc')->result();
+        $data['rekening_kegiatan'] = $this->anggaran_model->get_data('rekening_kegiatan', 'kode_rekening_kegiatan', 'asc')->result();
+        $data['rekening_kegiatan_sub'] = $this->anggaran_model->get_data('rekening_kegiatan_sub', 'kode_rekening_kegiatan_sub', 'asc')->result();
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
         $this->load->view('v_anggaran_input');
         $this->load->view('../../templates/footer');
     }
+
+    public function proses_sebelum_view()
+    {
+        $tahun = $this->input->post('input_tahun');
+        $id_pengguna = $this->input->post('input_pengguna');
+        $id_bidang = $this->input->post('input_bidang');
+        $id_rekening_program = $this->input->post('input_rekening_program');
+        $id_rekening_kegiatan = $this->input->post('input_rekening_kegiatan');
+        $id_rekening_kegiatan_sub = $this->input->post('input_rekening_kegiatan_sub');
+
+        $check_data_anggaran = $this->anggaran_model->get_data_anggaran_detail(
+            $id_pengguna,
+            $id_bidang,
+            $id_rekening_program,
+            $id_rekening_kegiatan,
+            $id_rekening_kegiatan_sub,
+            $tahun
+        )->row_array();;
+
+        //CHECK APAKAH DATANYA ADA ATAU TIDAK
+        if ($check_data_anggaran['id_anggaran'] === NULL) {
+            $id =  $id_pengguna . '-' .  $id_bidang . '-' . $id_rekening_program . '-' . $id_rekening_kegiatan . '-' . $id_rekening_kegiatan_sub . '-' . $tahun;
+            redirect('anggaran/anggaran_detail_view_null/' . $id);
+        } else {
+            $id =  $id_pengguna . '-' .  $id_bidang . '-' . $id_rekening_program . '-' . $id_rekening_kegiatan . '-' . $id_rekening_kegiatan_sub . '-' . $tahun;
+            redirect('anggaran/anggaran_detail_view/' . $id);
+        }
+    }
+
+    public function anggaran_detail_view($id)
+    {
+        $data['title'] = 'Input Anggaran';
+
+        list($id_pengguna, $id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun) = explode('-', $id);
+
+        //MENAMPIKAN DATA YANG DI FORM DROPDOWN
+        $data['list_rekening_belanja'] = $this->anggaran_model->get_data('rekening_belanja', 'kode_rekening_belanja', 'asc')->result();
+        $data['list_rekening_belanja_sub'] = $this->anggaran_model->get_data('rekening_belanja_sub', 'nama_rekening_belanja_sub', 'asc')->result();
+        $data['list_rekening_belanja_sub_rincian'] = $this->anggaran_model->get_data('rekening_belanja_sub_rincian', 'nama_rekening_belanja_sub_rincian', 'asc')->result();
+
+        //MENAMPILKAN DATA DETAIL BELANJA
+        $data['list_belanja'] = $this->anggaran_model->get_list_belanja($id_pengguna, $id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+        $data['list_belanja_sub'] = $this->anggaran_model->get_list_belanja_sub($id_pengguna, $id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+        $data['list_belanja_sub_rincian'] = $this->anggaran_model->get_list_belanja_sub_rincian($id_pengguna, $id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+
+        $this->load->view('../../templates/header', $data);
+        $this->load->view('../../templates/sidebar', $data);
+        $this->load->view('v_anggaran_input_rincian');
+        $this->load->view('../../templates/footer');
+    }
+
+    public function anggaran_detail_view_null($id)
+    {
+        $data['title'] = 'Input Anggaran';
+
+        list($id_pengguna, $id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun) = explode('-', $id);
+    }
+
+
+
+
+
+
+
+
+
+    // ===============================================================
+    // ===============================================================
+    // ===============================================================
+    // ===============================================================
+    // ===============================================================
+    // ===============================================================
 
     public function input_rekening_belanja_sub_rincian()
     {

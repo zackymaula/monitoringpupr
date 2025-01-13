@@ -1,7 +1,7 @@
 <div class="row">
 
     <div class="col-lg-12">
-        <form id="form" action="<?= base_url('anggaran/input_rekening_belanja_sub_rincian') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk melanjutkan?');">
+        <form id="form" action="<?= base_url('anggaran/proses_sebelum_view') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk melanjutkan?');">
             <section class="card card-primary">
                 <header class="card-header">
                     <h2 class="card-title">Tambah <?= $title ?></h2>
@@ -23,6 +23,18 @@
                     </div>
 
                     <div class="form-group row pb-3">
+                        <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Akun</b> <span class="required">*</span></label>
+                        <div class="col-lg-10">
+                            <select id="pilih_pengguna" name="input_pengguna" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                                <option value="">-- pilih akun --</option>
+                                <?php foreach ($pengguna as $key_pengguna) : ?>
+                                    <option value="<?= $key_pengguna->id_pengguna ?>"><?= $key_pengguna->nip ?> - <?= $key_pengguna->nama ?></option>
+                                <?php endforeach ?>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group row pb-3">
                         <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Bidang</b> <span class="required">*</span></label>
                         <div class="col-lg-10">
                             <select id="pilih_bidang" name="input_bidang" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
@@ -31,7 +43,6 @@
                                     <option value="<?= $key_bidang->id_bidang ?>"><?= $key_bidang->nama_bidang ?></option>
                                 <?php endforeach ?>
                             </select>
-                            <span class="help-block"><code>Catatan : Jika belum tersedia silahkan ditambahkan pada menu Input Rekening & Kegiatan</code></span>
                         </div>
                     </div>
 
@@ -80,7 +91,7 @@
                             <span class="help-block"><code>Catatan : Jika belum tersedia silahkan ditambahkan pada menu Input Rekening & Kegiatan</code></span>
                         </div>
                     </div>
-                    <div class="form-group row pb-3">
+                    <!-- <div class="form-group row pb-3">
                         <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Rekening Belanja</b> <span class="required">*</span></label>
                         <div class="col-lg-10">
                             <select id="pilih_rekening_belanja" name="input_rekening_belanja" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
@@ -109,7 +120,7 @@
                             </select>
                             <span class="help-block"><code>Catatan : Jika belum tersedia silahkan ditambahkan pada menu Input Rekening & Kegiatan</code></span>
                         </div>
-                    </div>
+                    </div> -->
 
                 </div>
                 <footer class="card-footer text-end">
