@@ -14,7 +14,7 @@ class Realisasi extends CI_Controller
     {
         $data['title'] = 'Realisasi';
 
-        $data['anggaran_detail'] = $this->realisasi_model->get_anggaran_detail()->result();
+        $data['list_kegiatan_sub'] = $this->realisasi_model->get_list_kegiatan_sub()->result();
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
@@ -22,17 +22,22 @@ class Realisasi extends CI_Controller
         $this->load->view('../../templates/footer');
     }
 
-    public function edit_realisasi_belanja($id)
+    public function belanja_detail($id)
     {
-        $data['title'] = 'Realisasi Belanja';
+        $data['title'] = 'Realisasi Anggaran';
 
-        list($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $id_rekening_belanja, $tahun) = explode('-', $id);
+        list($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun) = explode('-', $id);
 
-        $data['realisasi_belanja'] = $this->realisasi_model->get_realisasi_belanja($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $id_rekening_belanja, $tahun)->result();
+        // $data['realisasi_belanja'] = $this->realisasi_model->get_realisasi_belanja($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+
+        $data['list_belanja'] = $this->realisasi_model->get_list_belanja($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+        $data['list_belanja_sub'] = $this->realisasi_model->get_list_belanja_sub($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+        $data['list_belanja_sub_rincian'] = $this->realisasi_model->get_list_belanja_sub_rincian($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
-        $this->load->view('v_realisasi_belanja');
+        $this->load->view('v_realisasi_detail');
         $this->load->view('../../templates/footer');
     }
 
@@ -48,10 +53,10 @@ class Realisasi extends CI_Controller
         $this->realisasi_model->update_data_realisasi_rincian($data_update, 'realisasi_rincian');
 
         $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-													Data realisasi berhasil diupdate !
+													DATA REALISASI BERHASIL DIUPDATE !
 													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
 												</div>');
 
-        redirect('realisasi/edit_realisasi_belanja/' . $id);
+        redirect('realisasi/belanja_detail/' . $id);
     }
 }

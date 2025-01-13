@@ -87,12 +87,19 @@
 						</li>
 
 						<li>
-							<!-- <a class="nav-link" href="<?= base_url('realisasi') ?>"> -->
+							<a class="#">
+								<i class="bx bx-collection" aria-hidden="true"></i>
+								<span>Input Target</span>
+							</a>
+						</li>
+
+						<li>
 							<a class="nav-link" href="<?= base_url('realisasi') ?>">
 								<i class="bx bx-collection" aria-hidden="true"></i>
 								<span>Input Realisasi</span>
 							</a>
 						</li>
+
 
 						<!-- <h4>- Bidang</h4>
 						<li>

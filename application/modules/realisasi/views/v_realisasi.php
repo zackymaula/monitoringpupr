@@ -15,7 +15,6 @@
                             <th>PROGRAM</th>
                             <th>KEGIATAN</th>
                             <th>SUB KEGIATAN</th>
-                            <th>BELANJA</th>
                             <th>TAHUN</th>
                             <th>Edit</th>
                         </tr>
@@ -24,36 +23,31 @@
                     <tbody>
                         <?php
                         $no = 0;
-                        foreach ($anggaran_detail as $key_anggaran_detail) :
+                        foreach ($list_kegiatan_sub as $key_kegiatan_sub) :
                             $no++; ?>
                             <tr>
                                 <td><?= $no ?></td>
-                                <td><?= $key_anggaran_detail->nama_bidang ?></td>
+                                <td><?= $key_kegiatan_sub->nama_bidang ?></td>
                                 <td>
-                                    <b><i><?= $key_anggaran_detail->kode_rekening_program ?></i></b>
+                                    <b><i><?= $key_kegiatan_sub->kode_rekening_program ?></i></b>
                                     <br>
-                                    <?= $key_anggaran_detail->nama_rekening_program ?>
+                                    <?= $key_kegiatan_sub->nama_rekening_program ?>
                                 </td>
                                 <td>
-                                    <b><i><?= $key_anggaran_detail->kode_rekening_kegiatan ?></i></b>
-                                    <br><?= $key_anggaran_detail->nama_rekening_kegiatan ?>
+                                    <b><i><?= $key_kegiatan_sub->kode_rekening_kegiatan ?></i></b>
+                                    <br><?= $key_kegiatan_sub->nama_rekening_kegiatan ?>
                                 </td>
                                 <td>
-                                    <b><i><?= $key_anggaran_detail->kode_rekening_kegiatan_sub ?></i></b>
-                                    <br><?= $key_anggaran_detail->nama_rekening_kegiatan_sub ?>
+                                    <b><i><?= $key_kegiatan_sub->kode_rekening_kegiatan_sub ?></i></b>
+                                    <br><?= $key_kegiatan_sub->nama_rekening_kegiatan_sub ?>
                                 </td>
-                                <td>
-                                    <b><i><?= $key_anggaran_detail->kode_rekening_belanja ?></i></b>
-                                    <br><?= $key_anggaran_detail->nama_rekening_belanja ?>
-                                </td>
-                                <td><?= $key_anggaran_detail->tahun ?></td>
-                                <td><a href="<?= base_url('realisasi/edit_realisasi_belanja/') .
-                                                    $key_anggaran_detail->id_bidang . '-' .
-                                                    $key_anggaran_detail->id_rekening_program . '-' .
-                                                    $key_anggaran_detail->id_rekening_kegiatan . '-' .
-                                                    $key_anggaran_detail->id_rekening_kegiatan_sub . '-' .
-                                                    $key_anggaran_detail->id_rekening_belanja . '-' .
-                                                    $key_anggaran_detail->tahun ?>"><i class="fa-solid fa-gear"></i></a></td> <!-- | <a href="#"><i class="fa-solid fa-trash"></i></a> -->
+                                <td><?= $key_kegiatan_sub->tahun ?></td>
+                                <td><a href="<?= base_url('realisasi/belanja_detail/') .
+                                                    $key_kegiatan_sub->id_bidang . '-' .
+                                                    $key_kegiatan_sub->id_rekening_program . '-' .
+                                                    $key_kegiatan_sub->id_rekening_kegiatan . '-' .
+                                                    $key_kegiatan_sub->id_rekening_kegiatan_sub . '-' .
+                                                    $key_kegiatan_sub->tahun ?>"><i class="fa-solid fa-gear"></i></a></td> <!-- | <a href="#"><i class="fa-solid fa-trash"></i></a> -->
                             </tr>
                         <?php endforeach ?>
                     </tbody>

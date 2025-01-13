@@ -4,11 +4,18 @@
         <form id="form" action="#" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');">
             <section class="card card-primary">
                 <header class="card-header">
-                    <h2 class="card-title">-</h2>
+                    <h2 class="card-title">DETAIL</h2>
                 </header>
                 <div class="card-body">
 
                     <?php foreach ($list_belanja as $key_belanja) : ?>
+
+                        <div class="form-group row pb-4">
+                            <label class="col-lg-2 control-label text-lg-end pt-1"><b>Tahun</b></label>
+                            <div class="col-lg-10">
+                                <p class="form-control-static mb-0"><?= $key_belanja->tahun ?></p>
+                            </div>
+                        </div>
 
                         <div class="form-group row pb-4">
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>Bidang</b></label>
@@ -63,6 +70,34 @@
                             <label><?= $key_belanja->kode_rekening_belanja . ' - ' . $key_belanja->nama_rekening_belanja ?></label>
                             <div class="toggle-content">
 
+                                <!-- CONTENT -->
+                                <table class="table table-responsive-md table-striped mb-0">
+                                    <tbody>
+                                        <tr>
+                                            <td style="width:25%">
+                                                <b><?= "Rp " . number_format($key_belanja->total_rekening_belanja, 0, ",", ".") . ",-"  ?></b>
+                                                <p><i>Anggaran</i></p>
+                                            </td>
+                                            <td style="width:25%">
+                                                <b><?= "Rp " . number_format($key_belanja->total_realisasi_rekening_belanja, 0, ",", ".") . ",-"  ?></b>
+                                                <p><i>Realisasi</i></p>
+                                            </td>
+                                            <td style="width:25%">
+                                                <b><?= "Rp " . number_format($key_belanja->total_sisa_rekening_belanja, 0, ",", ".") . ",-"  ?></b>
+                                                <p><i>Sisa</i></p>
+                                            </td>
+                                            <td style="width:25%">
+                                                <div class="progress progress-xl m-2">
+                                                    <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
+                                                        style="width: <?= number_format($key_belanja->persentase_realisasi_rekening_belanja, 0, ',', '')  ?>%;">
+                                                        <?= number_format($key_belanja->persentase_realisasi_rekening_belanja, 2, ",", "") . "%"  ?>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
                                 <!-- BELANJA SUB -->
                                 <section class="card">
                                     <div class="card-body">
@@ -78,17 +113,10 @@
                                                             <label><?= $key_belanja_sub->nama_rekening_belanja_sub ?></label>
                                                             <div class="toggle-content">
 
-
-
                                                                 <!-- CONTENT -->
-
                                                                 <table class="table table-responsive-md table-striped mb-0">
                                                                     <tbody>
                                                                         <tr>
-                                                                            <!-- <td style="width:40%">
-                                                                                <b><?= $key_belanja_sub->nama_rekening_belanja_sub ?></b>
-                                                                                <p><span class="badge badge-success">-</span></p>
-                                                                            </td> -->
                                                                             <td style="width:25%">
                                                                                 <b><?= "Rp " . number_format($key_belanja_sub->total_rekening_belanja_sub, 0, ",", ".") . ",-"  ?></b>
                                                                                 <p><i>Anggaran</i></p>
@@ -151,7 +179,6 @@
                                                                                         $no++; ?>
                                                                                         <tr>
                                                                                             <td><?= $no ?></td>
-                                                                                            <!-- <td><?= $key_belanja_rincian->nama_rekening_belanja_sub ?></td> -->
                                                                                             <td><?= $key_belanja_rincian->nama_rekening_belanja_sub_rincian ?><br>
                                                                                                 <i>Spesifikasi : <?= $key_belanja_rincian->spesifikasi ?> </i>
                                                                                             </td>
@@ -221,10 +248,10 @@
                                     <p class="form-control-static mb-0"><?= "Rp " . number_format($key_belanja->$nominal_bulan, 0, ",", ".") . ",-"  ?></p>
                                 </div>
 
-                                <label class="col-lg-2 control-label text-lg-end pt-1"><b>Rincian</b></label>
+                                <!-- <label class="col-lg-2 control-label text-lg-end pt-1"><b>Rincian</b></label>
                                 <div class="col-lg-10">
                                     <p class="form-control-static mb-0"><?= $key_belanja->$rincian_bulan ?></p>
-                                </div>
+                                </div> -->
 
                             </div>
                         </div>

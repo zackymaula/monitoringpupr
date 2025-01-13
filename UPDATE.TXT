@@ -1,0 +1,18 @@
+1. LOGIN
+    kuncinya di sub kegiatan
+
+2. REALISASI
+    seperti Fisik, Perencanaan, Pengawasan, dll
+    itu ditambahi input DATA KONTRAK dulu sebelum bisa ngisi nominal REALISASI
+
+    ditata menunya, fokus ke sub kegiatan
+
+3. BENAHIN ALUR INPUT ANGGARAN
+    dikasih filter USER
+
+4. TARGET
+    fokus ngisinya di sub kegiatan
+    perbandingannya REALISASI
+
+5. GRAFIK REALISASI
+    semakin tambah bulan tambah 
