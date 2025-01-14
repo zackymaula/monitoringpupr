@@ -162,9 +162,9 @@ CREATE TABLE `kontrak` (
 /*Data for the table `kontrak` */
 
 insert  into `kontrak`(`id_kontrak`,`id_anggaran`,`nilai_kontrak`,`spk_nomor`,`spk_tanggal`,`spmk_nomor`,`spmk_tanggal`,`spmk_tanggal_akhir`,`waktu_pengerjaan`,`cv_nama`,`cv_alamat`,`sp2d_nomor`) values 
-(2,123,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),
-(3,124,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),
-(5,126,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+(2,123,'300000','123',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),
+(3,124,'400000','123',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),
+(5,126,'500000','123',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 
 /*Table structure for table `log` */
 
@@ -588,7 +588,7 @@ insert  into `realisasi_rincian`(`id_realisasi_rincian`,`id_anggaran`,`rincian`,
 (368,124,NULL,'0',NULL),
 (369,124,NULL,'0',NULL),
 (370,124,NULL,'0',NULL),
-(383,126,NULL,'0',NULL),
+(383,126,NULL,'1000000',NULL),
 (384,126,NULL,'0',NULL),
 (385,126,NULL,'0',NULL),
 (386,126,NULL,'0',NULL),

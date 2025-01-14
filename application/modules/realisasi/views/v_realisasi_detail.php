@@ -181,8 +181,12 @@
                                                                                         $no++; ?>
                                                                                         <tr>
                                                                                             <td><?= $no ?></td>
-                                                                                            <td><?= $key_belanja_rincian->nama_rekening_belanja_sub_rincian ?><br>
-                                                                                                <i>Spesifikasi : <?= $key_belanja_rincian->spesifikasi ?> </i>
+                                                                                            <td><b><?= $key_belanja_rincian->nama_rekening_belanja_sub_rincian ?></b><br>
+                                                                                                <i>Spesifikasi : <?= $key_belanja_rincian->spesifikasi ?> </i><br>
+                                                                                                <?php
+                                                                                                if ($key_belanja_rincian->kontrak == '1') { ?>
+                                                                                                    <a href="#edit<?= $key_belanja_rincian->id_anggaran ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-primary modal-basic">Data Kontrak</a>
+                                                                                                <?php } ?>
                                                                                             </td>
                                                                                             <td><?= "Rp " . number_format($key_belanja_rincian->nominal_anggaran, 0, ",", ".") . ",-"  ?></td>
 
@@ -257,12 +261,6 @@
                                     <input type="number" name="nominal_realisasi" class="form-control" value="<?= $key_belanja->$nominal_bulan ?>" required>
                                 </div>
 
-                                <!-- <label class="col-lg-2 control-label text-lg-end pt-1"><b>Rincian</b></label>
-                                <div class="col-lg-10">
-                                    <p class="form-control-static mb-0"><?php // $key_belanja->$rincian_bulan 
-                                                                        ?></p>
-                                </div> -->
-
                             </div>
                         </div>
                     </div>
@@ -279,3 +277,41 @@
         </div>
     <?php endforeach ?>
 <?php }; ?>
+
+<!-- VIEW DATA KONTRAK -->
+<?php foreach ($list_belanja_sub_rincian as $key) : ?>
+    <div id="edit<?= $key->id_anggaran ?>" class="modal-block modal-header-color modal-block-primary mfp-hide">
+        <form action="#" class="form-horizontal" method="POST">
+            <section class="card">
+                <header class="card-header">
+                    <h2 class="card-title">Data Kontrak</h2>
+                </header>
+                <div class="card-body">
+                    <div class="modal-wrapper">
+                        <div class="form-group row pb-3">
+
+                            <label class="col-lg-2 control-label text-lg-end pt-1"><b>Nilai Kontrak</b></label>
+                            <div class="col-lg-10">
+                                <input type="number" name="nominal_realisasi" class="form-control" value="<?= $key->nilai_kontrak ?>" required>
+                            </div>
+
+                            <label class="col-lg-2 control-label text-lg-end pt-1"><b>Rincian</b></label>
+                            <div class="col-lg-10">
+                                <p class="form-control-static mb-0"><?= $key->spk_nomor ?></p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <footer class="card-footer">
+                    <div class="row">
+                        <div class="col-md-12 text-end">
+                            <button type="submit" class="btn btn-primary">Simpan</button>
+                            <button type="reset" class="btn btn-default modal-dismiss">Tutup</button>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+        </form>
+    </div>
+<?php endforeach ?>

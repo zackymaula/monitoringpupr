@@ -179,7 +179,7 @@
                                                                                         $no++; ?>
                                                                                         <tr>
                                                                                             <td><?= $no ?></td>
-                                                                                            <td><?= $key_belanja_rincian->nama_rekening_belanja_sub_rincian ?><br>
+                                                                                            <td><b><?= $key_belanja_rincian->nama_rekening_belanja_sub_rincian ?></b><br>
                                                                                                 <i>Spesifikasi : <?= $key_belanja_rincian->spesifikasi ?> </i>
                                                                                             </td>
                                                                                             <td><?= "Rp " . number_format($key_belanja_rincian->nominal_anggaran, 0, ",", ".") . ",-"  ?></td>

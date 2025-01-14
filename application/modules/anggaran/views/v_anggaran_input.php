@@ -23,24 +23,24 @@
                     </div>
 
                     <div class="form-group row pb-3">
-                        <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Akun</b> <span class="required">*</span></label>
-                        <div class="col-lg-10">
-                            <select id="pilih_pengguna" name="input_pengguna" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
-                                <option value="">-- pilih akun --</option>
-                                <?php foreach ($pengguna as $key_pengguna) : ?>
-                                    <option value="<?= $key_pengguna->id_pengguna ?>"><?= $key_pengguna->nip ?> - <?= $key_pengguna->nama ?></option>
-                                <?php endforeach ?>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-group row pb-3">
                         <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Bidang</b> <span class="required">*</span></label>
                         <div class="col-lg-10">
                             <select id="pilih_bidang" name="input_bidang" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
                                 <option value="">-- pilih bidang --</option>
                                 <?php foreach ($bidang as $key_bidang) : ?>
                                     <option value="<?= $key_bidang->id_bidang ?>"><?= $key_bidang->nama_bidang ?></option>
+                                <?php endforeach ?>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group row pb-3">
+                        <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih PPTK</b> <span class="required">*</span></label>
+                        <div class="col-lg-10">
+                            <select id="pilih_pengguna" name="input_pengguna" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                                <option value="">-- pilih pptk --</option>
+                                <?php foreach ($pengguna as $key_pengguna) : ?>
+                                    <option value="<?= $key_pengguna->id_pengguna ?>"><?= $key_pengguna->nip ?> - <?= $key_pengguna->nama ?></option>
                                 <?php endforeach ?>
                             </select>
                         </div>
