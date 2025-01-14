@@ -4,6 +4,7 @@
 2. REALISASI
     seperti Fisik, Perencanaan, Pengawasan, dll
     itu ditambahi input DATA KONTRAK dulu sebelum bisa ngisi nominal REALISASI
+    diberi Checklist kalau itu butuh Data KONTRAK
 
     ditata menunya, fokus ke sub kegiatan
 

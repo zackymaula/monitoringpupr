@@ -795,7 +795,8 @@
 <?php for ($i = 1; $i <= 12; $i++) {
     $bulan = 'bulan_' . $i;
     $nominal_bulan = 'nominal_bulan_' . $i;
-    $rincian_bulan = 'rincian_bulan_' . $i; ?>
+    // $rincian_bulan = 'rincian_bulan_' . $i; 
+?>
 
     <?php foreach ($rekening_belanja_sub_rincian as $key_belanja) : ?>
         <div id="edit<?= $key_belanja->$bulan ?>" class="modal-block modal-header-color modal-block-primary mfp-hide">
@@ -813,10 +814,10 @@
                                     <p class="form-control-static mb-0"><?= "Rp " . number_format($key_belanja->$nominal_bulan, 0, ",", ".") . ",-"  ?></p>
                                 </div>
 
-                                <label class="col-lg-2 control-label text-lg-end pt-1"><b>Rincian</b></label>
+                                <!-- <label class="col-lg-2 control-label text-lg-end pt-1"><b>Rincian</b></label>
                                 <div class="col-lg-10">
                                     <p class="form-control-static mb-0"><?= $key_belanja->$rincian_bulan ?></p>
-                                </div>
+                                </div> -->
 
                             </div>
                         </div>
