@@ -189,6 +189,8 @@
                                                                                                 <i>Spesifikasi : <?= $key_belanja_rincian->spesifikasi ?> </i>
                                                                                             </td>
                                                                                             <td><?= "Rp " . number_format($key_belanja_rincian->nominal_anggaran, 0, ",", ".") . ",-"  ?></td>
+
+                                                                                            <!-- VIEW DATA KONTRAK -->
                                                                                             <td>
                                                                                                 <?php
                                                                                                 if ($key_belanja_rincian->kontrak == '1' && $key_belanja_rincian->nilai_kontrak != 0) { ?>

@@ -136,9 +136,10 @@ class Beranda_model extends CI_Model
     {
         $this->db->select('*')
             ->from('view_anggaran_realisasi_rincian')
-            ->join('rekening_belanja_sub_rincian', 'view_anggaran_realisasi_rincian.id_rekening_belanja_sub_rincian = rekening_belanja_sub_rincian.id_rekening_belanja_sub_rincian')
-            ->where('tahun = ' . $tahun)
-            ->order_by('rekening_belanja_sub_rincian.nama_rekening_belanja_sub_rincian', 'ASC');
+            // ->join('rekening_belanja_sub_rincian', 'view_anggaran_realisasi_rincian.id_rekening_belanja_sub_rincian = rekening_belanja_sub_rincian.id_rekening_belanja_sub_rincian')
+            ->join('view_anggaran_detail', 'view_anggaran_realisasi_rincian.id_anggaran = view_anggaran_detail.id_anggaran')
+            ->where('view_anggaran_detail.tahun = ' . $tahun)
+            ->order_by('view_anggaran_detail.nama_rekening_belanja_sub_rincian', 'ASC');
         return $this->db->get();
     }
 

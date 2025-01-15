@@ -1,6 +1,12 @@
 <?php
-if ($_SESSION['user'] == '') {
+// if ($_SESSION['user'] == '') {
+// 	redirect('login');
+// }
+if (!$this->session->userdata('user')) {
 	redirect('login');
+} else {
+	$user = $this->session->userdata('user');
+	extract($user);
 }
 ?>
 
@@ -93,8 +99,15 @@ if ($_SESSION['user'] == '') {
 							<img src="<?= base_url('assets/template') ?>/img/logo-dinas/Logo_Kota_Kediri.png" alt="DPUPR" class="rounded-circle" data-lock-picture="<?= base_url('assets/template') ?>/img/logo-dinas/Logo_Kota_Kediri.png" />
 						</figure>
 						<div class="profile-info" data-lock-name="John Doe" data-lock-email="johndoe@okler.com">
-							<span class="name"><?php echo $_SESSION['name']; ?></span>
-							<span class="role"><?php echo $_SESSION['role']; ?></span>
+
+							<span class="name"><?= $nama ?></span>
+							<span class="role"><?= $jabatan ?></span>
+
+							<!-- <span class="name"><?php //echo $_SESSION['name']; 
+													?></span>
+							<span class="role"><?php //echo $_SESSION['role']; 
+												?></span> -->
+
 						</div>
 
 						<i class="fa custom-caret"></i>

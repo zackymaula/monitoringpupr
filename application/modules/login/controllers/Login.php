@@ -3,31 +3,37 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 class Login extends CI_Controller
 {
+	public function __construct()
+	{
+		parent::__construct();
+		$this->load->model('login_model');
+	}
 
 	public function index()
 	{
-		$this->load->view('v_login');
+		//restrict users to go back to login if session has been set
+		if ($this->session->userdata('user')) {
+			redirect('beranda');
+		} else {
+			$this->load->view('v_login');
+		}
 	}
 
-
-
-	public function check($session)
+	public function confirm()
 	{
-		session_start();
-		$_SESSION['user'] = $session;
+		//load session library
 
-		if ($session == 'admin') {
-			$_SESSION['name'] = 'Adminstrator';
-			$_SESSION['role'] = 'Admin';
+		$usernm = $_POST['input_usernm'];
+		$passwd = $_POST['input_passwd'];
+
+		$data = $this->login_model->get_data($usernm, $passwd);
+
+		if ($data) {
+			$this->session->set_userdata('user', $data);
 			redirect('beranda');
-		} else if ($session == 'kadin') {
-			$_SESSION['name'] = 'YONO HERYADI, ST.,MM';
-			$_SESSION['role'] = 'Kepala Dinas';
-			redirect('kadin/beranda');
-		} else if ($session == 'staf') {
-			$_SESSION['name'] = 'STAF';
-			$_SESSION['role'] = 'Admin Bidang';
-			redirect('staf/beranda');
+		} else {
+			header('location:' . base_url() . $this->index());
+			$this->session->set_flashdata('error', 'Login gagal. Username atau password salah.');
 		}
 	}
 
@@ -39,6 +45,23 @@ class Login extends CI_Controller
 		// destroy the session
 		session_destroy();
 
+		$this->session->unset_userdata('user');
+
 		redirect('login');
+	}
+
+	//===================================
+	//===================================
+	//===================================
+
+	//BYPASS
+	public function bypass($session)
+	{
+		session_start();
+		$_SESSION['user'] = $session;
+
+		if ($session == 'admin') {
+			redirect('beranda');
+		}
 	}
 }

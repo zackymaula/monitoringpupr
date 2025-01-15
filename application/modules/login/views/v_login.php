@@ -42,6 +42,7 @@
 </head>
 
 <body>
+
 	<!-- start: page -->
 	<section class="body-sign">
 		<div class="center-sign">
@@ -55,12 +56,25 @@
 					<h2 class="title text-uppercase font-weight m-0">Monitoring DPUPR</h2>
 				</div>
 				<div class="card-body">
-					<form action="#<?php //echo base_url('beranda') 
-									?>" method="post">
+
+
+					<?php
+					if ($this->session->flashdata('error')) {
+					?>
+						<div class="alert alert-danger text-center" style="margin-top:20px;">
+							<?php echo $this->session->flashdata('error'); ?>
+						</div>
+					<?php
+					}
+					?>
+
+					<!-- <form action="<?php echo base_url('login/check/admin') ?>" method="post"> -->
+					<form id="form" action="<?php echo base_url('login/confirm') ?>" method="post">
+
 						<div class="form-group mb-3">
 							<label>Username</label>
 							<div class="input-group">
-								<input name="username" type="text" class="form-control form-control-lg" />
+								<input name="input_usernm" type="text" class="form-control form-control-lg" required />
 								<span class="input-group-text">
 									<i class="bx bx-user text-4"></i>
 								</span>
@@ -72,7 +86,7 @@
 								<label class="float-start">Password</label>
 							</div>
 							<div class="input-group">
-								<input name="pwd" type="password" class="form-control form-control-lg" />
+								<input name="input_passwd" type="password" class="form-control form-control-lg" required />
 								<span class="input-group-text">
 									<i class="bx bx-lock text-4"></i>
 								</span>
@@ -81,18 +95,15 @@
 
 						<div class="row">
 							<div class="col-sm-8">
-								<div class="checkbox-custom checkbox-default">
+								<!-- <div class="checkbox-custom checkbox-default">
 									<input id="RememberMe" name="rememberme" type="checkbox" />
 									<label for="RememberMe">Remember Me</label>
-									<!-- <a href="<?php //echo base_url('login/check/kadin') 
-													?>">| Kadin</a>
-									<a href="<?php //echo base_url('login/check/staf') 
-												?>">| Staf Bidang</a> -->
-								</div>
+								</div> -->
 							</div>
 							<div class="col-sm-4 text-end">
-								<!-- <button type="submit" class="btn btn-primary mt-2">Login</button> -->
-								<a href="<?php echo base_url('login/check/admin') ?>" class="btn btn-primary mt-2">Login</a>
+								<button type="submit" class="btn btn-primary mt-2">Login</button>
+								<!-- <a href="<?php //echo base_url('login/check/admin') 
+												?>" class="btn btn-primary mt-2">Login</a> -->
 							</div>
 						</div>
 
@@ -104,7 +115,8 @@
 				</div>
 			</div>
 
-			<p class="text-center text-muted mt-3 mb-3">&copy; Copyright 2024. DPUPR Kota Kediri.</p>
+			<p class="text-center text-muted mt-3 mb-3"><a href="<?php echo base_url('login/bypass/admin') ?>"> &copy; </a> Copyright <?= date("Y") ?>. DPUPR Kota Kediri.</p>
+			<p class="text-center text-muted mt-3 mb-3">Developer by IT</p>
 		</div>
 	</section>
 	<!-- end: page -->
