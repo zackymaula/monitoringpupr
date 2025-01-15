@@ -115,7 +115,7 @@
 				</div>
 			</div>
 
-			<p class="text-center text-muted mt-3 mb-3"><a href="<?php echo base_url('login/bypass/admin') ?>"> &copy; </a> Copyright <?= date("Y") ?>. DPUPR Kota Kediri.</p>
+			<p class="text-center text-muted mt-3 mb-3">&copy; Copyright <?= date("Y") ?>. DPUPR Kota Kediri.</p>
 			<p class="text-center text-muted mt-3 mb-3">Developer by IT</p>
 		</div>
 	</section>

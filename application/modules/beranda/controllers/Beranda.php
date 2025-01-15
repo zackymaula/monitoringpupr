@@ -12,8 +12,8 @@ class Beranda extends CI_Controller
 
     public function index()
     {
-        // $tahun_default = date("Y");
-        $tahun_default = '2024';
+        $tahun_default = date("Y");
+        // $tahun_default = '2024';
 
         $data['title'] = 'Dashboard';
         // $data['bidang'] = $this->beranda_model->get_data('bidang')->result();

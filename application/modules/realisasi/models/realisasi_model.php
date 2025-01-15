@@ -11,11 +11,24 @@ class Realisasi_model extends CI_Model
 
     public function get_list_kegiatan_sub()
     {
-        $this->db->select('*')
-            ->from('view_anggaran_detail')
-            ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, tahun')
-            ->order_by('tahun', 'DESC');
-        return $this->db->get();
+        $user = $this->session->userdata('user');
+        extract($user);
+
+        if ($hak_akses == '1' OR $hak_akses == '2') {
+            $this->db->select('*')
+                ->from('view_anggaran_detail')
+                ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, tahun')
+                ->order_by('tahun', 'DESC');
+            return $this->db->get();
+        } else {
+                        $this->db->select('*')
+                            ->from('view_anggaran_detail')
+                            ->where('id_pengguna', $id_pengguna)
+                            ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, tahun')
+                            ->order_by('tahun', 'DESC')
+                            ->order_by('kode_rekening_kegiatan_sub', 'ASC');
+                        return $this->db->get();
+        }
     }
 
     //LIST DI DETAIL LIST BELANJA
