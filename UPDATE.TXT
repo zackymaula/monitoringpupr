@@ -1,6 +1,23 @@
-4. TARGET
-    fokus ngisinya di sub kegiatan
+# EDIT AANGGARAN
+    ayooooo
+
+# DATABASE
+    menata id_pengguna di Anggaran
+    ganti usernm jadi NIP
+
+# MIKROTIK
+    cari problem IP firewall
+    ayoooooo
+
+# rapikan sourcecode
+    check history Gitlab
+
+# TARGET
+    fokus ngisinya di SUB KEGIATAN
     perbandingannya REALISASI
 
-5. GRAFIK REALISASI
-    semakin tambah bulan tambah 
+//=================================
+
+Jika error pada Mysql di MAC
+
+SET GLOBAL sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
