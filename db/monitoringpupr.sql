@@ -36,7 +36,7 @@ CREATE TABLE `anggaran` (
   `kontrak` int(10) DEFAULT NULL,
   `datetime` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id_anggaran`)
-) ENGINE=InnoDB AUTO_INCREMENT=128 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=134 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `anggaran` */
 
@@ -118,7 +118,13 @@ insert  into `anggaran`(`id_anggaran`,`id_pengguna`,`id_bidang`,`id_rekening_pro
 (121,8,4,1,1,1,1,2,3,'C','3000000',2024,NULL,NULL),
 (123,3,1,1,1,1,6,9,1,'-','1000000',2024,0,NULL),
 (124,3,1,1,1,1,6,8,1,'-','3000000',2024,1,NULL),
-(126,3,1,1,1,1,6,9,1,'x','3000000',2024,1,NULL);
+(126,3,1,1,1,1,6,9,1,'x','3000000',2024,1,NULL),
+(128,3,1,1,1,1,6,1,1,'-','4000000',2024,1,NULL),
+(129,3,1,1,1,1,6,1,8,'-','3000000',2024,1,NULL),
+(130,3,1,1,1,1,5,1,16,'-','100000000',2024,1,NULL),
+(131,3,1,1,1,1,5,1,17,'-','200000000',2024,1,NULL),
+(132,3,1,1,1,1,5,1,18,'-','300000000',2024,1,NULL),
+(133,3,1,1,1,1,5,1,19,'-','10000000',2024,0,NULL);
 
 /*Table structure for table `bidang` */
 
@@ -155,16 +161,22 @@ CREATE TABLE `kontrak` (
   `waktu_pengerjaan` int(10) DEFAULT NULL,
   `cv_nama` varchar(100) DEFAULT NULL,
   `cv_alamat` text DEFAULT NULL,
-  `sp2d_nomor` char(100) DEFAULT NULL,
+  `bast_nomor` char(100) DEFAULT NULL,
   PRIMARY KEY (`id_kontrak`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `kontrak` */
 
-insert  into `kontrak`(`id_kontrak`,`id_anggaran`,`nilai_kontrak`,`spk_nomor`,`spk_tanggal`,`spmk_nomor`,`spmk_tanggal`,`spmk_tanggal_akhir`,`waktu_pengerjaan`,`cv_nama`,`cv_alamat`,`sp2d_nomor`) values 
-(2,123,'300000','123',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),
+insert  into `kontrak`(`id_kontrak`,`id_anggaran`,`nilai_kontrak`,`spk_nomor`,`spk_tanggal`,`spmk_nomor`,`spmk_tanggal`,`spmk_tanggal_akhir`,`waktu_pengerjaan`,`cv_nama`,`cv_alamat`,`bast_nomor`) values 
+(2,123,NULL,'123',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),
 (3,124,'400000','123',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),
-(5,126,'500000','123',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+(5,126,NULL,'123',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),
+(7,128,'3000000','123','26/01/2025','123','01/20/2025','01/29/2025',30,'CV A','Alamat','-'),
+(8,129,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),
+(9,130,'70000000','123','12/12/2012','123','12/12/2012','12/12/2012',30,'X','-',''),
+(10,131,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),
+(11,132,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),
+(12,133,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 
 /*Table structure for table `log` */
 
@@ -226,7 +238,7 @@ CREATE TABLE `realisasi` (
   `bulan_11` int(10) DEFAULT NULL,
   `bulan_12` int(20) DEFAULT NULL,
   PRIMARY KEY (`id_realisasi`)
-) ENGINE=InnoDB AUTO_INCREMENT=104 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=110 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `realisasi` */
 
@@ -308,7 +320,13 @@ insert  into `realisasi`(`id_realisasi`,`id_anggaran`,`bulan_1`,`bulan_2`,`bulan
 (97,121,323,324,325,326,327,328,329,330,331,332,333,334),
 (99,123,347,348,349,350,351,352,353,354,355,356,357,358),
 (100,124,359,360,361,362,363,364,365,366,367,368,369,370),
-(102,126,383,384,385,386,387,388,389,390,391,392,393,394);
+(102,126,383,384,385,386,387,388,389,390,391,392,393,394),
+(104,128,407,408,409,410,411,412,413,414,415,416,417,418),
+(105,129,419,420,421,422,423,424,425,426,427,428,429,430),
+(106,130,431,432,433,434,435,436,437,438,439,440,441,442),
+(107,131,443,444,445,446,447,448,449,450,451,452,453,454),
+(108,132,455,456,457,458,459,460,461,462,463,464,465,466),
+(109,133,467,468,469,470,471,472,473,474,475,476,477,478);
 
 /*Table structure for table `realisasi_rincian` */
 
@@ -321,7 +339,7 @@ CREATE TABLE `realisasi_rincian` (
   `nominal_realisasi` char(21) DEFAULT NULL,
   `datetime` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id_realisasi_rincian`)
-) ENGINE=InnoDB AUTO_INCREMENT=407 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=479 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 /*Data for the table `realisasi_rincian` */
 
@@ -599,7 +617,79 @@ insert  into `realisasi_rincian`(`id_realisasi_rincian`,`id_anggaran`,`rincian`,
 (391,126,NULL,'0',NULL),
 (392,126,NULL,'0',NULL),
 (393,126,NULL,'0',NULL),
-(394,126,NULL,'0',NULL);
+(394,126,NULL,'0',NULL),
+(407,128,NULL,'30000',NULL),
+(408,128,NULL,'0',NULL),
+(409,128,NULL,'0',NULL),
+(410,128,NULL,'0',NULL),
+(411,128,NULL,'0',NULL),
+(412,128,NULL,'0',NULL),
+(413,128,NULL,'0',NULL),
+(414,128,NULL,'0',NULL),
+(415,128,NULL,'0',NULL),
+(416,128,NULL,'0',NULL),
+(417,128,NULL,'0',NULL),
+(418,128,NULL,'0',NULL),
+(419,129,NULL,'0',NULL),
+(420,129,NULL,'0',NULL),
+(421,129,NULL,'0',NULL),
+(422,129,NULL,'0',NULL),
+(423,129,NULL,'0',NULL),
+(424,129,NULL,'0',NULL),
+(425,129,NULL,'0',NULL),
+(426,129,NULL,'0',NULL),
+(427,129,NULL,'0',NULL),
+(428,129,NULL,'0',NULL),
+(429,129,NULL,'0',NULL),
+(430,129,NULL,'0',NULL),
+(431,130,NULL,'0',NULL),
+(432,130,NULL,'0',NULL),
+(433,130,NULL,'0',NULL),
+(434,130,NULL,'0',NULL),
+(435,130,NULL,'0',NULL),
+(436,130,NULL,'0',NULL),
+(437,130,NULL,'0',NULL),
+(438,130,NULL,'0',NULL),
+(439,130,NULL,'0',NULL),
+(440,130,NULL,'0',NULL),
+(441,130,NULL,'0',NULL),
+(442,130,NULL,'0',NULL),
+(443,131,NULL,'0',NULL),
+(444,131,NULL,'0',NULL),
+(445,131,NULL,'0',NULL),
+(446,131,NULL,'0',NULL),
+(447,131,NULL,'0',NULL),
+(448,131,NULL,'0',NULL),
+(449,131,NULL,'0',NULL),
+(450,131,NULL,'0',NULL),
+(451,131,NULL,'0',NULL),
+(452,131,NULL,'0',NULL),
+(453,131,NULL,'0',NULL),
+(454,131,NULL,'0',NULL),
+(455,132,NULL,'0',NULL),
+(456,132,NULL,'0',NULL),
+(457,132,NULL,'0',NULL),
+(458,132,NULL,'0',NULL),
+(459,132,NULL,'0',NULL),
+(460,132,NULL,'0',NULL),
+(461,132,NULL,'0',NULL),
+(462,132,NULL,'0',NULL),
+(463,132,NULL,'0',NULL),
+(464,132,NULL,'0',NULL),
+(465,132,NULL,'0',NULL),
+(466,132,NULL,'0',NULL),
+(467,133,NULL,'300000',NULL),
+(468,133,NULL,'0',NULL),
+(469,133,NULL,'0',NULL),
+(470,133,NULL,'0',NULL),
+(471,133,NULL,'0',NULL),
+(472,133,NULL,'0',NULL),
+(473,133,NULL,'0',NULL),
+(474,133,NULL,'0',NULL),
+(475,133,NULL,'0',NULL),
+(476,133,NULL,'0',NULL),
+(477,133,NULL,'0',NULL),
+(478,133,NULL,'0',NULL);
 
 /*Table structure for table `rekening_belanja` */
 
@@ -834,7 +924,7 @@ DROP TABLE IF EXISTS `view_anggaran_detail`;
  `waktu_pengerjaan` int(10) ,
  `cv_nama` varchar(100) ,
  `cv_alamat` text ,
- `sp2d_nomor` char(100) 
+ `bast_nomor` char(100) 
 )*/;
 
 /*Table structure for table `view_anggaran_realisasi_rincian` */
@@ -902,7 +992,7 @@ DROP TABLE IF EXISTS `view_anggaran_realisasi_rincian`;
 /*!50001 DROP TABLE IF EXISTS `view_anggaran_detail` */;
 /*!50001 DROP VIEW IF EXISTS `view_anggaran_detail` */;
 
-/*!50001 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_anggaran_detail` AS select `bidang`.`id_bidang` AS `id_bidang`,`bidang`.`nama_bidang` AS `nama_bidang`,`rekening_program`.`id_rekening_program` AS `id_rekening_program`,`rekening_program`.`kode_rekening_program` AS `kode_rekening_program`,`rekening_program`.`nama_rekening_program` AS `nama_rekening_program`,`rekening_kegiatan`.`id_rekening_kegiatan` AS `id_rekening_kegiatan`,`rekening_kegiatan`.`kode_rekening_kegiatan` AS `kode_rekening_kegiatan`,`rekening_kegiatan`.`nama_rekening_kegiatan` AS `nama_rekening_kegiatan`,`rekening_kegiatan_sub`.`id_rekening_kegiatan_sub` AS `id_rekening_kegiatan_sub`,`rekening_kegiatan_sub`.`kode_rekening_kegiatan_sub` AS `kode_rekening_kegiatan_sub`,`rekening_kegiatan_sub`.`nama_rekening_kegiatan_sub` AS `nama_rekening_kegiatan_sub`,`rekening_belanja`.`id_rekening_belanja` AS `id_rekening_belanja`,`rekening_belanja`.`kode_rekening_belanja` AS `kode_rekening_belanja`,`rekening_belanja`.`nama_rekening_belanja` AS `nama_rekening_belanja`,`rekening_belanja_sub`.`id_rekening_belanja_sub` AS `id_rekening_belanja_sub`,`rekening_belanja_sub`.`nama_rekening_belanja_sub` AS `nama_rekening_belanja_sub`,`rekening_belanja_sub_rincian`.`id_rekening_belanja_sub_rincian` AS `id_rekening_belanja_sub_rincian`,`rekening_belanja_sub_rincian`.`nama_rekening_belanja_sub_rincian` AS `nama_rekening_belanja_sub_rincian`,`anggaran`.`id_anggaran` AS `id_anggaran`,`anggaran`.`spesifikasi` AS `spesifikasi`,`anggaran`.`nominal_anggaran` AS `nominal_anggaran`,`anggaran`.`tahun` AS `tahun`,`pengguna`.`id_pengguna` AS `id_pengguna`,`pengguna`.`nip` AS `nip`,`pengguna`.`nama` AS `nama`,`pengguna`.`hak_akses` AS `hak_akses`,`pengguna`.`jabatan` AS `jabatan`,`anggaran`.`kontrak` AS `kontrak`,`kontrak`.`id_kontrak` AS `id_kontrak`,`kontrak`.`nilai_kontrak` AS `nilai_kontrak`,`kontrak`.`spk_nomor` AS `spk_nomor`,`kontrak`.`spk_tanggal` AS `spk_tanggal`,`kontrak`.`spmk_nomor` AS `spmk_nomor`,`kontrak`.`spmk_tanggal` AS `spmk_tanggal`,`kontrak`.`spmk_tanggal_akhir` AS `spmk_tanggal_akhir`,`kontrak`.`waktu_pengerjaan` AS `waktu_pengerjaan`,`kontrak`.`cv_nama` AS `cv_nama`,`kontrak`.`cv_alamat` AS `cv_alamat`,`kontrak`.`sp2d_nomor` AS `sp2d_nomor` from (((((((((`anggaran` join `bidang` on(`anggaran`.`id_bidang` = `bidang`.`id_bidang`)) join `rekening_program` on(`anggaran`.`id_rekening_program` = `rekening_program`.`id_rekening_program`)) join `rekening_kegiatan` on(`anggaran`.`id_rekening_kegiatan` = `rekening_kegiatan`.`id_rekening_kegiatan`)) join `rekening_kegiatan_sub` on(`anggaran`.`id_rekening_kegiatan_sub` = `rekening_kegiatan_sub`.`id_rekening_kegiatan_sub`)) join `rekening_belanja` on(`anggaran`.`id_rekening_belanja` = `rekening_belanja`.`id_rekening_belanja`)) join `rekening_belanja_sub` on(`anggaran`.`id_rekening_belanja_sub` = `rekening_belanja_sub`.`id_rekening_belanja_sub`)) join `rekening_belanja_sub_rincian` on(`anggaran`.`id_rekening_belanja_sub_rincian` = `rekening_belanja_sub_rincian`.`id_rekening_belanja_sub_rincian`)) join `pengguna` on(`anggaran`.`id_pengguna` = `pengguna`.`id_pengguna`)) left join `kontrak` on(`anggaran`.`id_anggaran` = `kontrak`.`id_anggaran`)) */;
+/*!50001 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_anggaran_detail` AS select `bidang`.`id_bidang` AS `id_bidang`,`bidang`.`nama_bidang` AS `nama_bidang`,`rekening_program`.`id_rekening_program` AS `id_rekening_program`,`rekening_program`.`kode_rekening_program` AS `kode_rekening_program`,`rekening_program`.`nama_rekening_program` AS `nama_rekening_program`,`rekening_kegiatan`.`id_rekening_kegiatan` AS `id_rekening_kegiatan`,`rekening_kegiatan`.`kode_rekening_kegiatan` AS `kode_rekening_kegiatan`,`rekening_kegiatan`.`nama_rekening_kegiatan` AS `nama_rekening_kegiatan`,`rekening_kegiatan_sub`.`id_rekening_kegiatan_sub` AS `id_rekening_kegiatan_sub`,`rekening_kegiatan_sub`.`kode_rekening_kegiatan_sub` AS `kode_rekening_kegiatan_sub`,`rekening_kegiatan_sub`.`nama_rekening_kegiatan_sub` AS `nama_rekening_kegiatan_sub`,`rekening_belanja`.`id_rekening_belanja` AS `id_rekening_belanja`,`rekening_belanja`.`kode_rekening_belanja` AS `kode_rekening_belanja`,`rekening_belanja`.`nama_rekening_belanja` AS `nama_rekening_belanja`,`rekening_belanja_sub`.`id_rekening_belanja_sub` AS `id_rekening_belanja_sub`,`rekening_belanja_sub`.`nama_rekening_belanja_sub` AS `nama_rekening_belanja_sub`,`rekening_belanja_sub_rincian`.`id_rekening_belanja_sub_rincian` AS `id_rekening_belanja_sub_rincian`,`rekening_belanja_sub_rincian`.`nama_rekening_belanja_sub_rincian` AS `nama_rekening_belanja_sub_rincian`,`anggaran`.`id_anggaran` AS `id_anggaran`,`anggaran`.`spesifikasi` AS `spesifikasi`,`anggaran`.`nominal_anggaran` AS `nominal_anggaran`,`anggaran`.`tahun` AS `tahun`,`pengguna`.`id_pengguna` AS `id_pengguna`,`pengguna`.`nip` AS `nip`,`pengguna`.`nama` AS `nama`,`pengguna`.`hak_akses` AS `hak_akses`,`pengguna`.`jabatan` AS `jabatan`,`anggaran`.`kontrak` AS `kontrak`,`kontrak`.`id_kontrak` AS `id_kontrak`,`kontrak`.`nilai_kontrak` AS `nilai_kontrak`,`kontrak`.`spk_nomor` AS `spk_nomor`,`kontrak`.`spk_tanggal` AS `spk_tanggal`,`kontrak`.`spmk_nomor` AS `spmk_nomor`,`kontrak`.`spmk_tanggal` AS `spmk_tanggal`,`kontrak`.`spmk_tanggal_akhir` AS `spmk_tanggal_akhir`,`kontrak`.`waktu_pengerjaan` AS `waktu_pengerjaan`,`kontrak`.`cv_nama` AS `cv_nama`,`kontrak`.`cv_alamat` AS `cv_alamat`,`kontrak`.`bast_nomor` AS `bast_nomor` from (((((((((`anggaran` join `bidang` on(`anggaran`.`id_bidang` = `bidang`.`id_bidang`)) join `rekening_program` on(`anggaran`.`id_rekening_program` = `rekening_program`.`id_rekening_program`)) join `rekening_kegiatan` on(`anggaran`.`id_rekening_kegiatan` = `rekening_kegiatan`.`id_rekening_kegiatan`)) join `rekening_kegiatan_sub` on(`anggaran`.`id_rekening_kegiatan_sub` = `rekening_kegiatan_sub`.`id_rekening_kegiatan_sub`)) join `rekening_belanja` on(`anggaran`.`id_rekening_belanja` = `rekening_belanja`.`id_rekening_belanja`)) join `rekening_belanja_sub` on(`anggaran`.`id_rekening_belanja_sub` = `rekening_belanja_sub`.`id_rekening_belanja_sub`)) join `rekening_belanja_sub_rincian` on(`anggaran`.`id_rekening_belanja_sub_rincian` = `rekening_belanja_sub_rincian`.`id_rekening_belanja_sub_rincian`)) join `pengguna` on(`anggaran`.`id_pengguna` = `pengguna`.`id_pengguna`)) left join `kontrak` on(`anggaran`.`id_anggaran` = `kontrak`.`id_anggaran`)) */;
 
 /*View structure for view view_anggaran_realisasi_rincian */
 

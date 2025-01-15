@@ -367,7 +367,6 @@
                         <div class="form-group">
                             <label for="input_nilai_kontrak"><b>Nilai Kontrak</b></label>
                             <input type="number" name="input_nilai_kontrak" class="form-control" id="input_nilai_kontrak" min="0" max="<?= $key->nominal_anggaran ?>" title="Mohon isi nominal anggaran" value="<?= $key->nilai_kontrak ?>" placeholder="0" required>
-                            <span class="help-block"><code>Catatan : Maksimal nilai kontrak yaitu <?= "Rp " . number_format($key->nominal_anggaran, 0, ",", ".") . ",-"  ?></code></span>
                         </div>
                         <div class="form-group">
                             <label for="input_spk_nomor"><b>Nomor SPK</b></label>
@@ -420,8 +419,9 @@
                             <textarea name="input_cv_alamat" class="form-control" rows="3" id="input_cv_alamat" data-plugin-textarea-autosize required><?= $key->cv_alamat ?></textarea>
                         </div>
                         <div class="form-group">
-                            <label for="input_sp2d_nomor"><b>Nomor SP2D</b></label>
-                            <input type="text" name="input_sp2d_nomor" class="form-control" id="input_sp2d_nomor" value="<?= $key->sp2d_nomor ?>">
+                            <label for="input_bast_nomor"><b>Nomor BAST</b></label>
+                            <input type="text" name="input_bast_nomor" class="form-control" id="input_bast_nomor" value="<?= $key->bast_nomor ?>">
+                            <span class="help-block"><code>CATATAN : Khusus untuk <b>FISIK</b> masukkan <b>BAST/P1</b></code></span>
                         </div>
 
                     </div>

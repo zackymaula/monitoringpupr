@@ -74,7 +74,7 @@ class Realisasi extends CI_Controller
             'waktu_pengerjaan' => $this->input->post('input_waktu_pengerjaan'),
             'cv_nama' => $this->input->post('input_cv_nama'),
             'cv_alamat' => $this->input->post('input_cv_alamat'),
-            'sp2d_nomor' => $this->input->post('input_sp2d_nomor')
+            'bast_nomor' => $this->input->post('input_bast_nomor')
         );
 
         $this->realisasi_model->update_data_kontrak($data_update, 'kontrak');
