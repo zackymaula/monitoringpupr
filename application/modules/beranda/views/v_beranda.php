@@ -593,10 +593,9 @@
                                                                                                                                                                                                     <thead>
                                                                                                                                                                                                         <tr>
                                                                                                                                                                                                             <th rowspan="2" style="text-align: center;">No</th>
-                                                                                                                                                                                                            <!-- <th rowspan="2" style="text-align: center;">NAMA</th> -->
                                                                                                                                                                                                             <th rowspan="2" style="text-align: center;">RINCIAN</th>
                                                                                                                                                                                                             <th rowspan="2" style="text-align: center;">NOMINAL ANGGARAN</th>
-                                                                                                                                                                                                            <th rowspan="2" style="text-align: center;">NOMINAL KONTRAK</th>
+                                                                                                                                                                                                            <th rowspan="2" style="text-align: center;">NILAI KONTRAK</th>
                                                                                                                                                                                                             <th colspan="12" style="text-align: center;">REALISASI</th>
                                                                                                                                                                                                             <th rowspan="2" style="text-align: center;">TOTAL REALISASI</th>
                                                                                                                                                                                                             <th rowspan="2" style="text-align: center;">SISA ANGGARAN</th>
@@ -858,14 +857,7 @@
 <!-- VIEW DATA KONTRAK -->
 <?php foreach ($rekening_belanja_sub_rincian as $key) : ?>
     <div id="edit<?= $key->id_anggaran ?>" class="modal-block modal-header-color modal-block-primary mfp-hide">
-        <form id="form" action="<?= base_url('realisasi/edit_data_kontrak/' .
-                                    $key->id_kontrak . '/' .
-                                    $key->id_bidang . '-' .
-                                    $key->id_rekening_program . '-' .
-                                    $key->id_rekening_kegiatan . '-' .
-                                    $key->id_rekening_kegiatan_sub . '-' .
-                                    $key->tahun) ?>"
-            class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');">
+        <form id="form" action="#" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');">
             <section class="card">
                 <header class="card-header">
                     <h2 class="card-title">Data Kontrak</h2>
@@ -875,7 +867,7 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="input_nilai_kontrak"><b>Nilai Kontrak</b></label>
-                            <input type="number" name="input_nilai_kontrak" class="form-control" id="input_nilai_kontrak" min="0" max="<?= $key->nominal_anggaran ?>" title="Mohon isi nominal anggaran" value="<?= $key->nilai_kontrak ?>" placeholder="0" readonly="readonly">
+                            <input type="text" name="input_nilai_kontrak" class="form-control" id="input_nilai_kontrak" title="Mohon isi nominal anggaran" value="<?= "Rp " . number_format($key->nilai_kontrak, 0, ",", ".") . ",-"  ?>" placeholder="0" readonly="readonly">
                         </div>
                         <div class="form-group">
                             <label for="input_spk_nomor"><b>Nomor SPK</b></label>
@@ -887,7 +879,12 @@
                                 <span class="input-group-text">
                                     <i class="fas fa-calendar-alt"></i>
                                 </span>
-                                <input name="input_spk_tanggal" class="form-control" id="input_spk_tanggal" data-plugin-masked-input data-input-mask="99/99/9999" placeholder="__/__/____" value="<?= $key->spk_tanggal ?>" readonly="readonly">
+                                <input type="text" name="input_spk_tanggal" class="form-control" id="input_spk_tanggal" placeholder="__/__/____" 
+                                value="<?php $var = $key->spk_tanggal;
+                                        $date = str_replace('/', '-', $var);
+                                        echo date('d F Y', strtotime($date)); 
+                                        ?>" 
+                                readonly="readonly">
                             </div>
                         </div>
                         <div class="form-group">
@@ -900,7 +897,12 @@
                                 <span class="input-group-text">
                                     <i class="fas fa-calendar-alt"></i>
                                 </span>
-                                <input name="input_spmk_tanggal" class="form-control" id="input_spmk_tanggal" data-plugin-masked-input data-input-mask="99/99/9999" placeholder="__/__/____" value="<?= $key->spmk_tanggal ?>" readonly="readonly">
+                                <input type="text" name="input_spmk_tanggal" class="form-control" id="input_spmk_tanggal" placeholder="__/__/____" 
+                                value="<?php $var = $key->spmk_tanggal;
+                                        $date = str_replace('/', '-', $var);
+                                        echo date('d F Y', strtotime($date)); 
+                                        ?>" 
+                                readonly="readonly">
                             </div>
                         </div>
                         <div class="form-group">
@@ -909,7 +911,12 @@
                                 <span class="input-group-text">
                                     <i class="fas fa-calendar-alt"></i>
                                 </span>
-                                <input name="input_spmk_tanggal_akhir" class="form-control" id="input_spmk_tanggal_akhir" data-plugin-masked-input data-input-mask="99/99/9999" placeholder="__/__/____" value="<?= $key->spmk_tanggal_akhir ?>" readonly="readonly">
+                                <input type="text" name="input_spmk_tanggal_akhir" class="form-control" id="input_spmk_tanggal_akhir" placeholder="__/__/____" 
+                                value="<?php $var = $key->spmk_tanggal_akhir;
+                                        $date = str_replace('/', '-', $var);
+                                        echo date('d F Y', strtotime($date)); 
+                                        ?>" 
+                                readonly="readonly">
                             </div>
                         </div>
                         <div class="form-group">
@@ -930,7 +937,7 @@
                         <div class="form-group">
                             <label for="input_bast_nomor"><b>Nomor BAST</b></label>
                             <input type="text" name="input_bast_nomor" class="form-control" id="input_bast_nomor" value="<?= $key->bast_nomor ?>" readonly="readonly">
-                            <span class="help-block"><code>CATATAN : Khusus untuk <b>FISIK</b> masukkan <b>BAST/P1</b></code></span>
+                            <span class="help-block"><code>CATATAN : Khusus untuk <b>FISIK</b> memakai data <b>BAST/P1</b></code></span>
                         </div>
 
                     </div>
@@ -938,7 +945,7 @@
                 <footer class="card-footer">
                     <div class="row">
                         <div class="col-md-12 text-end">
-                            <button type="submit" class="btn btn-primary" name="proses_submit">SIMPAN</button>
+                            <!-- <button type="submit" class="btn btn-primary" name="proses_submit">SIMPAN</button> -->
                             <button type="reset" class="btn btn-default modal-dismiss">Tutup</button>
                         </div>
                     </div>

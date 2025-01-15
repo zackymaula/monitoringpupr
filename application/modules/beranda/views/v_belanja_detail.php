@@ -149,9 +149,9 @@
                                                                             <thead>
                                                                                 <tr>
                                                                                     <th rowspan="2" style="text-align: center;">No</th>
-                                                                                    <!-- <th rowspan="2" style="text-align: center;">NAMA</th> -->
                                                                                     <th rowspan="2" style="text-align: center;">RINCIAN</th>
                                                                                     <th rowspan="2" style="text-align: center;">NOMINAL ANGGARAN</th>
+                                                                                    <th rowspan="2" style="text-align: center;">NILAI KONTRAK</th>
                                                                                     <th colspan="12" style="text-align: center;">REALISASI</th>
                                                                                     <th rowspan="2" style="text-align: center;">TOTAL REALISASI</th>
                                                                                     <th rowspan="2" style="text-align: center;">SISA ANGGARAN</th>
@@ -186,6 +186,22 @@
                                                                                                 <i>Spesifikasi : <?= $key_belanja_rincian->spesifikasi ?> </i>
                                                                                             </td>
                                                                                             <td><?= "Rp " . number_format($key_belanja_rincian->nominal_anggaran, 0, ",", ".") . ",-"  ?></td>
+                                                                                            
+                                                                                            <!-- VIEW DATA KONTRAK -->
+                                                                                                                        <td>
+                                                                                                                            <?php
+                                                                                                                            if ($key_belanja_rincian->kontrak == '1' && $key_belanja_rincian->nilai_kontrak != 0) { ?>
+                                                                                                                                <?= "Rp " . number_format($key_belanja_rincian->nilai_kontrak, 0, ",", ".") . ",-"  ?>
+                                                                                                                                <br>
+                                                                                                                                <a href="#edit<?= $key_belanja_rincian->id_anggaran ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-primary modal-basic">Detail</a>
+                                                                                                                            <?php } else if ($key_belanja_rincian->kontrak == '1' && $key_belanja_rincian->nilai_kontrak == 0) { ?>
+                                                                                                                                <?= "Rp " . number_format($key_belanja_rincian->nilai_kontrak, 0, ",", ".") . ",-"  ?>
+                                                                                                                                <br>
+                                                                                                                                <a href="#edit<?= $key_belanja_rincian->id_anggaran ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-danger modal-basic">Data Kontrak belum di isi</a>
+                                                                                                                            <?php } else if ($key_belanja_rincian->kontrak == '0') {  ?>
+                                                                                                                                -
+                                                                                                                            <?php } ?>
+                                                                                                                        </td>
 
                                                                                             <!-- VIEW NOMINAL REALISASI BULAN 1-12 -->
                                                                                             <?php for ($i = 1; $i <= 12; $i++) {
@@ -252,11 +268,6 @@
                                     <p class="form-control-static mb-0"><?= "Rp " . number_format($key_belanja->$nominal_bulan, 0, ",", ".") . ",-"  ?></p>
                                 </div>
 
-                                <!-- <label class="col-lg-2 control-label text-lg-end pt-1"><b>Rincian</b></label>
-                                <div class="col-lg-10">
-                                    <p class="form-control-static mb-0"><?= $key_belanja->$rincian_bulan ?></p>
-                                </div> -->
-
                             </div>
                         </div>
                     </div>
@@ -273,3 +284,105 @@
         </div>
     <?php endforeach ?>
 <?php }; ?>
+
+
+<!-- VIEW DATA KONTRAK -->
+<?php foreach ($list_belanja_sub_rincian as $key) : ?>
+    <div id="edit<?= $key->id_anggaran ?>" class="modal-block modal-header-color modal-block-primary mfp-hide">
+        <form id="form" action="#" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');">
+            <section class="card">
+                <header class="card-header">
+                    <h2 class="card-title">Data Kontrak</h2>
+                </header>
+                <div class="card-body">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="input_nilai_kontrak"><b>Nilai Kontrak</b></label>
+                            <input type="text" name="input_nilai_kontrak" class="form-control" id="input_nilai_kontrak" title="Mohon isi nominal anggaran" value="<?= "Rp " . number_format($key->nilai_kontrak, 0, ",", ".") . ",-"  ?>" placeholder="0" readonly="readonly">
+                        </div>
+                        <div class="form-group">
+                            <label for="input_spk_nomor"><b>Nomor SPK</b></label>
+                            <input type="text" name="input_spk_nomor" class="form-control" id="input_spk_nomor" value="<?= $key->spk_nomor ?>" readonly="readonly">
+                        </div>
+                        <div class="form-group">
+                            <label for="input_spk_tanggal"><b>Tanggal SPK</b></label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </span>
+                                <input type="text" name="input_spk_tanggal" class="form-control" id="input_spk_tanggal" placeholder="__/__/____" 
+                                value="<?php $var = $key->spk_tanggal;
+                                        $date = str_replace('/', '-', $var);
+                                        echo date('d F Y', strtotime($date)); 
+                                        ?>" 
+                                readonly="readonly">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="input_spmk_nomor"><b>Nomor SPMK</b></label>
+                            <input type="text" name="input_spmk_nomor" class="form-control" id="input_spmk_nomor" value="<?= $key->spmk_nomor ?>" readonly="readonly">
+                        </div>
+                        <div class="form-group">
+                            <label for="input_spmk_tanggal"><b>Tanggal SPMK</b></label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </span>
+                                <input type="text" name="input_spmk_tanggal" class="form-control" id="input_spmk_tanggal" placeholder="__/__/____" 
+                                value="<?php $var = $key->spmk_tanggal;
+                                        $date = str_replace('/', '-', $var);
+                                        echo date('d F Y', strtotime($date)); 
+                                        ?>" 
+                                readonly="readonly">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="input_spmk_tanggal_akhir"><b>Tanggal Akhir SPMK</b></label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </span>
+                                <input type="text" name="input_spmk_tanggal_akhir" class="form-control" id="input_spmk_tanggal_akhir" placeholder="__/__/____" 
+                                value="<?php $var = $key->spmk_tanggal_akhir;
+                                        $date = str_replace('/', '-', $var);
+                                        echo date('d F Y', strtotime($date)); 
+                                        ?>" 
+                                readonly="readonly">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="input_waktu_pengerjaan"><b>Waktu Pengerjaan</b></label>
+                            <div class="input-group">
+                                <input type="number" type="number" name="input_waktu_pengerjaan" class="form-control" id="input_waktu_pengerjaan" min="0" value="<?= $key->waktu_pengerjaan ?>" placeholder="0" readonly="readonly">
+                                <span class="input-group-text">Hari</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="input_cv_nama"><b>Nama CV</b></label>
+                            <input type="text" name="input_cv_nama" class="form-control" id="input_cv_nama" value="<?= $key->cv_nama ?>" readonly="readonly">
+                        </div>
+                        <div class="form-group">
+                            <label for="input_cv_alamat"><b>Alamat CV</b></label>
+                            <textarea name="input_cv_alamat" class="form-control" rows="3" id="input_cv_alamat" data-plugin-textarea-autosize readonly="readonly"><?= $key->cv_alamat ?></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="input_bast_nomor"><b>Nomor BAST</b></label>
+                            <input type="text" name="input_bast_nomor" class="form-control" id="input_bast_nomor" value="<?= $key->bast_nomor ?>" readonly="readonly">
+                            <span class="help-block"><code>CATATAN : Khusus untuk <b>FISIK</b> memakai data <b>BAST/P1</b></code></span>
+                        </div>
+
+                    </div>
+                </div>
+                <footer class="card-footer">
+                    <div class="row">
+                        <div class="col-md-12 text-end">
+                            <!-- <button type="submit" class="btn btn-primary" name="proses_submit">SIMPAN</button> -->
+                            <button type="reset" class="btn btn-default modal-dismiss">Tutup</button>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+        </form>
+    </div>
+<?php endforeach ?>

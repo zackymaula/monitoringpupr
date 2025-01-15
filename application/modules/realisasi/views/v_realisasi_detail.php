@@ -154,7 +154,7 @@
                                                                                     <!-- <th rowspan="2" style="text-align: center;">NAMA</th> -->
                                                                                     <th rowspan="2" style="text-align: center;">RINCIAN</th>
                                                                                     <th rowspan="2" style="text-align: center;">NOMINAL ANGGARAN</th>
-                                                                                    <th rowspan="2" style="text-align: center;">NOMINAL KONTRAK</th>
+                                                                                    <th rowspan="2" style="text-align: center;">NILAI KONTRAK</th>
                                                                                     <th colspan="12" style="text-align: center;">REALISASI</th>
                                                                                     <th rowspan="2" style="text-align: center;">TOTAL REALISASI</th>
                                                                                     <th rowspan="2" style="text-align: center;">SISA ANGGARAN</th>

@@ -150,57 +150,57 @@ class Beranda_model extends CI_Model
             ->where('tahun = ' . $tahun);
         $query_bulan_1 = $this->db->get_compiled_select();
 
-        $this->db->select("'Feb' AS bulan, SUM(nominal_bulan_2) AS total_realisasi_per_bulan")
+        $this->db->select("'Feb' AS bulan, SUM(nominal_bulan_1+nominal_bulan_2) AS total_realisasi_per_bulan")
             ->from('view_anggaran_realisasi_rincian')
             ->where('tahun = ' . $tahun);
         $query_bulan_2 = $this->db->get_compiled_select();
 
-        $this->db->select("'Mar' AS bulan, SUM(nominal_bulan_3) AS total_realisasi_per_bulan")
+        $this->db->select("'Mar' AS bulan, SUM(nominal_bulan_1+nominal_bulan_2+nominal_bulan_3) AS total_realisasi_per_bulan")
             ->from('view_anggaran_realisasi_rincian')
             ->where('tahun = ' . $tahun);
         $query_bulan_3 = $this->db->get_compiled_select();
 
-        $this->db->select("'Apr' AS bulan, SUM(nominal_bulan_4) AS total_realisasi_per_bulan")
+        $this->db->select("'Apr' AS bulan, SUM(nominal_bulan_1+nominal_bulan_2+nominal_bulan_3+nominal_bulan_4) AS total_realisasi_per_bulan")
             ->from('view_anggaran_realisasi_rincian')
             ->where('tahun = ' . $tahun);
         $query_bulan_4 = $this->db->get_compiled_select();
 
-        $this->db->select("'Mei' AS bulan, SUM(nominal_bulan_5) AS total_realisasi_per_bulan")
+        $this->db->select("'Mei' AS bulan, SUM(nominal_bulan_1+nominal_bulan_2+nominal_bulan_3+nominal_bulan_4+nominal_bulan_5) AS total_realisasi_per_bulan")
             ->from('view_anggaran_realisasi_rincian')
             ->where('tahun = ' . $tahun);
         $query_bulan_5 = $this->db->get_compiled_select();
 
-        $this->db->select("'Jun' AS bulan, SUM(nominal_bulan_6) AS total_realisasi_per_bulan")
+        $this->db->select("'Jun' AS bulan, SUM(nominal_bulan_1+nominal_bulan_2+nominal_bulan_3+nominal_bulan_4+nominal_bulan_5+nominal_bulan_6) AS total_realisasi_per_bulan")
             ->from('view_anggaran_realisasi_rincian')
             ->where('tahun = ' . $tahun);
         $query_bulan_6 = $this->db->get_compiled_select();
 
-        $this->db->select("'Jul' AS bulan, SUM(nominal_bulan_7) AS total_realisasi_per_bulan")
+        $this->db->select("'Jul' AS bulan, SUM(nominal_bulan_1+nominal_bulan_2+nominal_bulan_3+nominal_bulan_4+nominal_bulan_5+nominal_bulan_6+nominal_bulan_7) AS total_realisasi_per_bulan")
             ->from('view_anggaran_realisasi_rincian')
             ->where('tahun = ' . $tahun);
         $query_bulan_7 = $this->db->get_compiled_select();
 
-        $this->db->select("'Agu' AS bulan, SUM(nominal_bulan_8) AS total_realisasi_per_bulan")
+        $this->db->select("'Agu' AS bulan, SUM(nominal_bulan_1+nominal_bulan_2+nominal_bulan_3+nominal_bulan_4+nominal_bulan_5+nominal_bulan_6+nominal_bulan_7+nominal_bulan_8) AS total_realisasi_per_bulan")
             ->from('view_anggaran_realisasi_rincian')
             ->where('tahun = ' . $tahun);
         $query_bulan_8 = $this->db->get_compiled_select();
 
-        $this->db->select("'Sep' AS bulan, SUM(nominal_bulan_9) AS total_realisasi_per_bulan")
+        $this->db->select("'Sep' AS bulan, SUM(nominal_bulan_1+nominal_bulan_2+nominal_bulan_3+nominal_bulan_4+nominal_bulan_5+nominal_bulan_6+nominal_bulan_7+nominal_bulan_8+nominal_bulan_9) AS total_realisasi_per_bulan")
             ->from('view_anggaran_realisasi_rincian')
             ->where('tahun = ' . $tahun);
         $query_bulan_9 = $this->db->get_compiled_select();
 
-        $this->db->select("'Okt' AS bulan, SUM(nominal_bulan_10) AS total_realisasi_per_bulan")
+        $this->db->select("'Okt' AS bulan, SUM(nominal_bulan_1+nominal_bulan_2+nominal_bulan_3+nominal_bulan_4+nominal_bulan_5+nominal_bulan_6+nominal_bulan_7+nominal_bulan_8+nominal_bulan_9+nominal_bulan_10) AS total_realisasi_per_bulan")
             ->from('view_anggaran_realisasi_rincian')
             ->where('tahun = ' . $tahun);
         $query_bulan_10 = $this->db->get_compiled_select();
 
-        $this->db->select("'Nov' AS bulan, SUM(nominal_bulan_11) AS total_realisasi_per_bulan")
+        $this->db->select("'Nov' AS bulan, SUM(nominal_bulan_1+nominal_bulan_2+nominal_bulan_3+nominal_bulan_4+nominal_bulan_5+nominal_bulan_6+nominal_bulan_7+nominal_bulan_8+nominal_bulan_9+nominal_bulan_10+nominal_bulan_11) AS total_realisasi_per_bulan")
             ->from('view_anggaran_realisasi_rincian')
             ->where('tahun = ' . $tahun);
         $query_bulan_11 = $this->db->get_compiled_select();
 
-        $this->db->select("'Des' AS bulan, SUM(nominal_bulan_12) AS total_realisasi_per_bulan")
+        $this->db->select("'Des' AS bulan, SUM(nominal_bulan_1+nominal_bulan_2+nominal_bulan_3+nominal_bulan_4+nominal_bulan_5+nominal_bulan_6+nominal_bulan_7+nominal_bulan_8+nominal_bulan_9+nominal_bulan_10+nominal_bulan_11+nominal_bulan_12) AS total_realisasi_per_bulan")
             ->from('view_anggaran_realisasi_rincian')
             ->where('tahun = ' . $tahun);
         $query_bulan_12 = $this->db->get_compiled_select();
