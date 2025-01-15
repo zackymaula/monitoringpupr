@@ -175,7 +175,10 @@
                                                                                 <?php
                                                                                 $no = 0;
                                                                                 foreach ($list_belanja_sub_rincian as $key_belanja_rincian) :
-                                                                                    if ($key_belanja_sub->id_rekening_belanja_sub == $key_belanja_rincian->id_rekening_belanja_sub) {
+                                                                                    if (
+                                                                                        $key_belanja->id_rekening_belanja == $key_belanja_rincian->id_rekening_belanja
+                                                                                        && $key_belanja_sub->id_rekening_belanja_sub == $key_belanja_rincian->id_rekening_belanja_sub
+                                                                                    ) {
                                                                                         $no++; ?>
                                                                                         <tr>
                                                                                             <td><?= $no ?></td>
@@ -230,7 +233,8 @@
 <?php for ($i = 1; $i <= 12; $i++) {
     $bulan = 'bulan_' . $i;
     $nominal_bulan = 'nominal_bulan_' . $i;
-    $rincian_bulan = 'rincian_bulan_' . $i; ?>
+    // $rincian_bulan = 'rincian_bulan_' . $i; 
+?>
 
     <?php foreach ($list_belanja_sub_rincian as $key_belanja) : ?>
         <div id="edit<?= $key_belanja->$bulan ?>" class="modal-block modal-header-color modal-block-primary mfp-hide">

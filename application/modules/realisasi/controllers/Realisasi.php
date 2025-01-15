@@ -57,4 +57,33 @@ class Realisasi extends CI_Controller
 
         redirect('realisasi/belanja_detail/' . $id);
     }
+
+
+    public function edit_data_kontrak($id_kontrak, $id)
+    {
+        $data['title'] = 'Realisasi Belanja';
+
+        $data_update = array(
+            'id_kontrak' => $id_kontrak,
+            'nilai_kontrak' => $this->input->post('input_nilai_kontrak'),
+            'spk_nomor' => $this->input->post('input_spk_nomor'),
+            'spk_tanggal' => $this->input->post('input_spk_tanggal'),
+            'spmk_nomor' => $this->input->post('input_spmk_nomor'),
+            'spmk_tanggal' => $this->input->post('input_spmk_tanggal'),
+            'spmk_tanggal_akhir' => $this->input->post('input_spmk_tanggal_akhir'),
+            'waktu_pengerjaan' => $this->input->post('input_waktu_pengerjaan'),
+            'cv_nama' => $this->input->post('input_cv_nama'),
+            'cv_alamat' => $this->input->post('input_cv_alamat'),
+            'sp2d_nomor' => $this->input->post('input_sp2d_nomor')
+        );
+
+        $this->realisasi_model->update_data_kontrak($data_update, 'kontrak');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													DATA KONTRAK BERHASIL DIUPDATE !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+
+        redirect('realisasi/belanja_detail/' . $id);
+    }
 }

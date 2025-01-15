@@ -99,6 +99,13 @@ class Realisasi_model extends CI_Model
         $this->db->update($table, $data);
     }
 
+    //UPDATE DATA KONTRAK
+    public function update_data_kontrak($data, $table)
+    {
+        $this->db->where('id_kontrak', $data['id_kontrak']);
+        $this->db->update($table, $data);
+    }
+
     public function delete_data($where, $table)
     {
         $this->db->where($where);

@@ -115,7 +115,6 @@
                         </div>
                     </div>
 
-
                     <div class="form-group row pb-4">
                         <label class="col-lg-2 control-label text-lg-end pt-1"><b>Spesifikasi</b></label>
                         <div class="col-lg-10">
@@ -224,7 +223,10 @@
                                                                                 <?php
                                                                                 $no = 0;
                                                                                 foreach ($list_belanja_sub_rincian as $key_belanja_rincian) :
-                                                                                    if ($key_belanja_sub->id_rekening_belanja_sub == $key_belanja_rincian->id_rekening_belanja_sub) {
+                                                                                    if (
+                                                                                        $key_belanja->id_rekening_belanja == $key_belanja_rincian->id_rekening_belanja
+                                                                                        && $key_belanja_sub->id_rekening_belanja_sub == $key_belanja_rincian->id_rekening_belanja_sub
+                                                                                    ) {
                                                                                         $no++; ?>
                                                                                         <tr>
                                                                                             <td style="text-align: center;"><?= $no ?></td>
