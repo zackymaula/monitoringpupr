@@ -61,8 +61,6 @@ class Realisasi extends CI_Controller
 
     public function edit_data_kontrak($id_kontrak, $id)
     {
-        $data['title'] = 'Realisasi Belanja';
-
         $data_update = array(
             'id_kontrak' => $id_kontrak,
             'nilai_kontrak' => $this->input->post('input_nilai_kontrak'),

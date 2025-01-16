@@ -280,7 +280,7 @@
 
 <?php foreach ($list_belanja_sub_rincian as $key) : ?>
     <div id="delete<?= $key->id_anggaran ?>" class="modal-block modal-header-color modal-block-danger mfp-hide">
-        <form action="<?= base_url('anggaran/delete_proses/' . $key->id_anggaran) ?>" class="form-horizontal" method="POST">
+        <form action="<?= base_url('anggaran/delete_proses/' . $key->id_anggaran) ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menghapus?');">
             <section class="card">
                 <header class="card-header">
                     <h2 class="card-title">Hapus Data</h2>

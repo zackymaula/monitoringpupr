@@ -76,7 +76,7 @@ extract($user);
 													</li>
 													<li>
 														<a href="<?php echo base_url('rekening/rekening_belanja/sub_rincian') ?>">
-															Sub Belanja Rincian
+															Rincian
 														</a>
 													</li>
 												</ul>

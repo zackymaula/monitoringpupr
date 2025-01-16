@@ -61,7 +61,10 @@
                                 <td><?= $no ?></td>
                                 <td><?= $key_rekening_kegiatan->kode_rekening_kegiatan ?></td>
                                 <td><?= $key_rekening_kegiatan->nama_rekening_kegiatan ?></td>
-                                <td><a href="#"><i class="fa-solid fa-gear"></i></a> | <a href="#"><i class="fa-solid fa-trash"></i></a></td>
+                                <td>
+                                    <a href="#edit<?= $key_rekening_kegiatan->id_rekening_kegiatan ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-gear"></i></a> |
+                                    <a href="#delete<?= $key_rekening_kegiatan->id_rekening_kegiatan ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-trash"></i></a>
+                                </td>
                             </tr>
                         <?php endforeach ?>
 
@@ -71,3 +74,75 @@
         </section>
     </div>
 </div>
+
+
+<!-- DELETE DATA -->
+<?php foreach ($rekening_kegiatan as $key) : ?>
+    <div id="delete<?= $key->id_rekening_kegiatan ?>" class="modal-block modal-header-color modal-block-danger mfp-hide">
+        <form action="<?= base_url('rekening/rekening_kegiatan/delete/' . $key->id_rekening_kegiatan) ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menghapus?');">
+            <section class="card">
+                <header class="card-header">
+                    <h2 class="card-title">Hapus Data</h2>
+                </header>
+                <div class="card-body">
+                    <div class="modal-wrapper">
+
+                        <div class="form-group">
+                            <label for="input_kode"><b>Kode Rekening</b></label>
+                            <input type="text" name="input_kode" class="form-control" id="input_kode" value="<?= $key->kode_rekening_kegiatan ?>" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="input_nama"><b>Nama Kegiatan</b></label>
+                            <textarea name="input_nama" class="form-control" rows="3" id="input_nama" data-plugin-textarea-autosize disabled><?= $key->nama_rekening_kegiatan ?></textarea>
+                        </div>
+
+                    </div>
+                </div>
+                <footer class="card-footer">
+                    <div class="row">
+                        <div class="col-md-12 text-end">
+                            <button type="submit" class="btn btn-danger">Hapus</button>
+                            <button type="reset" class="btn btn-default modal-dismiss">Batal</button>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+        </form>
+    </div>
+<?php endforeach ?>
+
+
+<!-- EDIT DATA -->
+<?php foreach ($rekening_kegiatan as $key) : ?>
+    <div id="edit<?= $key->id_rekening_kegiatan ?>" class="modal-block modal-header-color modal-block-warning mfp-hide">
+        <form action="<?= base_url('rekening/rekening_kegiatan/update/' . $key->id_rekening_kegiatan) ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk mengubah data?');">
+            <section class="card">
+                <header class="card-header">
+                    <h2 class="card-title">Edit Data</h2>
+                </header>
+                <div class="card-body">
+                    <div class="modal-wrapper">
+
+                        <div class="form-group">
+                            <label for="input_kode"><b>Kode Rekening</b></label>
+                            <input type="text" name="input_kode" class="form-control" id="input_kode" value="<?= $key->kode_rekening_kegiatan ?>" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input_nama"><b>Nama Kegiatan</b></label>
+                            <textarea name="input_nama" class="form-control" rows="3" id="input_nama" data-plugin-textarea-autosize required><?= $key->nama_rekening_kegiatan ?></textarea>
+                        </div>
+
+                    </div>
+                </div>
+                <footer class="card-footer">
+                    <div class="row">
+                        <div class="col-md-12 text-end">
+                            <button type="submit" class="btn btn-warning">Edit</button>
+                            <button type="reset" class="btn btn-default modal-dismiss">Batal</button>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+        </form>
+    </div>
+<?php endforeach ?>

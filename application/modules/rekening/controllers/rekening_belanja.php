@@ -35,7 +35,7 @@ class Rekening_Belanja extends CI_Controller
 
     public function sub_rincian()
     {
-        $data['title'] = 'Sub Belanja Rincian';
+        $data['title'] = 'Rincian';
 
         $data['rekening_belanja_sub_rincian'] = $this->rekening_model->get_data('rekening_belanja_sub_rincian')->result();
 
@@ -45,6 +45,8 @@ class Rekening_Belanja extends CI_Controller
         $this->load->view('../../templates/footer');
     }
 
+
+    // INSERT DATA
     public function insert_belanja()
     {
         $data = array(
@@ -86,6 +88,101 @@ class Rekening_Belanja extends CI_Controller
 													Data berhasil ditambahkan !
 													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
 												</div>');
+        redirect('rekening/rekening_belanja/sub_rincian');
+    }
+
+
+    //DELETE DATA
+    function delete_belanja($id)
+    {
+        $where = array('id_rekening_belanja' => $id);
+        $this->rekening_model->delete_data($where, 'rekening_belanja');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+                                                DATA BERHASIL DIHAPUS !
+                                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+                                                </div>');
+
+        redirect('rekening/rekening_belanja');
+    }
+
+    function delete_belanja_sub($id)
+    {
+        $where = array('id_rekening_belanja_sub' => $id);
+        $this->rekening_model->delete_data($where, 'rekening_belanja_sub');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+                                                DATA BERHASIL DIHAPUS !
+                                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+                                                </div>');
+
+        redirect('rekening/rekening_belanja/sub');
+    }
+
+    function delete_belanja_sub_rincian($id)
+    {
+        $where = array('id_rekening_belanja_sub_rincian' => $id);
+        $this->rekening_model->delete_data($where, 'rekening_belanja_sub_rincian');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+                                                DATA BERHASIL DIHAPUS !
+                                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+                                                </div>');
+
+        redirect('rekening/rekening_belanja/sub_rincian');
+    }
+
+
+    //UPDATE DATA
+    function update_belanja($id)
+    {
+        $data_update = array(
+            'id_rekening_belanja' => $id,
+            'kode_rekening_belanja' => $this->input->post('input_kode'),
+            'nama_rekening_belanja' => $this->input->post('input_nama')
+        );
+
+        $this->rekening_model->update_belanja($data_update, 'rekening_belanja');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													DATA BERHASIL DIUPDATE !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+
+        redirect('rekening/rekening_belanja');
+    }
+
+    function update_belanja_sub($id)
+    {
+        $data_update = array(
+            'id_rekening_belanja_sub' => $id,
+            'nama_rekening_belanja_sub' => $this->input->post('input_nama')
+        );
+
+        $this->rekening_model->update_belanja_sub($data_update, 'rekening_belanja_sub');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													DATA BERHASIL DIUPDATE !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+
+        redirect('rekening/rekening_belanja/sub');
+    }
+
+    function update_belanja_sub_rincian($id)
+    {
+        $data_update = array(
+            'id_rekening_belanja_sub_rincian' => $id,
+            'nama_rekening_belanja_sub_rincian' => $this->input->post('input_nama')
+        );
+
+        $this->rekening_model->update_belanja_sub_rincian($data_update, 'rekening_belanja_sub_rincian');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													DATA BERHASIL DIUPDATE !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+
         redirect('rekening/rekening_belanja/sub_rincian');
     }
 }

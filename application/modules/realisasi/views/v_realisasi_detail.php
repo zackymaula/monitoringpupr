@@ -309,46 +309,6 @@
 <?php }; ?>
 
 <!-- VIEW DATA KONTRAK -->
-<!-- <?php foreach ($list_belanja_sub_rincian as $key) : ?>
-    <div id="edit" class="modal-block modal-header-color modal-block-primary mfp-hide">
-        <form action="#" class="form-horizontal" method="POST">
-            <section class="card">
-                <header class="card-header">
-                    <h2 class="card-title">Data Kontrak</h2>
-                </header>
-                <div class="card-body">
-                    <div class="modal-wrapper">
-                        <div class="form-group row pb-3">
-
-                            <label class="col-lg-3 control-label text-lg-end pt-1"><b>Nilai Kontrak</b></label>
-                            <div class="col-lg-9">
-                                <input type="number" name="input_nilai_kontrak" class="form-control" value="<?= $key->nilai_kontrak ?>" required>
-                            </div>
-
-                            <label class="col-lg-3 control-label text-lg-end pt-1"><b>Nilai Kontrak</b></label>
-                            <div class="col-lg-9">
-                                <input type="number" name="input_spk_nomor" class="form-control" value="<?= $key->spk_nomor ?>" required>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-                <footer class="card-footer">
-                    <div class="row">
-                        <div class="col-md-12 text-end">
-                            <button type="submit" class="btn btn-primary">Simpan</button>
-                            <button type="reset" class="btn btn-default modal-dismiss">Tutup</button>
-                        </div>
-                    </div>
-                </footer>
-            </section>
-        </form>
-    </div>
-<?php endforeach ?> -->
-
-
-
-<!-- VIEW DATA KONTRAK -->
 <?php foreach ($list_belanja_sub_rincian as $key) : ?>
     <div id="edit<?= $key->id_anggaran ?>" class="modal-block modal-header-color modal-block-primary mfp-hide">
         <form id="form" action="<?= base_url('realisasi/edit_data_kontrak/' .
