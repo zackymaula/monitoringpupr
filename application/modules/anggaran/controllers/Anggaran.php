@@ -148,4 +148,40 @@ class Anggaran extends CI_Controller
         $id =  $id_pengguna . '-' .  $id_bidang . '-' . $id_rekening_program . '-' . $id_rekening_kegiatan . '-' . $id_rekening_kegiatan_sub . '-' . $tahun;
         redirect('anggaran/input/' . $id);
     }
+
+    //UPDATE DATA
+    function update_proses($id_anggaran)
+    {
+        $data_anggaran = $this->anggaran_model->get_data_anggaran($id_anggaran)->row_array();
+
+        $id_pengguna = $data_anggaran['id_pengguna'];
+        $id_bidang = $data_anggaran['id_bidang'];
+        $id_rekening_program = $data_anggaran['id_rekening_program'];
+        $id_rekening_kegiatan = $data_anggaran['id_rekening_kegiatan'];
+        $id_rekening_kegiatan_sub = $data_anggaran['id_rekening_kegiatan_sub'];
+        $tahun = $data_anggaran['tahun'];
+
+
+        $kontrak = $this->input->post('input_kontrak');
+        if ($kontrak == '') {
+            $kontrak = '0';
+        }
+
+        $data_update = array(
+            'id_anggaran' => $id_anggaran,
+            'spesifikasi' => $this->input->post('input_spesifikasi'),
+            'nominal_anggaran' => $this->input->post('input_anggaran'),
+            'kontrak' => $kontrak,
+        );
+
+        $this->anggaran_model->update_anggaran($data_update, 'anggaran');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+                                                    DATA BERHASIL DIUPDATE !
+                                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+                                                </div>');
+
+        $id =  $id_pengguna . '-' .  $id_bidang . '-' . $id_rekening_program . '-' . $id_rekening_kegiatan . '-' . $id_rekening_kegiatan_sub . '-' . $tahun;
+        redirect('anggaran/input/' . $id);
+    }
 }

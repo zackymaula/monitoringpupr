@@ -216,7 +216,7 @@
                                                                                     <th style="text-align: center;">SPESIFIKASI</th>
                                                                                     <th style="text-align: center;">NOMINAL ANGGARAN</th>
                                                                                     <th style="text-align: center;">DATA KONTRAK</th>
-                                                                                    <th style="text-align: center;">EDIT</th>
+                                                                                    <th style="text-align: center;">EDIT | HAPUS</th>
                                                                                 </tr>
                                                                             </thead>
                                                                             <tbody>
@@ -235,13 +235,13 @@
                                                                                             <td><?= "Rp " . number_format($key_belanja_rincian->nominal_anggaran, 0, ",", ".") . ",-"  ?></td>
                                                                                             <td><?php
                                                                                                 if ($key_belanja_rincian->kontrak == '1') {
-                                                                                                    echo 'Tersedia';
+                                                                                                    echo 'Ada';
                                                                                                 } else {
                                                                                                     echo '-';
                                                                                                 } ?>
                                                                                             </td>
-                                                                                            <td>
-                                                                                                <a href="#"><i class="fa-solid fa-gear"></i></a> |
+                                                                                            <td style="text-align: center;">
+                                                                                                <a href="#edit<?= $key_belanja_rincian->id_anggaran ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-gear"></i></a>|
                                                                                                 <a href="#delete<?= $key_belanja_rincian->id_anggaran ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-trash"></i></a>
                                                                                             </td>
 
@@ -277,7 +277,6 @@
 
 
 <!-- DELETE DATA -->
-
 <?php foreach ($list_belanja_sub_rincian as $key) : ?>
     <div id="delete<?= $key->id_anggaran ?>" class="modal-block modal-header-color modal-block-danger mfp-hide">
         <form action="<?= base_url('anggaran/delete_proses/' . $key->id_anggaran) ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menghapus?');">
@@ -301,9 +300,22 @@
                             </div>
                         </div>
                         <div class="form-group row pb-3">
-                            <label class="col-sm-3 control-label text-sm-end pt-2">Anggaran</label>
+                            <label class="col-sm-3 control-label text-sm-end pt-2">Nominal Anggaran</label>
                             <div class="col-sm-9">
                                 <input type="text" name="kelas_siswa" class="form-control" value="<?= $key->nominal_anggaran ?>" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group row pb-3">
+                            <label class="col-sm-3 control-label text-sm-end pt-2">Data Kontrak</label>
+                            <div class="col-sm-9">
+                                <input type="text" name="kelas_siswa" class="form-control"
+                                    value="<?php
+                                            if ($key->kontrak == '1') {
+                                                echo 'Ada';
+                                            } else {
+                                                echo '-';
+                                            } ?>"
+                                    disabled>
                             </div>
                         </div>
                     </div>
@@ -312,6 +324,59 @@
                     <div class="row">
                         <div class="col-md-12 text-end">
                             <button type="submit" class="btn btn-danger">Hapus</button>
+                            <button type="reset" class="btn btn-default modal-dismiss">Batal</button>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+        </form>
+    </div>
+<?php endforeach ?>
+
+
+<!-- EDIT DATA -->
+<?php foreach ($list_belanja_sub_rincian as $key) : ?>
+    <div id="edit<?= $key->id_anggaran ?>" class="modal-block modal-header-color modal-block-warning mfp-hide">
+        <form action="<?= base_url('anggaran/update_proses/' . $key->id_anggaran) ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk mengubah data?');">
+            <section class="card">
+                <header class="card-header">
+                    <h2 class="card-title">Edit Data</h2>
+                </header>
+                <div class="card-body">
+                    <div class="modal-wrapper">
+
+                        <div class="form-group row pb-3">
+                            <label class="col-sm-3 control-label text-sm-end pt-2">Spesifikasi</label>
+                            <div class="col-sm-9">
+                                <input type="text" name="input_spesifikasi" class="form-control" value="<?= $key->spesifikasi ?>">
+                            </div>
+                        </div>
+                        <div class="form-group row pb-3">
+                            <label class="col-sm-3 control-label text-sm-end pt-2">Nominal Anggaran</label>
+                            <div class="col-sm-9">
+                                <input type="number" name="input_anggaran" class="form-control" title="Mohon isi nominal anggaran" min="0" value="<?= $key->nominal_anggaran ?>" required>
+                            </div>
+                        </div>
+                        <div class="form-group row pb-3">
+                            <label class="col-sm-3 control-label text-sm-end pt-2">Data Kontrak</label>
+                            <div class="col-sm-9">
+                                <div class="checkbox-custom checkbox-default">
+                                    <input type="checkbox" name="input_kontrak" id="checkboxExample1" value="1"
+                                        <?php
+                                        if ($key->kontrak == '1') {
+                                            echo 'checked=""';
+                                        } ?>>
+                                    <label for="checkboxExample1">Harus tersedia</label>
+                                </div>
+                                <span class="help-block"><code>Catatan : Centang jika membutuhkan Data Kontrak</code></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <footer class="card-footer">
+                    <div class="row">
+                        <div class="col-md-12 text-end">
+                            <button type="submit" class="btn btn-warning">Edit</button>
                             <button type="reset" class="btn btn-default modal-dismiss">Batal</button>
                         </div>
                     </div>

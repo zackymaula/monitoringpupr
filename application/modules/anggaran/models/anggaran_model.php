@@ -198,4 +198,10 @@ class Anggaran_model extends CI_Model
         $this->db->where($where);
         $this->db->delete($table);
     }
+
+    public function update_anggaran($data, $table)
+    {
+        $this->db->where('id_anggaran', $data['id_anggaran']);
+        $this->db->update($table, $data);
+    }
 }
