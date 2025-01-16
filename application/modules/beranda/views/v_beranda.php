@@ -879,12 +879,12 @@
                                 <span class="input-group-text">
                                     <i class="fas fa-calendar-alt"></i>
                                 </span>
-                                <input type="text" name="input_spk_tanggal" class="form-control" id="input_spk_tanggal" placeholder="__/__/____" 
-                                value="<?php $var = $key->spk_tanggal;
-                                        $date = str_replace('/', '-', $var);
-                                        echo date('d F Y', strtotime($date)); 
-                                        ?>" 
-                                readonly="readonly">
+                                <input type="text" name="input_spk_tanggal" class="form-control" id="input_spk_tanggal" placeholder="__/__/____"
+                                    value="<?php $var = $key->spk_tanggal;
+                                            $date = str_replace('/', '-', $var);
+                                            echo date('d F Y', strtotime($date));
+                                            ?>"
+                                    readonly="readonly">
                             </div>
                         </div>
                         <div class="form-group">
@@ -897,12 +897,12 @@
                                 <span class="input-group-text">
                                     <i class="fas fa-calendar-alt"></i>
                                 </span>
-                                <input type="text" name="input_spmk_tanggal" class="form-control" id="input_spmk_tanggal" placeholder="__/__/____" 
-                                value="<?php $var = $key->spmk_tanggal;
-                                        $date = str_replace('/', '-', $var);
-                                        echo date('d F Y', strtotime($date)); 
-                                        ?>" 
-                                readonly="readonly">
+                                <input type="text" name="input_spmk_tanggal" class="form-control" id="input_spmk_tanggal" placeholder="__/__/____"
+                                    value="<?php $var = $key->spmk_tanggal;
+                                            $date = str_replace('/', '-', $var);
+                                            echo date('d F Y', strtotime($date));
+                                            ?>"
+                                    readonly="readonly">
                             </div>
                         </div>
                         <div class="form-group">
@@ -911,12 +911,12 @@
                                 <span class="input-group-text">
                                     <i class="fas fa-calendar-alt"></i>
                                 </span>
-                                <input type="text" name="input_spmk_tanggal_akhir" class="form-control" id="input_spmk_tanggal_akhir" placeholder="__/__/____" 
-                                value="<?php $var = $key->spmk_tanggal_akhir;
-                                        $date = str_replace('/', '-', $var);
-                                        echo date('d F Y', strtotime($date)); 
-                                        ?>" 
-                                readonly="readonly">
+                                <input type="text" name="input_spmk_tanggal_akhir" class="form-control" id="input_spmk_tanggal_akhir" placeholder="__/__/____"
+                                    value="<?php $var = $key->spmk_tanggal_akhir;
+                                            $date = str_replace('/', '-', $var);
+                                            echo date('d F Y', strtotime($date));
+                                            ?>"
+                                    readonly="readonly">
                             </div>
                         </div>
                         <div class="form-group">

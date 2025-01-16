@@ -186,22 +186,22 @@
                                                                                                 <i>Spesifikasi : <?= $key_belanja_rincian->spesifikasi ?> </i>
                                                                                             </td>
                                                                                             <td><?= "Rp " . number_format($key_belanja_rincian->nominal_anggaran, 0, ",", ".") . ",-"  ?></td>
-                                                                                            
+
                                                                                             <!-- VIEW DATA KONTRAK -->
-                                                                                                                        <td>
-                                                                                                                            <?php
-                                                                                                                            if ($key_belanja_rincian->kontrak == '1' && $key_belanja_rincian->nilai_kontrak != 0) { ?>
-                                                                                                                                <?= "Rp " . number_format($key_belanja_rincian->nilai_kontrak, 0, ",", ".") . ",-"  ?>
-                                                                                                                                <br>
-                                                                                                                                <a href="#edit<?= $key_belanja_rincian->id_anggaran ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-primary modal-basic">Detail</a>
-                                                                                                                            <?php } else if ($key_belanja_rincian->kontrak == '1' && $key_belanja_rincian->nilai_kontrak == 0) { ?>
-                                                                                                                                <?= "Rp " . number_format($key_belanja_rincian->nilai_kontrak, 0, ",", ".") . ",-"  ?>
-                                                                                                                                <br>
-                                                                                                                                <a href="#edit<?= $key_belanja_rincian->id_anggaran ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-danger modal-basic">Data Kontrak belum di isi</a>
-                                                                                                                            <?php } else if ($key_belanja_rincian->kontrak == '0') {  ?>
-                                                                                                                                -
-                                                                                                                            <?php } ?>
-                                                                                                                        </td>
+                                                                                            <td>
+                                                                                                <?php
+                                                                                                if ($key_belanja_rincian->kontrak == '1' && $key_belanja_rincian->nilai_kontrak != 0) { ?>
+                                                                                                    <?= "Rp " . number_format($key_belanja_rincian->nilai_kontrak, 0, ",", ".") . ",-"  ?>
+                                                                                                    <br>
+                                                                                                    <a href="#edit<?= $key_belanja_rincian->id_anggaran ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-primary modal-basic">Detail</a>
+                                                                                                <?php } else if ($key_belanja_rincian->kontrak == '1' && $key_belanja_rincian->nilai_kontrak == 0) { ?>
+                                                                                                    <?= "Rp " . number_format($key_belanja_rincian->nilai_kontrak, 0, ",", ".") . ",-"  ?>
+                                                                                                    <br>
+                                                                                                    <a href="#edit<?= $key_belanja_rincian->id_anggaran ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-danger modal-basic">Data Kontrak belum di isi</a>
+                                                                                                <?php } else if ($key_belanja_rincian->kontrak == '0') {  ?>
+                                                                                                    -
+                                                                                                <?php } ?>
+                                                                                            </td>
 
                                                                                             <!-- VIEW NOMINAL REALISASI BULAN 1-12 -->
                                                                                             <?php for ($i = 1; $i <= 12; $i++) {
@@ -311,12 +311,12 @@
                                 <span class="input-group-text">
                                     <i class="fas fa-calendar-alt"></i>
                                 </span>
-                                <input type="text" name="input_spk_tanggal" class="form-control" id="input_spk_tanggal" placeholder="__/__/____" 
-                                value="<?php $var = $key->spk_tanggal;
-                                        $date = str_replace('/', '-', $var);
-                                        echo date('d F Y', strtotime($date)); 
-                                        ?>" 
-                                readonly="readonly">
+                                <input type="text" name="input_spk_tanggal" class="form-control" id="input_spk_tanggal" placeholder="__/__/____"
+                                    value="<?php $var = $key->spk_tanggal;
+                                            $date = str_replace('/', '-', $var);
+                                            echo date('d F Y', strtotime($date));
+                                            ?>"
+                                    readonly="readonly">
                             </div>
                         </div>
                         <div class="form-group">
@@ -329,12 +329,12 @@
                                 <span class="input-group-text">
                                     <i class="fas fa-calendar-alt"></i>
                                 </span>
-                                <input type="text" name="input_spmk_tanggal" class="form-control" id="input_spmk_tanggal" placeholder="__/__/____" 
-                                value="<?php $var = $key->spmk_tanggal;
-                                        $date = str_replace('/', '-', $var);
-                                        echo date('d F Y', strtotime($date)); 
-                                        ?>" 
-                                readonly="readonly">
+                                <input type="text" name="input_spmk_tanggal" class="form-control" id="input_spmk_tanggal" placeholder="__/__/____"
+                                    value="<?php $var = $key->spmk_tanggal;
+                                            $date = str_replace('/', '-', $var);
+                                            echo date('d F Y', strtotime($date));
+                                            ?>"
+                                    readonly="readonly">
                             </div>
                         </div>
                         <div class="form-group">
@@ -343,12 +343,12 @@
                                 <span class="input-group-text">
                                     <i class="fas fa-calendar-alt"></i>
                                 </span>
-                                <input type="text" name="input_spmk_tanggal_akhir" class="form-control" id="input_spmk_tanggal_akhir" placeholder="__/__/____" 
-                                value="<?php $var = $key->spmk_tanggal_akhir;
-                                        $date = str_replace('/', '-', $var);
-                                        echo date('d F Y', strtotime($date)); 
-                                        ?>" 
-                                readonly="readonly">
+                                <input type="text" name="input_spmk_tanggal_akhir" class="form-control" id="input_spmk_tanggal_akhir" placeholder="__/__/____"
+                                    value="<?php $var = $key->spmk_tanggal_akhir;
+                                            $date = str_replace('/', '-', $var);
+                                            echo date('d F Y', strtotime($date));
+                                            ?>"
+                                    readonly="readonly">
                             </div>
                         </div>
                         <div class="form-group">

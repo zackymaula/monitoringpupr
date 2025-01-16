@@ -1,16 +1,9 @@
 # EDIT AANGGARAN
     ayooooo
 
-# DATABASE
-    menata id_pengguna di Anggaran
-    ganti usernm jadi NIP
-
 # MIKROTIK
     cari problem IP firewall
     ayoooooo
-
-# rapikan sourcecode
-    check history Gitlab
 
 # TARGET
     fokus ngisinya di SUB KEGIATAN
