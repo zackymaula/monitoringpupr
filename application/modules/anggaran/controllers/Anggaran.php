@@ -14,7 +14,7 @@ class Anggaran extends CI_Controller
     {
         $data['title'] = 'Anggaran';
 
-        $data['pengguna'] = $this->anggaran_model->get_data_penggun_prioritas_3()->result();
+        $data['pengguna'] = $this->anggaran_model->get_data_pengguna_prioritas_3()->result();
         $data['bidang'] = $this->anggaran_model->get_data('bidang', 'id_bidang', 'asc')->result();
         $data['rekening_program'] = $this->anggaran_model->get_data('rekening_program', 'kode_rekening_program', 'asc')->result();
         $data['rekening_kegiatan'] = $this->anggaran_model->get_data('rekening_kegiatan', 'kode_rekening_kegiatan', 'asc')->result();

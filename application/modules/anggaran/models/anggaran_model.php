@@ -14,7 +14,7 @@ class Anggaran_model extends CI_Model
         return $this->db->order_by($order_by_column)->get($table); //sama aja dengan SELECT * FROM table
     }
 
-    public function get_data_penggun_prioritas_3()
+    public function get_data_pengguna_prioritas_3()
     {
         $this->db->select('*')
             ->from('pengguna')

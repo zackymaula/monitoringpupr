@@ -1,6 +1,3 @@
-# EDIT ANGGARAN
-    ayooooo
-
 # MIKROTIK
     cari problem IP firewall
     ayoooooo
