@@ -277,7 +277,7 @@
 <div class="row">
 
     <div class="col-lg-12">
-        <h4 class="font-weight-bold text-dark">BELANJA <?= $key_anggaran_total->tahun ?></h4>
+        <h4 class="font-weight-bold text-dark">RENCANA KERJA DAN ANGGARAN (RKA) <?= $key_anggaran_total->tahun ?></h4>
 
         <!-- BIDANG -->
         <div class="toggle toggle-primary" data-plugin-toggle>
