@@ -81,6 +81,8 @@ class Anggaran extends CI_Controller
         $id_rekening_program = $this->input->post('input_rekening_program');
         $id_rekening_kegiatan = $this->input->post('input_rekening_kegiatan');
         $id_rekening_kegiatan_sub = $this->input->post('input_rekening_kegiatan_sub');
+        $id_rekening_belanja = $this->input->post('input_rekening_belanja');
+        $id_rekening_belanja_sub = $this->input->post('input_rekening_belanja_sub');
 
         $kontrak = $this->input->post('input_kontrak');
         if ($kontrak == '') {
@@ -97,8 +99,8 @@ class Anggaran extends CI_Controller
                 'id_rekening_program' => $id_rekening_program,
                 'id_rekening_kegiatan' => $id_rekening_kegiatan,
                 'id_rekening_kegiatan_sub' => $id_rekening_kegiatan_sub,
-                'id_rekening_belanja' => $this->input->post('input_rekening_belanja'),
-                'id_rekening_belanja_sub' => $this->input->post('input_rekening_belanja_sub'),
+                'id_rekening_belanja' => $id_rekening_belanja,
+                'id_rekening_belanja_sub' => $id_rekening_belanja_sub,
                 'id_rekening_belanja_sub_rincian' => $this->input->post('input_rekening_belanja_sub_rincian'),
                 'spesifikasi' => $this->input->post('input_spesifikasi'),
                 'nominal_anggaran' => $this->input->post('input_anggaran'),
@@ -111,6 +113,8 @@ class Anggaran extends CI_Controller
                                                 DATA BERHASIL DITAMBAHKAN !
                                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
                                                 </div>');
+        $this->session->set_flashdata('last_id_rekening_belanja', $id_rekening_belanja);
+        $this->session->set_flashdata('last_id_rekening_belanja_sub', $id_rekening_belanja_sub);
 
         $id =  $id_pengguna . '-' .  $id_bidang . '-' . $id_rekening_program . '-' . $id_rekening_kegiatan . '-' . $id_rekening_kegiatan_sub . '-' . $tahun;
         redirect('anggaran/input/' . $id);

@@ -1,7 +1,11 @@
 <div class="row">
     <div class="col-lg-12">
 
-        <?= $this->session->flashdata('pesan'); ?>
+        <?php 
+            echo $this->session->flashdata('pesan'); 
+            $last_id_rekening_belanja = $this->session->flashdata('last_id_rekening_belanja');
+            $last_id_rekening_belanja_sub = $this->session->flashdata('last_id_rekening_belanja_sub');
+        ?>
 
         <form id="form" action="<?= base_url('anggaran/input_proses') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');">
             <section class="card card-primary">
@@ -76,7 +80,9 @@
                             <select id="pilih_rekening_belanja" name="input_rekening_belanja" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
                                 <option value="">-- pilih belanja --</option>
                                 <?php foreach ($list_rekening_belanja as $key_rekening_belanja) : ?>
-                                    <option value="<?= $key_rekening_belanja->id_rekening_belanja ?>">
+                                    <option value="<?= $key_rekening_belanja->id_rekening_belanja ?>" 
+                                        <?=  $key_rekening_belanja->id_rekening_belanja == $last_id_rekening_belanja ? 'selected="selected"' : '' ?> 
+                                        >
                                         <?= $key_rekening_belanja->kode_rekening_belanja ?> - <?= $key_rekening_belanja->nama_rekening_belanja ?>
                                     </option>
                                 <?php endforeach ?>
@@ -91,7 +97,9 @@
                             <select id="pilih_rekening_belanja_sub" name="input_rekening_belanja_sub" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
                                 <option value="">-- pilih sub belanja --</option>
                                 <?php foreach ($list_rekening_belanja_sub as $key_rekening_belanja_sub) : ?>
-                                    <option value="<?= $key_rekening_belanja_sub->id_rekening_belanja_sub ?>">
+                                    <option value="<?= $key_rekening_belanja_sub->id_rekening_belanja_sub ?>" 
+                                        <?=  $key_rekening_belanja_sub->id_rekening_belanja_sub == $last_id_rekening_belanja_sub ? 'selected="selected"' : '' ?> 
+                                        >
                                         <?= $key_rekening_belanja_sub->nama_rekening_belanja_sub ?>
                                     </option>
                                 <?php endforeach ?>
