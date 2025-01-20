@@ -1,10 +1,10 @@
 <div class="row">
     <div class="col-lg-12">
 
-        <?php 
-            echo $this->session->flashdata('pesan'); 
-            $last_id_rekening_belanja = $this->session->flashdata('last_id_rekening_belanja');
-            $last_id_rekening_belanja_sub = $this->session->flashdata('last_id_rekening_belanja_sub');
+        <?php
+        echo $this->session->flashdata('pesan');
+        $last_id_rekening_belanja = $this->session->flashdata('last_id_rekening_belanja');
+        $last_id_rekening_belanja_sub = $this->session->flashdata('last_id_rekening_belanja_sub');
         ?>
 
         <form id="form" action="<?= base_url('anggaran/input_proses') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');">
@@ -80,9 +80,8 @@
                             <select id="pilih_rekening_belanja" name="input_rekening_belanja" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
                                 <option value="">-- pilih belanja --</option>
                                 <?php foreach ($list_rekening_belanja as $key_rekening_belanja) : ?>
-                                    <option value="<?= $key_rekening_belanja->id_rekening_belanja ?>" 
-                                        <?=  $key_rekening_belanja->id_rekening_belanja == $last_id_rekening_belanja ? 'selected="selected"' : '' ?> 
-                                        >
+                                    <option value="<?= $key_rekening_belanja->id_rekening_belanja ?>"
+                                        <?= $key_rekening_belanja->id_rekening_belanja == $last_id_rekening_belanja ? 'selected="selected"' : '' ?>>
                                         <?= $key_rekening_belanja->kode_rekening_belanja ?> - <?= $key_rekening_belanja->nama_rekening_belanja ?>
                                     </option>
                                 <?php endforeach ?>
@@ -97,9 +96,8 @@
                             <select id="pilih_rekening_belanja_sub" name="input_rekening_belanja_sub" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
                                 <option value="">-- pilih sub belanja --</option>
                                 <?php foreach ($list_rekening_belanja_sub as $key_rekening_belanja_sub) : ?>
-                                    <option value="<?= $key_rekening_belanja_sub->id_rekening_belanja_sub ?>" 
-                                        <?=  $key_rekening_belanja_sub->id_rekening_belanja_sub == $last_id_rekening_belanja_sub ? 'selected="selected"' : '' ?> 
-                                        >
+                                    <option value="<?= $key_rekening_belanja_sub->id_rekening_belanja_sub ?>"
+                                        <?= $key_rekening_belanja_sub->id_rekening_belanja_sub == $last_id_rekening_belanja_sub ? 'selected="selected"' : '' ?>>
                                         <?= $key_rekening_belanja_sub->nama_rekening_belanja_sub ?>
                                     </option>
                                 <?php endforeach ?>
@@ -167,6 +165,21 @@
             <div class="card-body">
                 <div class="toggle toggle-primary" data-plugin-toggle>
 
+                    <!-- VIEW TOTAL ANGGARAN -->
+                    <?php foreach ($total_anggaran_sub_kegiatan as $key_total_anggaran_sub_kegiatan) : ?>
+                        <table class="table table-responsive-md table-striped mb-0">
+                            <tbody>
+                                <tr>
+                                    <td style="width:25%">
+                                        <b><?= "Rp " . number_format($key_total_anggaran_sub_kegiatan->total_rekening_kegiatan_sub, 0, ",", ".") . ",-"  ?></b>
+                                        <p><i>Total Anggaran</i></p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    <?php endforeach; ?>
+
+                    <!-- VIEW LIST BELANJA -->
                     <?php foreach ($list_belanja as $key_belanja) : ?>
 
                         <section class="toggle">

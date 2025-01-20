@@ -63,6 +63,7 @@ class Anggaran extends CI_Controller
         $data['list_rekening_belanja_sub_rincian'] = $this->anggaran_model->get_data('rekening_belanja_sub_rincian', 'nama_rekening_belanja_sub_rincian', 'asc')->result();
 
         //MENAMPILKAN DATA DETAIL BELANJA
+        $data['total_anggaran_sub_kegiatan'] = $this->anggaran_model->get_total_anggaran_sub_kegiatan($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
         $data['list_belanja'] = $this->anggaran_model->get_list_belanja($id_pengguna, $id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
         $data['list_belanja_sub'] = $this->anggaran_model->get_list_belanja_sub($id_pengguna, $id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
         $data['list_belanja_sub_rincian'] = $this->anggaran_model->get_list_belanja_sub_rincian($id_pengguna, $id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
