@@ -27,6 +27,13 @@
                         </div>
 
                         <div class="form-group row pb-4">
+                            <label class="col-lg-2 control-label text-lg-end pt-1"><b>PPTK</b></label>
+                            <div class="col-lg-10">
+                                <p class="form-control-static mb-0"><?= $key_belanja->nip . '<br>' . $key_belanja->nama ?></p>
+                            </div>
+                        </div>
+
+                        <div class="form-group row pb-4">
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>Program</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_belanja->kode_rekening_program . '<br>' . $key_belanja->nama_rekening_program ?></p>
@@ -66,6 +73,37 @@
             <div class="card-body">
                 <div class="toggle toggle-primary" data-plugin-toggle>
 
+                    <!-- VIEW TOTAL ANGGARAN -->
+                    <?php foreach ($total_anggaran_sub_kegiatan as $key_total_anggaran_sub_kegiatan) : ?>
+                        <table class="table table-responsive-md table-striped mb-0">
+                            <tbody>
+                                <tr>
+                                    <td style="width:25%">
+                                        <b><?= "Rp " . number_format($key_total_anggaran_sub_kegiatan->total_rekening_kegiatan_sub, 0, ",", ".") . ",-"  ?></b>
+                                        <p><i>Anggaran</i></p>
+                                    </td>
+                                    <td style="width:25%">
+                                        <b><?= "Rp " . number_format($key_total_anggaran_sub_kegiatan->total_realisasi_rekening_kegiatan_sub, 0, ",", ".") . ",-"  ?></b>
+                                        <p><i>Realisasi</i></p>
+                                    </td>
+                                    <td style="width:25%">
+                                        <b><?= "Rp " . number_format($key_total_anggaran_sub_kegiatan->total_sisa_rekening_kegiatan_sub, 0, ",", ".") . ",-"  ?></b>
+                                        <p><i>Sisa</i></p>
+                                    </td>
+                                    <td style="width:25%">
+                                        <div class="progress progress-xl m-2">
+                                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
+                                                style="width: <?= number_format($key_total_anggaran_sub_kegiatan->persentase_realisasi_rekening_kegiatan_sub, 0, ',', '')  ?>%;">
+                                                <?= number_format($key_total_anggaran_sub_kegiatan->persentase_realisasi_rekening_kegiatan_sub, 2, ",", "") . "%"  ?>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    <?php endforeach; ?>
+
+                    <!-- VIEW LIST BELANJA -->
                     <?php foreach ($list_belanja as $key_belanja) : ?>
 
                         <section class="toggle">

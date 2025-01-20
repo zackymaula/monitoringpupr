@@ -230,6 +230,23 @@ class Beranda_model extends CI_Model
         return $this->db->get();
     }
 
+    // GET TOTAL SUB KEGIATAN
+    public function get_total_anggaran_sub_kegiatan($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)
+    {
+        $this->db->select('SUM(nominal_anggaran) AS total_rekening_kegiatan_sub, 
+                            SUM(total_realisasi) AS total_realisasi_rekening_kegiatan_sub, 
+                            SUM(nominal_anggaran-total_realisasi) AS total_sisa_rekening_kegiatan_sub,
+                            (SUM(total_realisasi) * 100 / SUM(nominal_anggaran)) AS persentase_realisasi_rekening_kegiatan_sub')
+            ->from('view_anggaran_realisasi_rincian')
+            ->where('id_bidang = ' . $id_bidang)
+            ->where('id_rekening_program = ' . $id_rekening_program)
+            ->where('id_rekening_kegiatan = ' . $id_rekening_kegiatan)
+            ->where('id_rekening_kegiatan_sub = ' . $id_rekening_kegiatan_sub)
+            ->where('tahun = ' . $tahun)
+            ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, tahun');
+        return $this->db->get();
+    }
+
     //LIST DI DETAIL LIST BELANJA
     public function get_list_belanja($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)
     {
