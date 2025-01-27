@@ -590,7 +590,7 @@
                                                                                                                                                                                                         $key_rekening_belanja_sub->id_rekening_program . '-' .
                                                                                                                                                                                                         $key_rekening_belanja_sub->id_rekening_kegiatan . '-' .
                                                                                                                                                                                                         $key_rekening_belanja_sub->id_rekening_kegiatan_sub . '-' .
-                                                                                                                                                                                                        $key_rekening_belanja_sub->tahun ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-primary">Klik untuk DATA lebih detail</a>
+                                                                                                                                                                                                        $key_rekening_belanja_sub->tahun ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-primary" target="_blank">Klik untuk DATA lebih detail</a>
 
 
                                                                                                                                                                                     </div>
