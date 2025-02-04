@@ -149,93 +149,8 @@
     </div>
 
 
-    <!-- <div class="row">
-
-        <div class="col-lg-4">
-            <section class="card card-featured-left card-featured-primary mb-4">
-                <div class="card-body">
-                    <div class="widget-summary">
-                        <div class="widget-summary-col widget-summary-col-icon">
-                            <div class="summary-icon bg-primary">
-                                <i class="fas fa-thumbtack"></i>
-                            </div>
-                        </div>
-                        <div class="widget-summary-col">
-                            <div class="summary">
-                                <h4 class="title">ANGGARAN</h4>
-                                <div class="info">
-                                    <strong class="amount"><?= "Rp " . number_format($key_anggaran_total->total_anggaran, 0, ",", ".") . ",-" ?></strong>
-                                    <span class="text-primary">
-                                        <h3>-</h3>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="summary-footer">
-                                <h3><b><a class="text-muted text-uppercase"><?= $key_anggaran_total->tahun ?></a></b></h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <div class="col-lg-4">
-            <section class="card card-featured-left card-featured-primary mb-4">
-                <div class="card-body">
-                    <div class="widget-summary">
-                        <div class="widget-summary-col widget-summary-col-icon">
-                            <div class="summary-icon bg-primary">
-                                <i class="fas fa-thumbtack"></i>
-                            </div>
-                        </div>
-                        <div class="widget-summary-col">
-                            <div class="summary">
-                                <h4 class="title">REALISASI</h4>
-                                <div class="info">
-                                    <strong class="amount"><?= "Rp " . number_format($key_anggaran_total->total_realisasi_anggaran, 0, ",", ".") . ",-" ?></strong>
-                                    <span class="text-primary">
-                                        <h3><?= number_format($key_anggaran_total->persentase_realisasi_anggaran, 2, ",", "") ?> %</h3>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="summary-footer">
-                                <h3><b><a class="text-muted text-uppercase"><?= $key_anggaran_total->tahun ?></a></b></h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-        <div class="col-lg-4">
-            <section class="card card-featured-left card-featured-primary mb-4">
-                <div class="card-body">
-                    <div class="widget-summary">
-                        <div class="widget-summary-col widget-summary-col-icon">
-                            <div class="summary-icon bg-primary">
-                                <i class="fas fa-thumbtack"></i>
-                            </div>
-                        </div>
-                        <div class="widget-summary-col">
-                            <div class="summary">
-                                <h4 class="title">SISA</h4>
-                                <div class="info">
-                                    <strong class="amount"><?= "Rp " . number_format($key_anggaran_total->total_sisa_anggaran, 0, ",", ".") . ",-" ?></strong>
-                                    <span class="text-primary">
-                                        <h3><?= number_format($key_anggaran_total->persentase_sisa_anggaran, 2, ",", "") ?> %</h3>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="summary-footer">
-                                <h3><b><a class="text-muted text-uppercase"><?= $key_anggaran_total->tahun ?></a></b></h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-    </div> -->
-
 <?php endforeach ?>
+
 
 <div class="row">
     <div class="col-lg-4">
@@ -274,10 +189,13 @@
     </div>
 </div>
 
+
+<h4 class="font-weight-bold text-dark">RENCANA KERJA DAN ANGGARAN (RKA) <?= $key_anggaran_total->tahun ?></h4>
+
+
 <div class="row">
 
     <div class="col-lg-12">
-        <h4 class="font-weight-bold text-dark">RENCANA KERJA DAN ANGGARAN (RKA) <?= $key_anggaran_total->tahun ?></h4>
 
         <!-- BIDANG -->
         <div class="toggle toggle-primary" data-plugin-toggle>

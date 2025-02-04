@@ -42,7 +42,7 @@
 		<script src="<?= base_url('assets/template') ?>/vendor/datatables/extras/TableTools/pdfmake-0.1.32/pdfmake.min.js"></script>
 		<script src="<?= base_url('assets/template') ?>/vendor/datatables/extras/TableTools/pdfmake-0.1.32/vfs_fonts.js"></script>
 		<script src="<?= base_url('assets/template') ?>/vendor/jquery-appear/jquery.appear.js"></script>
-		<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+		<!-- <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script> -->
 		<script src="<?= base_url('assets/template') ?>/vendor/gmaps/gmaps.js"></script>
 		<script src="<?= base_url('assets/template') ?>/vendor/jstree/jstree.js"></script>
 
