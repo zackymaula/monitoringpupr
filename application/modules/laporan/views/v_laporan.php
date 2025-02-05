@@ -21,7 +21,8 @@
                 <h2 class="card-title"><?= $title ?></h2>
             </header>
             <div class="card-body">
-                <a target="_blank" href="export_excel.php">EXPORT KE EXCEL</a>
+
+                <a target="_blank" href="<?= base_url('laporan/export_excel') ?>">EXPORT KE EXCEL</a>
 
                 <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-tabletools">
 
