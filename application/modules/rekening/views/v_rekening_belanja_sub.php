@@ -42,7 +42,7 @@
                         <tr>
                             <th>No</th>
                             <th>Nama <?= $title ?></th>
-                            <th>Edit | Hapus</th>
+                            <th>Edit</th> <!-- | Hapus -->
                         </tr>
                     </thead>
                     <tbody>
@@ -54,8 +54,8 @@
                                 <td><?= $no ?></td>
                                 <td><?= $key_rekening_belanja_sub->nama_rekening_belanja_sub ?></td>
                                 <td>
-                                    <a href="#edit<?= $key_rekening_belanja_sub->id_rekening_belanja_sub ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-gear"></i></a> |
-                                    <a href="#delete<?= $key_rekening_belanja_sub->id_rekening_belanja_sub ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-trash"></i></a>
+                                    <a href="#edit<?= $key_rekening_belanja_sub->id_rekening_belanja_sub ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-gear"></i></a>
+                                    <!-- <a href="#delete<?= $key_rekening_belanja_sub->id_rekening_belanja_sub ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-trash"></i></a> -->
                                 </td>
                             </tr>
                         <?php endforeach ?>

@@ -50,7 +50,7 @@
                             <th>No</th>
                             <th>Kode Rekening</th>
                             <th>Nama Belanja</th>
-                            <th>Edit | Hapus</th>
+                            <th>Edit</th> <!-- | Hapus -->
                         </tr>
                     </thead>
                     <tbody>
@@ -63,8 +63,8 @@
                                 <td><?= $key_rekening_belanja->kode_rekening_belanja ?></td>
                                 <td><?= $key_rekening_belanja->nama_rekening_belanja ?></td>
                                 <td>
-                                    <a href="#edit<?= $key_rekening_belanja->id_rekening_belanja ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-gear"></i></a> |
-                                    <a href="#delete<?= $key_rekening_belanja->id_rekening_belanja ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-trash"></i></a>
+                                    <a href="#edit<?= $key_rekening_belanja->id_rekening_belanja ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-gear"></i></a>
+                                    <!-- <a href="#delete<?= $key_rekening_belanja->id_rekening_belanja ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-trash"></i></a> -->
                                 </td>
                             </tr>
                         <?php endforeach ?>

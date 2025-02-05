@@ -32,7 +32,7 @@ extract($user);
 							</li>
 						<?php } ?>
 
-						<?php if ($hak_akses == '1') { ?>
+						<?php if ($hak_akses == '1' or $hak_akses == '3') { ?>
 							<li class="nav-parent">
 								<a class="nav-link" href="#">
 									<i class="bx bx-collection" aria-hidden="true"></i>
@@ -105,6 +105,15 @@ extract($user);
 								<a class="nav-link" href="<?= base_url('realisasi') ?>">
 									<i class="bx bx-collection" aria-hidden="true"></i>
 									<span>Input Realisasi</span>
+								</a>
+							</li>
+						<?php } ?>
+
+						<?php if ($hak_akses == '1') { ?>
+							<li>
+								<a class="nav-link" href="<?= base_url('laporan') ?>">
+									<i class="bx bx-collection" aria-hidden="true"></i>
+									<span>Laporan</span>
 								</a>
 							</li>
 						<?php } ?>
