@@ -3,6 +3,7 @@
 
 		</section>
 
+
 		<!-- Vendor -->
 		<script src="<?= base_url('assets/template') ?>/vendor/jquery/jquery.js"></script>
 		<script src="<?= base_url('assets/template') ?>/vendor/jquery-browser-mobile/jquery.browser.mobile.js"></script>
@@ -97,6 +98,42 @@
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.charts.js"></script>
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.dashboard.js"></script>
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.notifications.js"></script>
+
+		<script>
+			/*
+			Morris: Bar
+			*/
+			if ($('#morrisBarRekap').get(0)) {
+				Morris.Bar({
+					resize: true,
+					element: 'morrisBarRekap',
+					data: morrisBarDataRekap,
+					xkey: 'y',
+					ykeys: ['a', 'b', 'c'],
+					labels: ['Sekretariat', 'Cipta Karya', 'Bina Marga'],
+					hideHover: true,
+					barColors: ['#0088cc', '#2baab1', '#fc8549']
+				});
+			}
+		</script>
+
+		<script>
+			/*
+			Morris: Bar
+			*/
+			if ($('#morrisBarRangkuman').get(0)) {
+				Morris.Bar({
+					resize: true,
+					element: 'morrisBarRangkuman',
+					data: morrisBarDataRangkuman,
+					xkey: 'y',
+					ykeys: ['a'],
+					labels: ['Persentase'],
+					hideHover: true,
+					barColors: ['#2baab1']
+				});
+			}
+		</script>
 
 		</body>
 

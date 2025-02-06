@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Waktu pembuatan: 05 Feb 2025 pada 03.11
+-- Waktu pembuatan: 06 Feb 2025 pada 09.10
 -- Versi server: 10.4.32-MariaDB
 -- Versi PHP: 8.0.30
 
@@ -148,7 +148,27 @@ INSERT INTO `anggaran` (`id_anggaran`, `id_pengguna`, `id_bidang`, `id_rekening_
 (97, 3, 1, 1, 4, 8, 59, 59, 70, 'Steker Arde Cabang 3, Kuar Arus 16 A', '204500', 2025, 0, NULL),
 (98, 3, 1, 1, 4, 8, 59, 59, 71, 'Ukuran : 5 mils x 3/4\" x 20 yards', '49000', 2025, 0, NULL),
 (99, 3, 1, 1, 4, 8, 59, 59, 72, 'Ukuran: Lebar 2.5 mm x Panjang 150 mm, Isi : 100 p...', '91500', 2025, 0, NULL),
-(100, 3, 1, 1, 4, 8, 59, 59, 66, '12 Watt', '7740700', 2025, 0, NULL);
+(100, 3, 1, 1, 4, 8, 59, 59, 66, '12 Watt', '7740700', 2025, 0, NULL),
+(101, 7, 3, 6, 11, 38, 25, 144, 117, '', '10000000', 2025, 0, NULL),
+(102, 7, 3, 6, 11, 38, 25, 144, 58, '', '20000000', 2025, 0, NULL),
+(103, 7, 3, 6, 11, 38, 25, 144, 106, '', '30000000', 2025, 0, NULL),
+(104, 7, 3, 6, 11, 38, 26, 196, 117, '', '30000000', 2025, 0, NULL),
+(105, 7, 3, 6, 11, 38, 26, 196, 106, '', '40000000', 2025, 0, NULL),
+(106, 7, 3, 6, 11, 38, 26, 196, 181, '', '50000000', 2025, 0, NULL),
+(107, 8, 4, 9, 17, 48, 25, 196, 117, '', '30000000', 2025, 1, NULL),
+(108, 8, 4, 9, 17, 48, 26, 166, 98, '', '10000000', 2025, 0, NULL),
+(109, 8, 4, 9, 17, 48, 26, 166, 181, '', '30000000', 2025, 1, NULL),
+(110, 8, 4, 9, 17, 48, 26, 196, 106, '', '40000000', 2025, 0, NULL),
+(111, 8, 4, 9, 17, 48, 26, 196, 117, '', '40000000', 2025, 1, NULL),
+(112, 10, 2, 11, 19, 53, 27, 323, 268, '', '50000000', 2025, 0, NULL),
+(113, 10, 2, 11, 19, 53, 27, 323, 58, '', '6000000', 2025, 0, NULL),
+(114, 10, 2, 11, 19, 53, 40, 196, 117, '', '30000000', 2025, 0, NULL),
+(115, 4, 5, 2, 9, 22, 30, 196, 117, '', '40000000', 2025, 0, NULL),
+(116, 4, 5, 2, 9, 22, 30, 166, 58, '', '3000000', 2025, 0, NULL),
+(117, 4, 5, 2, 9, 22, 30, 323, 106, '', '4000000', 2025, 0, NULL),
+(118, 4, 5, 2, 9, 22, 30, 323, 360, '', '5000000', 2025, 0, NULL),
+(119, 4, 5, 2, 9, 22, 30, 323, 65, '', '5000000', 2025, 0, NULL),
+(120, 4, 5, 2, 9, 22, 31, 196, 58, '', '4000000', 2025, 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -297,7 +317,27 @@ INSERT INTO `kontrak` (`id_kontrak`, `id_anggaran`, `nilai_kontrak`, `spk_nomor`
 (97, 97, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (98, 98, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (99, 99, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(100, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+(100, 100, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(101, 101, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(102, 102, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(103, 103, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(104, 104, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(105, 105, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(106, 106, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(107, 107, '20000000', '1234', '10/10/2000', '1234', '10/10/2000', '10/10/2000', 10, 'Nami', '-', '1234'),
+(108, 108, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(109, 109, '10000000', '123', '12/12/2000', '123', '12/12/2000', '12/12/2000', 10, 'Nama', '-', '123'),
+(110, 110, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(111, 111, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(112, 112, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(113, 113, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(114, 114, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(115, 115, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(116, 116, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(117, 117, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(118, 118, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(119, 119, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(120, 120, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -468,7 +508,27 @@ INSERT INTO `realisasi` (`id_realisasi`, `id_anggaran`, `bulan_1`, `bulan_2`, `b
 (97, 97, 1153, 1154, 1155, 1156, 1157, 1158, 1159, 1160, 1161, 1162, 1163, 1164),
 (98, 98, 1165, 1166, 1167, 1168, 1169, 1170, 1171, 1172, 1173, 1174, 1175, 1176),
 (99, 99, 1177, 1178, 1179, 1180, 1181, 1182, 1183, 1184, 1185, 1186, 1187, 1188),
-(100, 100, 1189, 1190, 1191, 1192, 1193, 1194, 1195, 1196, 1197, 1198, 1199, 1200);
+(100, 100, 1189, 1190, 1191, 1192, 1193, 1194, 1195, 1196, 1197, 1198, 1199, 1200),
+(101, 101, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1211, 1212),
+(102, 102, 1213, 1214, 1215, 1216, 1217, 1218, 1219, 1220, 1221, 1222, 1223, 1224),
+(103, 103, 1225, 1226, 1227, 1228, 1229, 1230, 1231, 1232, 1233, 1234, 1235, 1236),
+(104, 104, 1237, 1238, 1239, 1240, 1241, 1242, 1243, 1244, 1245, 1246, 1247, 1248),
+(105, 105, 1249, 1250, 1251, 1252, 1253, 1254, 1255, 1256, 1257, 1258, 1259, 1260),
+(106, 106, 1261, 1262, 1263, 1264, 1265, 1266, 1267, 1268, 1269, 1270, 1271, 1272),
+(107, 107, 1273, 1274, 1275, 1276, 1277, 1278, 1279, 1280, 1281, 1282, 1283, 1284),
+(108, 108, 1285, 1286, 1287, 1288, 1289, 1290, 1291, 1292, 1293, 1294, 1295, 1296),
+(109, 109, 1297, 1298, 1299, 1300, 1301, 1302, 1303, 1304, 1305, 1306, 1307, 1308),
+(110, 110, 1309, 1310, 1311, 1312, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320),
+(111, 111, 1321, 1322, 1323, 1324, 1325, 1326, 1327, 1328, 1329, 1330, 1331, 1332),
+(112, 112, 1333, 1334, 1335, 1336, 1337, 1338, 1339, 1340, 1341, 1342, 1343, 1344),
+(113, 113, 1345, 1346, 1347, 1348, 1349, 1350, 1351, 1352, 1353, 1354, 1355, 1356),
+(114, 114, 1357, 1358, 1359, 1360, 1361, 1362, 1363, 1364, 1365, 1366, 1367, 1368),
+(115, 115, 1369, 1370, 1371, 1372, 1373, 1374, 1375, 1376, 1377, 1378, 1379, 1380),
+(116, 116, 1381, 1382, 1383, 1384, 1385, 1386, 1387, 1388, 1389, 1390, 1391, 1392),
+(117, 117, 1393, 1394, 1395, 1396, 1397, 1398, 1399, 1400, 1401, 1402, 1403, 1404),
+(118, 118, 1405, 1406, 1407, 1408, 1409, 1410, 1411, 1412, 1413, 1414, 1415, 1416),
+(119, 119, 1417, 1418, 1419, 1420, 1421, 1422, 1423, 1424, 1425, 1426, 1427, 1428),
+(120, 120, 1429, 1430, 1431, 1432, 1433, 1434, 1435, 1436, 1437, 1438, 1439, 1440);
 
 -- --------------------------------------------------------
 
@@ -837,10 +897,10 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (346, 29, NULL, '0', NULL),
 (347, 29, NULL, '0', NULL),
 (348, 29, NULL, '0', NULL),
-(349, 30, NULL, '0', NULL),
+(349, 30, NULL, '1000000', NULL),
 (350, 30, NULL, '0', NULL),
 (351, 30, NULL, '0', NULL),
-(352, 30, NULL, '0', NULL),
+(352, 30, NULL, '3000000', NULL),
 (353, 30, NULL, '0', NULL),
 (354, 30, NULL, '0', NULL),
 (355, 30, NULL, '0', NULL),
@@ -850,7 +910,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (359, 30, NULL, '0', NULL),
 (360, 30, NULL, '0', NULL),
 (361, 31, NULL, '0', NULL),
-(362, 31, NULL, '0', NULL),
+(362, 31, NULL, '3000000', NULL),
 (363, 31, NULL, '0', NULL),
 (364, 31, NULL, '0', NULL),
 (365, 31, NULL, '0', NULL),
@@ -1688,7 +1748,247 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (1197, 100, NULL, '0', NULL),
 (1198, 100, NULL, '0', NULL),
 (1199, 100, NULL, '0', NULL),
-(1200, 100, NULL, '0', NULL);
+(1200, 100, NULL, '0', NULL),
+(1201, 101, NULL, '0', NULL),
+(1202, 101, NULL, '0', NULL),
+(1203, 101, NULL, '0', NULL),
+(1204, 101, NULL, '0', NULL),
+(1205, 101, NULL, '0', NULL),
+(1206, 101, NULL, '0', NULL),
+(1207, 101, NULL, '0', NULL),
+(1208, 101, NULL, '0', NULL),
+(1209, 101, NULL, '0', NULL),
+(1210, 101, NULL, '0', NULL),
+(1211, 101, NULL, '0', NULL),
+(1212, 101, NULL, '0', NULL),
+(1213, 102, NULL, '0', NULL),
+(1214, 102, NULL, '0', NULL),
+(1215, 102, NULL, '0', NULL),
+(1216, 102, NULL, '0', NULL),
+(1217, 102, NULL, '0', NULL),
+(1218, 102, NULL, '0', NULL),
+(1219, 102, NULL, '0', NULL),
+(1220, 102, NULL, '0', NULL),
+(1221, 102, NULL, '0', NULL),
+(1222, 102, NULL, '0', NULL),
+(1223, 102, NULL, '0', NULL),
+(1224, 102, NULL, '0', NULL),
+(1225, 103, NULL, '0', NULL),
+(1226, 103, NULL, '0', NULL),
+(1227, 103, NULL, '0', NULL),
+(1228, 103, NULL, '0', NULL),
+(1229, 103, NULL, '0', NULL),
+(1230, 103, NULL, '0', NULL),
+(1231, 103, NULL, '0', NULL),
+(1232, 103, NULL, '0', NULL),
+(1233, 103, NULL, '0', NULL),
+(1234, 103, NULL, '0', NULL),
+(1235, 103, NULL, '0', NULL),
+(1236, 103, NULL, '0', NULL),
+(1237, 104, NULL, '0', NULL),
+(1238, 104, NULL, '0', NULL),
+(1239, 104, NULL, '0', NULL),
+(1240, 104, NULL, '0', NULL),
+(1241, 104, NULL, '0', NULL),
+(1242, 104, NULL, '0', NULL),
+(1243, 104, NULL, '0', NULL),
+(1244, 104, NULL, '0', NULL),
+(1245, 104, NULL, '0', NULL),
+(1246, 104, NULL, '0', NULL),
+(1247, 104, NULL, '0', NULL),
+(1248, 104, NULL, '0', NULL),
+(1249, 105, NULL, '0', NULL),
+(1250, 105, NULL, '0', NULL),
+(1251, 105, NULL, '0', NULL),
+(1252, 105, NULL, '0', NULL),
+(1253, 105, NULL, '0', NULL),
+(1254, 105, NULL, '0', NULL),
+(1255, 105, NULL, '0', NULL),
+(1256, 105, NULL, '0', NULL),
+(1257, 105, NULL, '0', NULL),
+(1258, 105, NULL, '0', NULL),
+(1259, 105, NULL, '0', NULL),
+(1260, 105, NULL, '0', NULL),
+(1261, 106, NULL, '0', NULL),
+(1262, 106, NULL, '0', NULL),
+(1263, 106, NULL, '0', NULL),
+(1264, 106, NULL, '0', NULL),
+(1265, 106, NULL, '0', NULL),
+(1266, 106, NULL, '0', NULL),
+(1267, 106, NULL, '0', NULL),
+(1268, 106, NULL, '0', NULL),
+(1269, 106, NULL, '0', NULL),
+(1270, 106, NULL, '0', NULL),
+(1271, 106, NULL, '0', NULL),
+(1272, 106, NULL, '0', NULL),
+(1273, 107, NULL, '0', NULL),
+(1274, 107, NULL, '0', NULL),
+(1275, 107, NULL, '0', NULL),
+(1276, 107, NULL, '0', NULL),
+(1277, 107, NULL, '0', NULL),
+(1278, 107, NULL, '0', NULL),
+(1279, 107, NULL, '0', NULL),
+(1280, 107, NULL, '0', NULL),
+(1281, 107, NULL, '0', NULL),
+(1282, 107, NULL, '0', NULL),
+(1283, 107, NULL, '0', NULL),
+(1284, 107, NULL, '0', NULL),
+(1285, 108, NULL, '0', NULL),
+(1286, 108, NULL, '0', NULL),
+(1287, 108, NULL, '0', NULL),
+(1288, 108, NULL, '0', NULL),
+(1289, 108, NULL, '0', NULL),
+(1290, 108, NULL, '0', NULL),
+(1291, 108, NULL, '0', NULL),
+(1292, 108, NULL, '0', NULL),
+(1293, 108, NULL, '0', NULL),
+(1294, 108, NULL, '0', NULL),
+(1295, 108, NULL, '0', NULL),
+(1296, 108, NULL, '0', NULL),
+(1297, 109, NULL, '0', NULL),
+(1298, 109, NULL, '3000000', NULL),
+(1299, 109, NULL, '0', NULL),
+(1300, 109, NULL, '0', NULL),
+(1301, 109, NULL, '0', NULL),
+(1302, 109, NULL, '0', NULL),
+(1303, 109, NULL, '0', NULL),
+(1304, 109, NULL, '0', NULL),
+(1305, 109, NULL, '0', NULL),
+(1306, 109, NULL, '0', NULL),
+(1307, 109, NULL, '0', NULL),
+(1308, 109, NULL, '0', NULL),
+(1309, 110, NULL, '0', NULL),
+(1310, 110, NULL, '10000000', NULL),
+(1311, 110, NULL, '0', NULL),
+(1312, 110, NULL, '0', NULL),
+(1313, 110, NULL, '5000000', NULL),
+(1314, 110, NULL, '0', NULL),
+(1315, 110, NULL, '0', NULL),
+(1316, 110, NULL, '0', NULL),
+(1317, 110, NULL, '0', NULL),
+(1318, 110, NULL, '0', NULL),
+(1319, 110, NULL, '0', NULL),
+(1320, 110, NULL, '0', NULL),
+(1321, 111, NULL, '0', NULL),
+(1322, 111, NULL, '0', NULL),
+(1323, 111, NULL, '0', NULL),
+(1324, 111, NULL, '0', NULL),
+(1325, 111, NULL, '0', NULL),
+(1326, 111, NULL, '0', NULL),
+(1327, 111, NULL, '0', NULL),
+(1328, 111, NULL, '0', NULL),
+(1329, 111, NULL, '0', NULL),
+(1330, 111, NULL, '0', NULL),
+(1331, 111, NULL, '0', NULL),
+(1332, 111, NULL, '0', NULL),
+(1333, 112, NULL, '0', NULL),
+(1334, 112, NULL, '0', NULL),
+(1335, 112, NULL, '0', NULL),
+(1336, 112, NULL, '0', NULL),
+(1337, 112, NULL, '0', NULL),
+(1338, 112, NULL, '0', NULL),
+(1339, 112, NULL, '0', NULL),
+(1340, 112, NULL, '0', NULL),
+(1341, 112, NULL, '0', NULL),
+(1342, 112, NULL, '0', NULL),
+(1343, 112, NULL, '0', NULL),
+(1344, 112, NULL, '0', NULL),
+(1345, 113, NULL, '0', NULL),
+(1346, 113, NULL, '0', NULL),
+(1347, 113, NULL, '0', NULL),
+(1348, 113, NULL, '0', NULL),
+(1349, 113, NULL, '0', NULL),
+(1350, 113, NULL, '0', NULL),
+(1351, 113, NULL, '0', NULL),
+(1352, 113, NULL, '0', NULL),
+(1353, 113, NULL, '0', NULL),
+(1354, 113, NULL, '0', NULL),
+(1355, 113, NULL, '0', NULL),
+(1356, 113, NULL, '0', NULL),
+(1357, 114, NULL, '0', NULL),
+(1358, 114, NULL, '0', NULL),
+(1359, 114, NULL, '0', NULL),
+(1360, 114, NULL, '0', NULL),
+(1361, 114, NULL, '0', NULL),
+(1362, 114, NULL, '0', NULL),
+(1363, 114, NULL, '0', NULL),
+(1364, 114, NULL, '0', NULL),
+(1365, 114, NULL, '0', NULL),
+(1366, 114, NULL, '0', NULL),
+(1367, 114, NULL, '0', NULL),
+(1368, 114, NULL, '0', NULL),
+(1369, 115, NULL, '0', NULL),
+(1370, 115, NULL, '0', NULL),
+(1371, 115, NULL, '0', NULL),
+(1372, 115, NULL, '0', NULL),
+(1373, 115, NULL, '0', NULL),
+(1374, 115, NULL, '0', NULL),
+(1375, 115, NULL, '0', NULL),
+(1376, 115, NULL, '0', NULL),
+(1377, 115, NULL, '0', NULL),
+(1378, 115, NULL, '3000000', NULL),
+(1379, 115, NULL, '0', NULL),
+(1380, 115, NULL, '0', NULL),
+(1381, 116, NULL, '0', NULL),
+(1382, 116, NULL, '0', NULL),
+(1383, 116, NULL, '0', NULL),
+(1384, 116, NULL, '0', NULL),
+(1385, 116, NULL, '0', NULL),
+(1386, 116, NULL, '0', NULL),
+(1387, 116, NULL, '0', NULL),
+(1388, 116, NULL, '0', NULL),
+(1389, 116, NULL, '0', NULL),
+(1390, 116, NULL, '0', NULL),
+(1391, 116, NULL, '0', NULL),
+(1392, 116, NULL, '0', NULL),
+(1393, 117, NULL, '0', NULL),
+(1394, 117, NULL, '0', NULL),
+(1395, 117, NULL, '0', NULL),
+(1396, 117, NULL, '0', NULL),
+(1397, 117, NULL, '0', NULL),
+(1398, 117, NULL, '0', NULL),
+(1399, 117, NULL, '0', NULL),
+(1400, 117, NULL, '0', NULL),
+(1401, 117, NULL, '0', NULL),
+(1402, 117, NULL, '0', NULL),
+(1403, 117, NULL, '0', NULL),
+(1404, 117, NULL, '0', NULL),
+(1405, 118, NULL, '0', NULL),
+(1406, 118, NULL, '0', NULL),
+(1407, 118, NULL, '0', NULL),
+(1408, 118, NULL, '0', NULL),
+(1409, 118, NULL, '0', NULL),
+(1410, 118, NULL, '0', NULL),
+(1411, 118, NULL, '0', NULL),
+(1412, 118, NULL, '0', NULL),
+(1413, 118, NULL, '0', NULL),
+(1414, 118, NULL, '0', NULL),
+(1415, 118, NULL, '0', NULL),
+(1416, 118, NULL, '0', NULL),
+(1417, 119, NULL, '0', NULL),
+(1418, 119, NULL, '0', NULL),
+(1419, 119, NULL, '0', NULL),
+(1420, 119, NULL, '0', NULL),
+(1421, 119, NULL, '0', NULL),
+(1422, 119, NULL, '0', NULL),
+(1423, 119, NULL, '0', NULL),
+(1424, 119, NULL, '0', NULL),
+(1425, 119, NULL, '0', NULL),
+(1426, 119, NULL, '0', NULL),
+(1427, 119, NULL, '0', NULL),
+(1428, 119, NULL, '0', NULL),
+(1429, 120, NULL, '0', NULL),
+(1430, 120, NULL, '0', NULL),
+(1431, 120, NULL, '0', NULL),
+(1432, 120, NULL, '0', NULL),
+(1433, 120, NULL, '0', NULL),
+(1434, 120, NULL, '0', NULL),
+(1435, 120, NULL, '0', NULL),
+(1436, 120, NULL, '0', NULL),
+(1437, 120, NULL, '0', NULL),
+(1438, 120, NULL, '500000', NULL),
+(1439, 120, NULL, '0', NULL),
+(1440, 120, NULL, '0', NULL);
 
 -- --------------------------------------------------------
 
@@ -2900,6 +3200,93 @@ CREATE TABLE `view_anggaran_detail` (
 -- --------------------------------------------------------
 
 --
+-- Stand-in struktur untuk tampilan `view_anggaran_full`
+-- (Lihat di bawah untuk tampilan aktual)
+--
+CREATE TABLE `view_anggaran_full` (
+`id_anggaran` int(10)
+,`id_bidang` int(10)
+,`nama_bidang` char(30)
+,`id_rekening_program` int(10)
+,`kode_rekening_program` char(50)
+,`nama_rekening_program` text
+,`id_rekening_kegiatan` int(10)
+,`kode_rekening_kegiatan` char(50)
+,`nama_rekening_kegiatan` text
+,`id_rekening_kegiatan_sub` int(10)
+,`kode_rekening_kegiatan_sub` char(50)
+,`nama_rekening_kegiatan_sub` text
+,`id_rekening_belanja` int(10)
+,`kode_rekening_belanja` char(50)
+,`nama_rekening_belanja` text
+,`id_rekening_belanja_sub` int(10)
+,`nama_rekening_belanja_sub` text
+,`id_rekening_belanja_sub_rincian` int(10)
+,`nama_rekening_belanja_sub_rincian` text
+,`spesifikasi` text
+,`tahun` int(5)
+,`nominal_anggaran` char(21)
+,`id_pengguna` int(10)
+,`nip` char(50)
+,`nama` varchar(100)
+,`hak_akses` int(10)
+,`jabatan` varchar(50)
+,`kontrak` int(10)
+,`id_kontrak` int(10)
+,`nilai_kontrak` char(21)
+,`spk_nomor` char(100)
+,`spk_tanggal` char(30)
+,`spmk_nomor` char(100)
+,`spmk_tanggal` char(30)
+,`spmk_tanggal_akhir` char(30)
+,`waktu_pengerjaan` int(10)
+,`cv_nama` varchar(100)
+,`cv_alamat` text
+,`bast_nomor` char(100)
+,`id_realisasi` int(10)
+,`bulan_1` int(10)
+,`nominal_bulan_1` varchar(21)
+,`rincian_bulan_1` text
+,`bulan_2` int(10)
+,`nominal_bulan_2` varchar(21)
+,`rincian_bulan_2` text
+,`bulan_3` int(10)
+,`nominal_bulan_3` varchar(21)
+,`rincian_bulan_3` text
+,`bulan_4` int(10)
+,`nominal_bulan_4` varchar(21)
+,`rincian_bulan_4` text
+,`bulan_5` int(10)
+,`nominal_bulan_5` varchar(21)
+,`rincian_bulan_5` text
+,`bulan_6` int(10)
+,`nominal_bulan_6` varchar(21)
+,`rincian_bulan_6` text
+,`bulan_7` int(10)
+,`nominal_bulan_7` varchar(21)
+,`rincian_bulan_7` text
+,`bulan_8` int(10)
+,`nominal_bulan_8` varchar(21)
+,`rincian_bulan_8` text
+,`bulan_9` int(10)
+,`nominal_bulan_9` varchar(21)
+,`rincian_bulan_9` text
+,`bulan_10` int(10)
+,`nominal_bulan_10` varchar(21)
+,`rincian_bulan_10` text
+,`bulan_11` int(10)
+,`nominal_bulan_11` varchar(21)
+,`rincian_bulan_11` text
+,`bulan_12` int(20)
+,`nominal_bulan_12` varchar(21)
+,`rincian_bulan_12` text
+,`total_realisasi` double
+,`sisa_anggaran` double
+);
+
+-- --------------------------------------------------------
+
+--
 -- Stand-in struktur untuk tampilan `view_anggaran_realisasi_rincian`
 -- (Lihat di bawah untuk tampilan aktual)
 --
@@ -2964,6 +3351,15 @@ CREATE TABLE `view_anggaran_realisasi_rincian` (
 DROP TABLE IF EXISTS `view_anggaran_detail`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_anggaran_detail`  AS SELECT `bidang`.`id_bidang` AS `id_bidang`, `bidang`.`nama_bidang` AS `nama_bidang`, `rekening_program`.`id_rekening_program` AS `id_rekening_program`, `rekening_program`.`kode_rekening_program` AS `kode_rekening_program`, `rekening_program`.`nama_rekening_program` AS `nama_rekening_program`, `rekening_kegiatan`.`id_rekening_kegiatan` AS `id_rekening_kegiatan`, `rekening_kegiatan`.`kode_rekening_kegiatan` AS `kode_rekening_kegiatan`, `rekening_kegiatan`.`nama_rekening_kegiatan` AS `nama_rekening_kegiatan`, `rekening_kegiatan_sub`.`id_rekening_kegiatan_sub` AS `id_rekening_kegiatan_sub`, `rekening_kegiatan_sub`.`kode_rekening_kegiatan_sub` AS `kode_rekening_kegiatan_sub`, `rekening_kegiatan_sub`.`nama_rekening_kegiatan_sub` AS `nama_rekening_kegiatan_sub`, `rekening_belanja`.`id_rekening_belanja` AS `id_rekening_belanja`, `rekening_belanja`.`kode_rekening_belanja` AS `kode_rekening_belanja`, `rekening_belanja`.`nama_rekening_belanja` AS `nama_rekening_belanja`, `rekening_belanja_sub`.`id_rekening_belanja_sub` AS `id_rekening_belanja_sub`, `rekening_belanja_sub`.`nama_rekening_belanja_sub` AS `nama_rekening_belanja_sub`, `rekening_belanja_sub_rincian`.`id_rekening_belanja_sub_rincian` AS `id_rekening_belanja_sub_rincian`, `rekening_belanja_sub_rincian`.`nama_rekening_belanja_sub_rincian` AS `nama_rekening_belanja_sub_rincian`, `anggaran`.`id_anggaran` AS `id_anggaran`, `anggaran`.`spesifikasi` AS `spesifikasi`, `anggaran`.`nominal_anggaran` AS `nominal_anggaran`, `anggaran`.`tahun` AS `tahun`, `pengguna`.`id_pengguna` AS `id_pengguna`, `pengguna`.`nip` AS `nip`, `pengguna`.`nama` AS `nama`, `pengguna`.`hak_akses` AS `hak_akses`, `pengguna`.`jabatan` AS `jabatan`, `anggaran`.`kontrak` AS `kontrak`, `kontrak`.`id_kontrak` AS `id_kontrak`, `kontrak`.`nilai_kontrak` AS `nilai_kontrak`, `kontrak`.`spk_nomor` AS `spk_nomor`, `kontrak`.`spk_tanggal` AS `spk_tanggal`, `kontrak`.`spmk_nomor` AS `spmk_nomor`, `kontrak`.`spmk_tanggal` AS `spmk_tanggal`, `kontrak`.`spmk_tanggal_akhir` AS `spmk_tanggal_akhir`, `kontrak`.`waktu_pengerjaan` AS `waktu_pengerjaan`, `kontrak`.`cv_nama` AS `cv_nama`, `kontrak`.`cv_alamat` AS `cv_alamat`, `kontrak`.`bast_nomor` AS `bast_nomor` FROM (((((((((`anggaran` join `bidang` on(`anggaran`.`id_bidang` = `bidang`.`id_bidang`)) join `rekening_program` on(`anggaran`.`id_rekening_program` = `rekening_program`.`id_rekening_program`)) join `rekening_kegiatan` on(`anggaran`.`id_rekening_kegiatan` = `rekening_kegiatan`.`id_rekening_kegiatan`)) join `rekening_kegiatan_sub` on(`anggaran`.`id_rekening_kegiatan_sub` = `rekening_kegiatan_sub`.`id_rekening_kegiatan_sub`)) join `rekening_belanja` on(`anggaran`.`id_rekening_belanja` = `rekening_belanja`.`id_rekening_belanja`)) join `rekening_belanja_sub` on(`anggaran`.`id_rekening_belanja_sub` = `rekening_belanja_sub`.`id_rekening_belanja_sub`)) join `rekening_belanja_sub_rincian` on(`anggaran`.`id_rekening_belanja_sub_rincian` = `rekening_belanja_sub_rincian`.`id_rekening_belanja_sub_rincian`)) join `pengguna` on(`anggaran`.`id_pengguna` = `pengguna`.`id_pengguna`)) left join `kontrak` on(`anggaran`.`id_anggaran` = `kontrak`.`id_anggaran`)) ;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur untuk view `view_anggaran_full`
+--
+DROP TABLE IF EXISTS `view_anggaran_full`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_anggaran_full`  AS SELECT `anggaran`.`id_anggaran` AS `id_anggaran`, `bidang`.`id_bidang` AS `id_bidang`, `bidang`.`nama_bidang` AS `nama_bidang`, `rekening_program`.`id_rekening_program` AS `id_rekening_program`, `rekening_program`.`kode_rekening_program` AS `kode_rekening_program`, `rekening_program`.`nama_rekening_program` AS `nama_rekening_program`, `rekening_kegiatan`.`id_rekening_kegiatan` AS `id_rekening_kegiatan`, `rekening_kegiatan`.`kode_rekening_kegiatan` AS `kode_rekening_kegiatan`, `rekening_kegiatan`.`nama_rekening_kegiatan` AS `nama_rekening_kegiatan`, `rekening_kegiatan_sub`.`id_rekening_kegiatan_sub` AS `id_rekening_kegiatan_sub`, `rekening_kegiatan_sub`.`kode_rekening_kegiatan_sub` AS `kode_rekening_kegiatan_sub`, `rekening_kegiatan_sub`.`nama_rekening_kegiatan_sub` AS `nama_rekening_kegiatan_sub`, `rekening_belanja`.`id_rekening_belanja` AS `id_rekening_belanja`, `rekening_belanja`.`kode_rekening_belanja` AS `kode_rekening_belanja`, `rekening_belanja`.`nama_rekening_belanja` AS `nama_rekening_belanja`, `rekening_belanja_sub`.`id_rekening_belanja_sub` AS `id_rekening_belanja_sub`, `rekening_belanja_sub`.`nama_rekening_belanja_sub` AS `nama_rekening_belanja_sub`, `rekening_belanja_sub_rincian`.`id_rekening_belanja_sub_rincian` AS `id_rekening_belanja_sub_rincian`, `rekening_belanja_sub_rincian`.`nama_rekening_belanja_sub_rincian` AS `nama_rekening_belanja_sub_rincian`, `anggaran`.`spesifikasi` AS `spesifikasi`, `anggaran`.`tahun` AS `tahun`, `anggaran`.`nominal_anggaran` AS `nominal_anggaran`, `pengguna`.`id_pengguna` AS `id_pengguna`, `pengguna`.`nip` AS `nip`, `pengguna`.`nama` AS `nama`, `pengguna`.`hak_akses` AS `hak_akses`, `pengguna`.`jabatan` AS `jabatan`, `anggaran`.`kontrak` AS `kontrak`, `kontrak`.`id_kontrak` AS `id_kontrak`, `kontrak`.`nilai_kontrak` AS `nilai_kontrak`, `kontrak`.`spk_nomor` AS `spk_nomor`, `kontrak`.`spk_tanggal` AS `spk_tanggal`, `kontrak`.`spmk_nomor` AS `spmk_nomor`, `kontrak`.`spmk_tanggal` AS `spmk_tanggal`, `kontrak`.`spmk_tanggal_akhir` AS `spmk_tanggal_akhir`, `kontrak`.`waktu_pengerjaan` AS `waktu_pengerjaan`, `kontrak`.`cv_nama` AS `cv_nama`, `kontrak`.`cv_alamat` AS `cv_alamat`, `kontrak`.`bast_nomor` AS `bast_nomor`, `realisasi`.`id_realisasi` AS `id_realisasi`, `realisasi`.`bulan_1` AS `bulan_1`, ifnull(`rr1`.`nominal_realisasi`,0) AS `nominal_bulan_1`, `rr1`.`rincian` AS `rincian_bulan_1`, `realisasi`.`bulan_2` AS `bulan_2`, ifnull(`rr2`.`nominal_realisasi`,0) AS `nominal_bulan_2`, `rr2`.`rincian` AS `rincian_bulan_2`, `realisasi`.`bulan_3` AS `bulan_3`, ifnull(`rr3`.`nominal_realisasi`,0) AS `nominal_bulan_3`, `rr3`.`rincian` AS `rincian_bulan_3`, `realisasi`.`bulan_4` AS `bulan_4`, ifnull(`rr4`.`nominal_realisasi`,0) AS `nominal_bulan_4`, `rr4`.`rincian` AS `rincian_bulan_4`, `realisasi`.`bulan_5` AS `bulan_5`, ifnull(`rr5`.`nominal_realisasi`,0) AS `nominal_bulan_5`, `rr5`.`rincian` AS `rincian_bulan_5`, `realisasi`.`bulan_6` AS `bulan_6`, ifnull(`rr6`.`nominal_realisasi`,0) AS `nominal_bulan_6`, `rr6`.`rincian` AS `rincian_bulan_6`, `realisasi`.`bulan_7` AS `bulan_7`, ifnull(`rr7`.`nominal_realisasi`,0) AS `nominal_bulan_7`, `rr7`.`rincian` AS `rincian_bulan_7`, `realisasi`.`bulan_8` AS `bulan_8`, ifnull(`rr8`.`nominal_realisasi`,0) AS `nominal_bulan_8`, `rr8`.`rincian` AS `rincian_bulan_8`, `realisasi`.`bulan_9` AS `bulan_9`, ifnull(`rr9`.`nominal_realisasi`,0) AS `nominal_bulan_9`, `rr9`.`rincian` AS `rincian_bulan_9`, `realisasi`.`bulan_10` AS `bulan_10`, ifnull(`rr10`.`nominal_realisasi`,0) AS `nominal_bulan_10`, `rr10`.`rincian` AS `rincian_bulan_10`, `realisasi`.`bulan_11` AS `bulan_11`, ifnull(`rr11`.`nominal_realisasi`,0) AS `nominal_bulan_11`, `rr11`.`rincian` AS `rincian_bulan_11`, `realisasi`.`bulan_12` AS `bulan_12`, ifnull(`rr12`.`nominal_realisasi`,0) AS `nominal_bulan_12`, `rr12`.`rincian` AS `rincian_bulan_12`, sum(ifnull(`rr1`.`nominal_realisasi`,0) + ifnull(`rr2`.`nominal_realisasi`,0) + ifnull(`rr3`.`nominal_realisasi`,0) + ifnull(`rr4`.`nominal_realisasi`,0) + ifnull(`rr5`.`nominal_realisasi`,0) + ifnull(`rr6`.`nominal_realisasi`,0) + ifnull(`rr7`.`nominal_realisasi`,0) + ifnull(`rr8`.`nominal_realisasi`,0) + ifnull(`rr9`.`nominal_realisasi`,0) + ifnull(`rr10`.`nominal_realisasi`,0) + ifnull(`rr11`.`nominal_realisasi`,0) + ifnull(`rr12`.`nominal_realisasi`,0)) AS `total_realisasi`, sum(`anggaran`.`nominal_anggaran` - (ifnull(`rr1`.`nominal_realisasi`,0) + ifnull(`rr2`.`nominal_realisasi`,0) + ifnull(`rr3`.`nominal_realisasi`,0) + ifnull(`rr4`.`nominal_realisasi`,0) + ifnull(`rr5`.`nominal_realisasi`,0) + ifnull(`rr6`.`nominal_realisasi`,0) + ifnull(`rr7`.`nominal_realisasi`,0) + ifnull(`rr8`.`nominal_realisasi`,0) + ifnull(`rr9`.`nominal_realisasi`,0) + ifnull(`rr10`.`nominal_realisasi`,0) + ifnull(`rr11`.`nominal_realisasi`,0) + ifnull(`rr12`.`nominal_realisasi`,0))) AS `sisa_anggaran` FROM ((((((((((((((((((((((`anggaran` left join `realisasi` on(`anggaran`.`id_anggaran` = `realisasi`.`id_anggaran`)) join `bidang` on(`anggaran`.`id_bidang` = `bidang`.`id_bidang`)) join `rekening_program` on(`anggaran`.`id_rekening_program` = `rekening_program`.`id_rekening_program`)) join `rekening_kegiatan` on(`anggaran`.`id_rekening_kegiatan` = `rekening_kegiatan`.`id_rekening_kegiatan`)) join `rekening_kegiatan_sub` on(`anggaran`.`id_rekening_kegiatan_sub` = `rekening_kegiatan_sub`.`id_rekening_kegiatan_sub`)) join `rekening_belanja` on(`anggaran`.`id_rekening_belanja` = `rekening_belanja`.`id_rekening_belanja`)) join `rekening_belanja_sub` on(`anggaran`.`id_rekening_belanja_sub` = `rekening_belanja_sub`.`id_rekening_belanja_sub`)) join `rekening_belanja_sub_rincian` on(`anggaran`.`id_rekening_belanja_sub_rincian` = `rekening_belanja_sub_rincian`.`id_rekening_belanja_sub_rincian`)) join `pengguna` on(`anggaran`.`id_pengguna` = `pengguna`.`id_pengguna`)) left join `kontrak` on(`anggaran`.`id_anggaran` = `kontrak`.`id_anggaran`)) left join `realisasi_rincian` `rr1` on(`realisasi`.`bulan_1` = `rr1`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr2` on(`realisasi`.`bulan_2` = `rr2`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr3` on(`realisasi`.`bulan_3` = `rr3`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr4` on(`realisasi`.`bulan_4` = `rr4`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr5` on(`realisasi`.`bulan_5` = `rr5`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr6` on(`realisasi`.`bulan_6` = `rr6`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr7` on(`realisasi`.`bulan_7` = `rr7`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr8` on(`realisasi`.`bulan_8` = `rr8`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr9` on(`realisasi`.`bulan_9` = `rr9`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr10` on(`realisasi`.`bulan_10` = `rr10`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr11` on(`realisasi`.`bulan_11` = `rr11`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr12` on(`realisasi`.`bulan_12` = `rr12`.`id_realisasi_rincian`)) GROUP BY `realisasi`.`id_anggaran` ORDER BY `bidang`.`nama_bidang` ASC, `rekening_program`.`kode_rekening_program` ASC, `rekening_kegiatan`.`kode_rekening_kegiatan` ASC, `rekening_kegiatan_sub`.`kode_rekening_kegiatan_sub` ASC, `rekening_belanja`.`kode_rekening_belanja` ASC, `rekening_belanja_sub`.`nama_rekening_belanja_sub` ASC, `rekening_belanja_sub_rincian`.`nama_rekening_belanja_sub_rincian` ASC ;
 
 -- --------------------------------------------------------
 
@@ -3070,7 +3466,7 @@ ALTER TABLE `target`
 -- AUTO_INCREMENT untuk tabel `anggaran`
 --
 ALTER TABLE `anggaran`
-  MODIFY `id_anggaran` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=101;
+  MODIFY `id_anggaran` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=121;
 
 --
 -- AUTO_INCREMENT untuk tabel `bidang`
@@ -3082,7 +3478,7 @@ ALTER TABLE `bidang`
 -- AUTO_INCREMENT untuk tabel `kontrak`
 --
 ALTER TABLE `kontrak`
-  MODIFY `id_kontrak` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=101;
+  MODIFY `id_kontrak` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=121;
 
 --
 -- AUTO_INCREMENT untuk tabel `log`
@@ -3100,13 +3496,13 @@ ALTER TABLE `pengguna`
 -- AUTO_INCREMENT untuk tabel `realisasi`
 --
 ALTER TABLE `realisasi`
-  MODIFY `id_realisasi` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=101;
+  MODIFY `id_realisasi` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=121;
 
 --
 -- AUTO_INCREMENT untuk tabel `realisasi_rincian`
 --
 ALTER TABLE `realisasi_rincian`
-  MODIFY `id_realisasi_rincian` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1201;
+  MODIFY `id_realisasi_rincian` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1441;
 
 --
 -- AUTO_INCREMENT untuk tabel `rekening_belanja`

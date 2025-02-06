@@ -15,6 +15,10 @@ class Laporan extends CI_Controller
         $data['title'] = 'Laporan';
 
         $data['list_data_laporan_seluruhnnya'] = $this->laporan_model->get_data_laporan_seluruhnnya()->result();
+        $data['list_data_rekap_realisasi_total_per_bulan'] = $this->laporan_model->get_data_rekap_realisasi_total_per_bulan()->result();
+        $data['list_data_rekap_realisasi_total'] = $this->laporan_model->get_data_rekap_realisasi_total()->result();
+        $data['list_data_rekap_realisasi_presentase'] = $this->laporan_model->get_data_rekap_realisasi_persentase()->result();
+        $data['list_data_rekap_realisasi_presentase_total'] = $this->laporan_model->get_data_rekap_realisasi_persentase_total()->result();
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);

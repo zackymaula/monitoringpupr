@@ -15,14 +15,269 @@
 </div> -->
 
 <div class="row">
-    <div class="col">
+    <div class="col-md-12">
         <section class="card card-primary">
             <header class="card-header">
-                <h2 class="card-title"><?= $title ?></h2>
+                <h2 class="card-title">REKAP <?= date("Y") ?></h2>
             </header>
             <div class="card-body">
 
-                <a target="_blank" href="<?= base_url('laporan/export_excel') ?>">EXPORT KE EXCEL</a>
+                <!-- Morris: Bar -->
+                <div class="chart chart-md" id="morrisBarRekap"></div>
+                <script type="text/javascript">
+                    var morrisBarDataRekap = [{
+                        y: 'Januari',
+                        a: 10,
+                        b: 30,
+                        c: 10
+                    }, {
+                        y: 'Februari',
+                        a: 100,
+                        b: 25,
+                        c: 100
+                    }, {
+                        y: 'Maret',
+                        a: 60,
+                        b: 25,
+                        c: 60
+                    }, {
+                        y: 'April',
+                        a: 75,
+                        b: 35,
+                        c: 75
+                    }, {
+                        y: 'Mei',
+                        a: 90,
+                        b: 20,
+                        c: 90
+                    }, {
+                        y: 'Juni',
+                        a: 75,
+                        b: 15,
+                        c: 75
+                    }, {
+                        y: 'Juli',
+                        a: 50,
+                        b: 10,
+                        c: 50
+                    }, {
+                        y: 'Agustus',
+                        a: 75,
+                        b: 25,
+                        c: 75
+                    }, {
+                        y: 'September',
+                        a: 30,
+                        b: 10,
+                        c: 30
+                    }, {
+                        y: 'Oktober',
+                        a: 75,
+                        b: 5,
+                        c: 75
+                    }, {
+                        y: 'November',
+                        a: 60,
+                        b: 8,
+                        c: 60
+                    }, {
+                        y: 'Desember',
+                        a: 75,
+                        b: 5,
+                        c: 75
+                    }];
+
+                    // See: js/examples/examples.charts.js for more settings.
+                </script>
+
+            </div>
+        </section>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <section class="card card-primary">
+            <header class="card-header">
+                <h2 class="card-title">REKAP <?= date("Y") ?></h2>
+            </header>
+            <div class="card-body">
+                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0">
+
+                    <thead>
+                        <tr style="text-align: center;">
+                            <th rowspan="2" style="background:#9acdfc;">BIDANG</th>
+                            <th rowspan="2" style="background:#9acdfc;">ANGGARAN</th>
+                            <th colspan="12" style="background:#9acdfc;">REALISASI</th>
+                            <th rowspan="2" style="background:#9acdfc;">TOTAL REALISASI</th>
+                            <th rowspan="2" style="background:#9acdfc;">SISA ANGGARAN</th>
+                        </tr>
+                        <tr style="text-align: center;">
+                            <th style="background:#9acdfc;">JANUARI</th>
+                            <th style="background:#9acdfc;">FEBRUARI</th>
+                            <th style="background:#9acdfc;">MARET</th>
+                            <th style="background:#9acdfc;">APRIL</th>
+                            <th style="background:#9acdfc;">MEI</th>
+                            <th style="background:#9acdfc;">JUNI</th>
+                            <th style="background:#9acdfc;">JULI</th>
+                            <th style="background:#9acdfc;">AGUSTUS</th>
+                            <th style="background:#9acdfc;">SEPTEMBER</th>
+                            <th style="background:#9acdfc;">OKTOBER</th>
+                            <th style="background:#9acdfc;">NOVEMBER</th>
+                            <th style="background:#9acdfc;">DESEMBER</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <?php foreach ($list_data_rekap_realisasi_total_per_bulan as $key_data_rekap_realisasi_total_per_bulan) : ?>
+                            <tr>
+                                <td><?= $key_data_rekap_realisasi_total_per_bulan->rekap ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->nominal_anggaran, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->januari, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->februari, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->maret, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->april, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->mei, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->juni, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->juli, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->agustus, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->september, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->oktober, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->november, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->desember, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->total_realisasi, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_total_per_bulan->sisa_anggaran, 0, ",", ".") . ",-" ?></td>
+                            </tr>
+                        <?php endforeach ?>
+                        <?php foreach ($list_data_rekap_realisasi_total as $key_data_rekap_realisasi_total) : ?>
+                            <tr style="font-weight: bold;">
+                                <td style="text-align: center; background:#fcfc9a;">JUMLAH</td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->nominal_anggaran, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->januari, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->februari, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->maret, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->april, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->mei, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->juni, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->juli, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->agustus, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->september, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->oktober, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->november, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->desember, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->total_realisasi, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_total->sisa_anggaran, 0, ",", ".") . ",-" ?></td>
+                            </tr>
+                        <?php endforeach ?>
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+<div class="row">
+    <div class="col-md-6">
+        <section class="card card-primary">
+            <header class="card-header">
+                <h2 class="card-title">REKAP <?= date("Y") ?></h2>
+            </header>
+            <div class="card-body">
+
+                <!-- Morris: Bar -->
+                <div class="chart chart-md" id="morrisBarRangkuman"></div>
+                <script type="text/javascript">
+                    var morrisBarDataRangkuman = [{
+                        y: 'Sekretariat',
+                        a: 10
+                    }, {
+                        y: 'Tata Ruang',
+                        a: 100
+                    }, {
+                        y: 'Cipta Karya',
+                        a: 60
+                    }, {
+                        y: 'Bina Marga',
+                        a: 75
+                    }, {
+                        y: 'Sumber Daya Air',
+                        a: 90
+                    }];
+
+                    // See: js/examples/examples.charts.js for more settings.
+                </script>
+
+            </div>
+        </section>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <section class="card card-primary">
+            <header class="card-header">
+                <h2 class="card-title">RANGKUMAN <?= date("Y") ?></h2>
+            </header>
+            <div class="card-body">
+                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0">
+
+                    <thead>
+                        <tr style="text-align: center;">
+                            <th style="background:#9acdfc;">BIDANG</th>
+                            <th style="background:#9acdfc;">ANGGARAN</th>
+                            <th style="background:#9acdfc;">REALISASI</th>
+                            <th style="background:#9acdfc;">SISA ANGGARAN</th>
+                            <th style="background:#9acdfc;">PERSENTASE REALISASI</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <?php foreach ($list_data_rekap_realisasi_presentase as $key_data_rekap_realisasi_presentase) : ?>
+                            <tr>
+                                <td><?= $key_data_rekap_realisasi_presentase->rangkuman ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_presentase->total_anggaran, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_presentase->total_realisasi, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_presentase->total_sisa_anggaran, 0, ",", ".") . ",-" ?></td>
+                                <td><?= number_format($key_data_rekap_realisasi_presentase->persentase_realisasi_anggaran, 2, ",", "") . "%"  ?></td>
+                            </tr>
+                        <?php endforeach ?>
+                        <?php foreach ($list_data_rekap_realisasi_presentase_total as $key_data_rekap_realisasi_presentase_total) : ?>
+                            <tr style="font-weight: bold;">
+                                <td style="text-align: center; background:#fcfc9a; font-weight: bold;">JUMLAH</td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_presentase_total->total_anggaran, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_presentase_total->total_realisasi, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_presentase_total->total_sisa_anggaran, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= number_format($key_data_rekap_realisasi_presentase_total->persentase_realisasi_anggaran, 2, ",", "") . "%"  ?></td>
+                            </tr>
+                        <?php endforeach ?>
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+
+<div class="row">
+    <div class="col">
+        <section class="card card-primary">
+            <header class="card-header">
+                <h2 class="card-title">REKAP SEMUA DATA</h2>
+            </header>
+            <div class="card-body">
+
+                <!-- <a target="_blank" href="<?= base_url('laporan/export_excel') ?>">EXPORT KE EXCEL</a> -->
 
                 <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-tabletools">
 
@@ -122,6 +377,7 @@
 
                             </tr>
                         <?php endforeach ?>
+
                     </tbody>
                 </table>
             </div>
