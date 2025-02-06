@@ -193,22 +193,23 @@
                 <!-- Morris: Bar -->
                 <div class="chart chart-md" id="morrisBarRangkuman"></div>
                 <script type="text/javascript">
-                    var morrisBarDataRangkuman = [{
-                        y: 'Sekretariat',
-                        a: 10
-                    }, {
-                        y: 'Tata Ruang',
-                        a: 100
-                    }, {
-                        y: 'Cipta Karya',
-                        a: 60
-                    }, {
-                        y: 'Bina Marga',
-                        a: 75
-                    }, {
-                        y: 'Sumber Daya Air',
-                        a: 90
-                    }];
+                    var morrisBarDataRangkuman = <?= $statistik_data_rekap_realisasi_persentase ?>;
+                    // [{
+                    //     y: 'Sekretariat',
+                    //     a: 10
+                    // }, {
+                    //     y: 'Tata Ruang',
+                    //     a: 100
+                    // }, {
+                    //     y: 'Cipta Karya',
+                    //     a: 60
+                    // }, {
+                    //     y: 'Bina Marga',
+                    //     a: 75
+                    // }, {
+                    //     y: 'Sumber Daya Air',
+                    //     a: 90
+                    // }];
 
                     // See: js/examples/examples.charts.js for more settings.
                 </script>
@@ -238,22 +239,22 @@
                     </thead>
 
                     <tbody>
-                        <?php foreach ($list_data_rekap_realisasi_presentase as $key_data_rekap_realisasi_presentase) : ?>
+                        <?php foreach ($list_data_rekap_realisasi_persentase as $key_data_rekap_realisasi_persentase) : ?>
                             <tr>
-                                <td><?= $key_data_rekap_realisasi_presentase->nama_bidang ?></td>
-                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_presentase->total_anggaran, 0, ",", ".") . ",-" ?></td>
-                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_presentase->total_realisasi, 0, ",", ".") . ",-" ?></td>
-                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_presentase->total_sisa_anggaran, 0, ",", ".") . ",-" ?></td>
-                                <td><?= number_format($key_data_rekap_realisasi_presentase->persentase_realisasi_anggaran, 2, ",", "") . "%"  ?></td>
+                                <td><?= $key_data_rekap_realisasi_persentase->nama_bidang ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_persentase->total_anggaran, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_persentase->total_realisasi, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_persentase->total_sisa_anggaran, 0, ",", ".") . ",-" ?></td>
+                                <td><?= number_format($key_data_rekap_realisasi_persentase->persentase_realisasi_anggaran, 2, ",", "") . "%"  ?></td>
                             </tr>
                         <?php endforeach ?>
-                        <?php foreach ($list_data_rekap_realisasi_presentase_total as $key_data_rekap_realisasi_presentase_total) : ?>
+                        <?php foreach ($list_data_rekap_realisasi_persentase_total as $key_data_rekap_realisasi_persentase_total) : ?>
                             <tr style="font-weight: bold;">
                                 <td style="text-align: center; background:#fcfc9a; font-weight: bold;">JUMLAH</td>
-                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_presentase_total->total_anggaran, 0, ",", ".") . ",-" ?></td>
-                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_presentase_total->total_realisasi, 0, ",", ".") . ",-" ?></td>
-                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_presentase_total->total_sisa_anggaran, 0, ",", ".") . ",-" ?></td>
-                                <td style="background:#fcfc9a;"><?= number_format($key_data_rekap_realisasi_presentase_total->persentase_realisasi_anggaran, 2, ",", "") . "%"  ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_persentase_total->total_anggaran, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_persentase_total->total_realisasi, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_persentase_total->total_sisa_anggaran, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= number_format($key_data_rekap_realisasi_persentase_total->persentase_realisasi_anggaran, 2, ",", "") . "%"  ?></td>
                             </tr>
                         <?php endforeach ?>
 

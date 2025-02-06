@@ -17,10 +17,11 @@ class Laporan extends CI_Controller
         $data['list_data_laporan_seluruhnnya'] = $this->laporan_model->get_data_laporan_seluruhnnya()->result();
         $data['list_data_rekap_realisasi_total_per_bulan'] = $this->laporan_model->get_data_rekap_realisasi_total_per_bulan()->result();
         $data['list_data_rekap_realisasi_total_seluruhnya'] = $this->laporan_model->get_data_rekap_realisasi_total_seluruhnya()->result();
-        $data['list_data_rekap_realisasi_presentase'] = $this->laporan_model->get_data_rekap_realisasi_persentase()->result();
-        $data['list_data_rekap_realisasi_presentase_total'] = $this->laporan_model->get_data_rekap_realisasi_persentase_total()->result();
+        $data['list_data_rekap_realisasi_persentase'] = $this->laporan_model->get_data_rekap_realisasi_persentase()->result();
+        $data['list_data_rekap_realisasi_persentase_total'] = $this->laporan_model->get_data_rekap_realisasi_persentase_total()->result();
 
         $data['statistik_data_rekap_realisasi_total_per_bulan'] =  $this->statistik_rekap_realisasi_total_per_bulan();
+        $data['statistik_data_rekap_realisasi_persentase'] =  $this->statistik_rekap_realisasi_persentase();
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
@@ -71,22 +72,25 @@ class Laporan extends CI_Controller
     //     return json_encode($data, JSON_PRETTY_PRINT);
     // }
 
-    function statistik_rekap_realisasi_presentase()
+    function statistik_rekap_realisasi_persentase()
     {
-        // $data_db =  $this->laporan_model->get_data_statistik_rekap_realisasi_persentase()->result();
+        $data_db =  $this->laporan_model->get_data_rekap_realisasi_persentase()->result();
 
         $array_statistik_rekap_realisasi_persentase = [];
 
-        // foreach ($data_db as $key) :
-            $array_statistik_rekap_realisasi_persentase = [
-                ['y' => 'Sekretariat', 'x' => 1000],
-                ['y' => 'Tata Ruang', 'x' => 2000],
-                ['y' => 'Cipta Karya', 'x' => 1500],
-                ['y' => 'Bina Marga', 'x' => 3000],
-                ['y' => 'Sumber Daya Air', 'x' => 4000],
-            ];
-        // endforeach;
+        foreach ($data_db as $key) :
+            $array_statistik_rekap_realisasi_persentase[] = [
+                'y' => $key->nama_bidang, 
+                'x' => (double)number_format($key->persentase_realisasi_anggaran, 2, ".", "")
 
-        echo json_encode($array_statistik_rekap_realisasi_persentase, JSON_PRETTY_PRINT);
+                // ['y' => 'Sekretariat', 'x' => 1000],
+                // ['y' => 'Tata Ruang', 'x' => 2000],
+                // ['y' => 'Cipta Karya', 'x' => 1500],
+                // ['y' => 'Bina Marga', 'x' => 3000],
+                // ['y' => 'Sumber Daya Air', 'x' => 4000],
+            ];
+        endforeach;
+
+        return json_encode($array_statistik_rekap_realisasi_persentase, JSON_PRETTY_PRINT);
     }
 }

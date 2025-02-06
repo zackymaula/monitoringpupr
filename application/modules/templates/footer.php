@@ -127,7 +127,7 @@
 					element: 'morrisBarRangkuman',
 					data: morrisBarDataRangkuman,
 					xkey: 'y',
-					ykeys: ['a'],
+					ykeys: ['x'],
 					labels: ['Persentase'],
 					hideHover: true,
 					barColors: ['#fc8549']
