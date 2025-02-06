@@ -109,10 +109,10 @@
 					element: 'morrisBarRekap',
 					data: morrisBarDataRekap,
 					xkey: 'y',
-					ykeys: ['a', 'b', 'c'],
-					labels: ['Sekretariat', 'Cipta Karya', 'Bina Marga'],
+					ykeys: ['a', 'b', 'c', 'd', 'e'],
+					labels: ['Sekretariat', 'Tata Ruang', 'Bina Marga', 'Cipta Karya', 'Sumber Daya Air'],
 					hideHover: true,
-					barColors: ['#0088cc', '#2baab1', '#fc8549']
+					barColors: ['#0088cc', '#fc8549', '#5ecacc', '#ff5c5c', '#5fdb53']
 				});
 			}
 		</script>
@@ -130,7 +130,7 @@
 					ykeys: ['a'],
 					labels: ['Persentase'],
 					hideHover: true,
-					barColors: ['#2baab1']
+					barColors: ['#fc8549']
 				});
 			}
 		</script>

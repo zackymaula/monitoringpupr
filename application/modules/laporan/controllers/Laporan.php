@@ -16,9 +16,11 @@ class Laporan extends CI_Controller
 
         $data['list_data_laporan_seluruhnnya'] = $this->laporan_model->get_data_laporan_seluruhnnya()->result();
         $data['list_data_rekap_realisasi_total_per_bulan'] = $this->laporan_model->get_data_rekap_realisasi_total_per_bulan()->result();
-        $data['list_data_rekap_realisasi_total'] = $this->laporan_model->get_data_rekap_realisasi_total()->result();
+        $data['list_data_rekap_realisasi_total_seluruhnya'] = $this->laporan_model->get_data_rekap_realisasi_total_seluruhnya()->result();
         $data['list_data_rekap_realisasi_presentase'] = $this->laporan_model->get_data_rekap_realisasi_persentase()->result();
         $data['list_data_rekap_realisasi_presentase_total'] = $this->laporan_model->get_data_rekap_realisasi_persentase_total()->result();
+
+        $data['statistik_data_rekap_realisasi_total_per_bulan'] =  $this->statistik_rekap_realisasi_total_per_bulan();
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
@@ -35,21 +37,23 @@ class Laporan extends CI_Controller
 
         foreach ($data_db as $key) :
             $array_statistik_rekap_realisasi_total_per_bulan[] = [
-                $key->rekap,
-                (int)$key->januari,
-                (int)$key->februari,
-                (int)$key->maret,
-                (int)$key->april
+                'y' => $key->bulan, 
+                'a' => (int)$key->total_realisasi_sekretariat, 
+                'b' => (int)$key->total_realisasi_tata_ruang, 
+                'c' => (int)$key->total_realisasi_bina_marga, 
+                'd' => (int)$key->total_realisasi_cipta_karya, 
+                'e' => (int)$key->total_realisasi_sumber_daya_air
             ];
         endforeach;
 
-        echo json_encode($array_statistik_rekap_realisasi_total_per_bulan, JSON_PRETTY_PRINT);
+        return json_encode($array_statistik_rekap_realisasi_total_per_bulan, JSON_PRETTY_PRINT);
     }
 
-    // public function getData()
+    // TRICK FROM ChatGPT
+    // function statistik_rekap_realisasi_total_per_bulan()
     // {
     //     $data = [
-    //         ['y' => 'Januari', 'a' => 10, 'b' => 30, 'c' => 10],
+    //         ['y' => 'Januari2', 'a' => 200, 'b' => 30, 'c' => 10],
     //         ['y' => 'Februari', 'a' => 100, 'b' => 25, 'c' => 100],
     //         ['y' => 'Maret', 'a' => 60, 'b' => 25, 'c' => 60],
     //         ['y' => 'April', 'a' => 75, 'b' => 35, 'c' => 75],
@@ -63,6 +67,26 @@ class Laporan extends CI_Controller
     //         ['y' => 'Desember', 'a' => 75, 'b' => 5, 'c' => 75],
     //     ];
 
-    //     echo json_encode($data);
+    //     // echo json_encode($data, JSON_PRETTY_PRINT);
+    //     return json_encode($data, JSON_PRETTY_PRINT);
     // }
+
+    function statistik_rekap_realisasi_presentase()
+    {
+        // $data_db =  $this->laporan_model->get_data_statistik_rekap_realisasi_persentase()->result();
+
+        $array_statistik_rekap_realisasi_persentase = [];
+
+        // foreach ($data_db as $key) :
+            $array_statistik_rekap_realisasi_persentase = [
+                ['y' => 'Sekretariat', 'x' => 1000],
+                ['y' => 'Tata Ruang', 'x' => 2000],
+                ['y' => 'Cipta Karya', 'x' => 1500],
+                ['y' => 'Bina Marga', 'x' => 3000],
+                ['y' => 'Sumber Daya Air', 'x' => 4000],
+            ];
+        // endforeach;
+
+        echo json_encode($array_statistik_rekap_realisasi_persentase, JSON_PRETTY_PRINT);
+    }
 }
