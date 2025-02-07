@@ -70,6 +70,9 @@ if (!$this->session->userdata('user')) {
 	<!-- Head Libs -->
 	<script src="<?= base_url('assets/template') ?>/vendor/modernizr/modernizr.js"></script>
 
+	<!-- <link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/3.2.1/css/buttons.dataTables.css" /> -->
+
 </head>
 
 <body>

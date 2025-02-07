@@ -3,6 +3,16 @@
 
 		</section>
 
+		<!-- <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+		<script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script> -->
+		<!-- <script src="https://cdn.datatables.net/buttons/3.2.1/js/dataTables.buttons.js"></script>
+		<script src="https://cdn.datatables.net/buttons/3.2.1/js/buttons.dataTables.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+		<script src="https://cdn.datatables.net/buttons/3.2.1/js/buttons.html5.min.js"></script>
+		<script src="https://cdn.datatables.net/buttons/3.2.1/js/buttons.print.min.js"></script> -->
+
 
 		<!-- Vendor -->
 		<script src="<?= base_url('assets/template') ?>/vendor/jquery/jquery.js"></script>
@@ -100,16 +110,6 @@
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.notifications.js"></script>
 
 
-		<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
-		<script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
-		<script src="https://cdn.datatables.net/buttons/3.2.1/js/dataTables.buttons.js"></script>
-		<script src="https://cdn.datatables.net/buttons/3.2.1/js/buttons.dataTables.js"></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
-		<script src="https://cdn.datatables.net/buttons/3.2.1/js/buttons.html5.min.js"></script>
-		<script src="https://cdn.datatables.net/buttons/3.2.1/js/buttons.print.min.js"></script>
-
 		<script>
 			// new DataTable('#example');
 
@@ -154,11 +154,12 @@
 
 					scrollX: true,
 
-					layout: {
-						topStart: {
-							buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
-						}
-					}
+					// layout: {
+					// 	topStart: {
+					// 		buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
+					// 	}
+					// }
+
 				});
 			});
 		</script>
@@ -198,6 +199,98 @@
 				});
 			}
 		</script>
+
+		<script>
+			(function() {
+				if ($('#flotBarsRekapPersentase').get(0)) {
+					var plot = $.plot('#flotBarsRekapPersentase', [flotBarsRekapPersentaseData], {
+						colors: ['#fc8549'],
+						series: {
+							bars: {
+								show: true,
+								barWidth: 0.8,
+								align: 'center'
+							}
+						},
+						xaxis: {
+							mode: 'categories',
+							tickLength: 0
+						},
+						grid: {
+							hoverable: true,
+							clickable: true,
+							borderColor: 'rgba(0,0,0,0.1)',
+							borderWidth: 1,
+							labelMargin: 15,
+							backgroundColor: 'transparent'
+						},
+						tooltip: true,
+						tooltipOpts: {
+							content: '%y',
+							shifts: {
+								x: -10,
+								y: 20
+							},
+							defaultTheme: false
+						}
+					});
+				}
+			})();
+		</script>
+
+
+		<!-- 
+		<script>
+			(function($) {
+
+				'use strict';
+
+				var datatableInit2 = function() {
+					var $table = $('#datatable-tabletools-test');
+
+					var table = $table.dataTable({
+						sDom: '<"text-right mb-md"T><"row"<"col-lg-6"l><"col-lg-6"f>><"table-responsive"t>p',
+						buttons: [{
+								extend: 'print',
+								text: 'Print'
+							},
+							{
+								extend: 'excel',
+								text: 'Excel'
+							},
+							{
+								extend: 'pdf',
+								text: 'PDF',
+								customize: function(doc) {
+									var colCount = new Array();
+									$('#datatable-tabletools-test').find('tbody tr:first-child td').each(function() {
+										if ($(this).attr('colspan')) {
+											for (var i = 1; i <= $(this).attr('colspan'); $i++) {
+												colCount.push('*');
+											}
+										} else {
+											colCount.push('*');
+										}
+									});
+									doc.content[1].table.widths = colCount;
+								}
+							}
+						]
+					});
+
+					$('<div />').addClass('dt-buttons mb-2 pb-1 text-end').prependTo('#datatable-tabletools_wrapper2');
+
+					$table.DataTable().buttons().container().prependTo('#datatable-tabletools_wrapper2 .dt-buttons');
+
+					$('#datatable-tabletools_wrapper2').find('.btn-secondary').removeClass('btn-secondary').addClass('btn-default');
+				};
+
+				$(function() {
+					datatableInit2();
+				});
+
+			}).apply(this, [jQuery]);
+		</script> -->
 
 		</body>
 

@@ -14,9 +14,6 @@
     </div>
 </div> -->
 
-<link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css" />
-<link rel="stylesheet" href="https://cdn.datatables.net/buttons/3.2.1/css/buttons.dataTables.css" />
-
 <div class="row">
     <div class="col-md-12">
         <section class="card card-primary">
@@ -194,9 +191,13 @@
             <div class="card-body">
 
                 <!-- Morris: Bar -->
-                <div class="chart chart-md" id="morrisBarRangkuman"></div>
+                <!-- <div class="chart chart-md" id="morrisBarRangkuman"></div> -->
+                <div class="chart chart-md" id="flotBarsRekapPersentase"></div>
                 <script type="text/javascript">
-                    var morrisBarDataRangkuman = <?= $statistik_data_rekap_realisasi_persentase ?>;
+                    var flotBarsRekapPersentaseData = <?= $statistik_data_rekap_realisasi_persentase ?>;
+
+                    // var morrisBarDataRangkuman = <?php // $statistik_data_rekap_realisasi_persentase 
+                                                    ?>;
                     // [{
                     //     y: 'Sekretariat',
                     //     a: 10
@@ -213,8 +214,6 @@
                     //     y: 'Sumber Daya Air',
                     //     a: 90
                     // }];
-
-                    // See: js/examples/examples.charts.js for more settings.
                 </script>
 
             </div>
@@ -275,8 +274,8 @@
 <hr>
 <hr>
 <hr>
-<!-- 
-<div class="row">
+
+<!-- <div class="row">
     <div class="col">
         <section class="card card-primary">
             <header class="card-header">
@@ -400,7 +399,8 @@
             <div class="card-body">
 
                 <!-- <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-tabletools"> -->
-                <table id="data_laporan_seluruhnya">
+                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="data_laporan_seluruhnya">
+                    <!-- <table id="data_laporan_seluruhnya"> -->
 
                     <thead>
                         <tr>
