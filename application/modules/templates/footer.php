@@ -99,6 +99,70 @@
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.dashboard.js"></script>
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.notifications.js"></script>
 
+
+		<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+		<script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
+		<script src="https://cdn.datatables.net/buttons/3.2.1/js/dataTables.buttons.js"></script>
+		<script src="https://cdn.datatables.net/buttons/3.2.1/js/buttons.dataTables.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+		<script src="https://cdn.datatables.net/buttons/3.2.1/js/buttons.html5.min.js"></script>
+		<script src="https://cdn.datatables.net/buttons/3.2.1/js/buttons.print.min.js"></script>
+
+		<script>
+			// new DataTable('#example');
+
+			$(document).ready(function() {
+
+				// CARA 1 - Datatables ServerSide
+				// $('#data_laporan_seluruhnya').DataTable({
+
+				//     'processing': true,
+				//     'serverSide': true,
+				//     'serverMethod': 'post',
+				//     "ajax": "<?php echo base_url('laporan/data_laporan_seluruhnya_Ajax') ?>",
+				//     "columns": [{
+				//         "data": "nama_bidang"
+				//     }, {
+				//         "data": "nip"
+				//     }, {
+				//         "data": "nama"
+				//     }, {
+				//         "data": "kode_rekening_program"
+				//     }]
+				// });
+
+				// CARA 2 - Datatables ServerSide
+				table = $('#data_laporan_seluruhnya').DataTable({
+					responsive: true,
+					"destroy": true,
+					"processing": true,
+					"serverSide": true,
+					"order": [],
+
+					"ajax": {
+						"url": "<?= base_url('laporan/data_laporan_seluruhnya_Ajax') ?>",
+						"type": "POST"
+					},
+
+					"columnDefs": [{
+						"targets": [0],
+						"orderable": false,
+						"width": 5
+					}],
+
+					scrollX: true,
+
+					layout: {
+						topStart: {
+							buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
+						}
+					}
+				});
+			});
+		</script>
+
 		<script>
 			/*
 			Morris: Bar

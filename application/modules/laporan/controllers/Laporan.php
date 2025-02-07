@@ -8,13 +8,14 @@ class Laporan extends CI_Controller
     {
         parent::__construct();
         $this->load->model('laporan_model');
+        $this->load->model('laporan_seluruh_data_model');
     }
 
     public function index()
     {
         $data['title'] = 'Laporan';
 
-        $data['list_data_laporan_seluruhnnya'] = $this->laporan_model->get_data_laporan_seluruhnnya()->result();
+        // $data['list_data_laporan_seluruhnnya'] = $this->laporan_model->get_data_laporan_seluruhnnya()->result();
         $data['list_data_rekap_realisasi_total_per_bulan'] = $this->laporan_model->get_data_rekap_realisasi_total_per_bulan()->result();
         $data['list_data_rekap_realisasi_total_seluruhnya'] = $this->laporan_model->get_data_rekap_realisasi_total_seluruhnya()->result();
         $data['list_data_rekap_realisasi_persentase'] = $this->laporan_model->get_data_rekap_realisasi_persentase()->result();
@@ -30,6 +31,102 @@ class Laporan extends CI_Controller
     }
 
 
+    function data_laporan_seluruhnya_Ajax()
+    {
+
+        // CARA 1 - Datatables ServerSide
+        // $param['draw'] = $this->input->get_post('draw', true);
+        // $start = $this->input->get_post('start', true);
+        // $length = $this->input->get_post('length', true);
+        // $search_value = $this->input->get_post('search', true)['value'] ?? ''; // Sesuaikan dengan datatables
+
+        // // Ambil data dari model
+        // $data = $this->laporan_seluruh_data_model->searchAndDisplay($search_value, $start, $length);
+        // $total_count = $this->laporan_seluruh_data_model->searchAndDisplay($search_value);
+
+        // // Format JSON response
+        // $json_data = array(
+        //     'draw' => intval($param['draw']),
+        //     'recordsTotal' => count($total_count),
+        //     'recordsFiltered' => count($total_count),
+        //     'data' => $data
+        // );
+
+        // echo json_encode($json_data);
+
+
+        // CARA 2 - Datatables ServerSide
+        if ($this->input->is_ajax_request() == true) {
+            //$this->load->model('Laporan_seluruh_data_model', 'view_anggaran_full');
+            $list = $this->laporan_seluruh_data_model->get_datatables();
+            $data = array();
+            $no = $_POST['start'];
+            foreach ($list as $field) {
+
+                $no++;
+                $row = array();
+
+                $row[] = $no;
+                $row[] = $field->nama_bidang;
+                $row[] = $field->nip;
+                $row[] = $field->nama;
+                $row[] = $field->kode_rekening_program;
+                $row[] = $field->nama_rekening_program;
+                $row[] = $field->kode_rekening_kegiatan;
+                $row[] = $field->nama_rekening_kegiatan;
+                $row[] = $field->kode_rekening_kegiatan_sub;
+                $row[] = $field->nama_rekening_kegiatan_sub;
+                $row[] = $field->kode_rekening_belanja;
+                $row[] = $field->nama_rekening_belanja;
+                $row[] = $field->nama_rekening_belanja_sub;
+                $row[] = $field->nama_rekening_belanja_sub_rincian;
+                $row[] = $field->spesifikasi;
+                $row[] = $field->tahun;
+                $row[] = $field->nominal_anggaran;
+                $row[] = $field->nominal_bulan_1;
+                $row[] = $field->nominal_bulan_2;
+                $row[] = $field->nominal_bulan_3;
+                $row[] = $field->nominal_bulan_4;
+                $row[] = $field->nominal_bulan_5;
+                $row[] = $field->nominal_bulan_6;
+                $row[] = $field->nominal_bulan_7;
+                $row[] = $field->nominal_bulan_8;
+                $row[] = $field->nominal_bulan_9;
+                $row[] = $field->nominal_bulan_10;
+                $row[] = $field->nominal_bulan_11;
+                $row[] = $field->nominal_bulan_12;
+                $row[] = $field->total_realisasi;
+                $row[] = $field->sisa_anggaran;
+                $row[] = $field->nilai_kontrak;
+                $row[] = $field->spk_nomor;
+                $row[] = $field->spk_tanggal;
+                $row[] = $field->spmk_nomor;
+                $row[] = $field->spmk_tanggal;
+                $row[] = $field->spmk_tanggal_akhir;
+                $row[] = $field->waktu_pengerjaan;
+                $row[] = $field->cv_nama;
+                $row[] = $field->cv_alamat;
+                $row[] = $field->bast_nomor;
+                $data[] = $row;
+            }
+
+
+
+
+            $output = array(
+                "draw" => $_POST['draw'],
+                "recordsTotal" => $this->laporan_seluruh_data_model->count_all(),
+                "recordsFiltered" => $this->laporan_seluruh_data_model->count_filtered(),
+                "data" => $data,
+            );
+            //output dalam format JSON
+            echo json_encode($output);
+        } else {
+            exit('Maaf data tidak bisa ditampilkan');
+        }
+    }
+
+
     function statistik_rekap_realisasi_total_per_bulan()
     {
         $data_db =  $this->laporan_model->get_data_statistik_rekap_realisasi_total_per_bulan()->result();
@@ -38,11 +135,11 @@ class Laporan extends CI_Controller
 
         foreach ($data_db as $key) :
             $array_statistik_rekap_realisasi_total_per_bulan[] = [
-                'y' => $key->bulan, 
-                'a' => (int)$key->total_realisasi_sekretariat, 
-                'b' => (int)$key->total_realisasi_tata_ruang, 
-                'c' => (int)$key->total_realisasi_bina_marga, 
-                'd' => (int)$key->total_realisasi_cipta_karya, 
+                'y' => $key->bulan,
+                'a' => (int)$key->total_realisasi_sekretariat,
+                'b' => (int)$key->total_realisasi_tata_ruang,
+                'c' => (int)$key->total_realisasi_bina_marga,
+                'd' => (int)$key->total_realisasi_cipta_karya,
                 'e' => (int)$key->total_realisasi_sumber_daya_air
             ];
         endforeach;
@@ -80,8 +177,8 @@ class Laporan extends CI_Controller
 
         foreach ($data_db as $key) :
             $array_statistik_rekap_realisasi_persentase[] = [
-                'y' => $key->nama_bidang, 
-                'x' => (double)number_format($key->persentase_realisasi_anggaran, 2, ".", "")
+                'y' => $key->nama_bidang,
+                'x' => (float)number_format($key->persentase_realisasi_anggaran, 2, ".", "")
 
                 // ['y' => 'Sekretariat', 'x' => 1000],
                 // ['y' => 'Tata Ruang', 'x' => 2000],

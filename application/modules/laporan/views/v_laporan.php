@@ -14,6 +14,9 @@
     </div>
 </div> -->
 
+<link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/3.2.1/css/buttons.dataTables.css" />
+
 <div class="row">
     <div class="col-md-12">
         <section class="card card-primary">
@@ -183,7 +186,7 @@
 <hr>
 <hr>
 <div class="row">
-    <div class="col-md-6">
+    <div class="col-md-4">
         <section class="card card-primary">
             <header class="card-header">
                 <h2 class="card-title">RANGKUMAN PERSENTASE REALISASI <?= date("Y") ?></h2>
@@ -217,10 +220,8 @@
             </div>
         </section>
     </div>
-</div>
 
-<div class="row">
-    <div class="col">
+    <div class="col-md-8">
         <section class="card card-primary">
             <header class="card-header">
                 <h2 class="card-title">RANGKUMAN PERSENTASE REALISASI <?= date("Y") ?></h2>
@@ -265,12 +266,16 @@
     </div>
 </div>
 
-<hr>
-<hr>
-<hr>
-<hr>
-<hr>
+<div class="row">
 
+</div>
+
+<hr>
+<hr>
+<hr>
+<hr>
+<hr>
+<!-- 
 <div class="row">
     <div class="col">
         <section class="card card-primary">
@@ -278,8 +283,6 @@
                 <h2 class="card-title">REKAP SEMUA DATA</h2>
             </header>
             <div class="card-body">
-
-                <!-- <a target="_blank" href="<?= base_url('laporan/export_excel') ?>">EXPORT KE EXCEL</a> -->
 
                 <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-tabletools">
 
@@ -381,6 +384,93 @@
                         <?php endforeach ?>
 
                     </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div> -->
+
+
+<div class="row">
+    <div class="col">
+        <section class="card card-primary">
+            <header class="card-header">
+                <h2 class="card-title">REKAP SEMUA DATA</h2>
+            </header>
+            <div class="card-body">
+
+                <!-- <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-tabletools"> -->
+                <table id="data_laporan_seluruhnya">
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>BIDANG</th>
+                            <th>NIP PPTK</th>
+                            <th>NAMA PPTK</th>
+                            <th>KODE REKENING PROGRAM</th>
+                            <th>NAMA PROGRAM</th>
+                            <th>KODE REKENING KEGIATAN</th>
+                            <th>NAMA KEGIATAN</th>
+                            <th>KODE REKENING SUB KEGIATAN</th>
+                            <th>NAMA SUB KEGIATAN</th>
+                            <th>KODE REKENING BELANJA</th>
+                            <th>NAMA BELANJA</th>
+                            <th>SUB BELANJA</th>
+                            <th>RINCIAN</th>
+                            <th>SPESIFIKASI</th>
+                            <th>TAHUN</th>
+                            <th>ANGGARAN</th>
+                            <th>JANUARI</th>
+                            <th>FEBRUARI</th>
+                            <th>MARET</th>
+                            <th>APRIL</th>
+                            <th>MEI</th>
+                            <th>JUNI</th>
+                            <th>JULI</th>
+                            <th>AGUSTUS</th>
+                            <th>SEPTEMBER</th>
+                            <th>OKTOBER</th>
+                            <th>NOVEMBER</th>
+                            <th>DESEMBER</th>
+                            <th>TOTAL REALISASI</th>
+                            <th>SISA ANGGARAN</th>
+                            <th>NILAI KONTRAK</th>
+                            <th>NOMOR SPK</th>
+                            <th>TANGGAL SPK</th>
+                            <th>NOMOR SPMK</th>
+                            <th>TANGGAL SPMK</th>
+                            <th>TANGGAL AKHIR SPMK</th>
+                            <th>WAKTU PENGERJAAN</th>
+                            <th>NAMA CV</th>
+                            <th>ALAMAT CV</th>
+                            <th>NOMOR BAST</th>
+                        </tr>
+                    </thead>
+
+                    <!-- <tbody>
+                        <?php
+                        // $no = 0;
+                        // foreach ($list_data_laporan_seluruhnnya as $key_data_laporan_seluruhnnya) :
+                        //     $no++;
+                        ?>
+                            <tr>
+                                <td><?php //echo $no
+                                    ?></td>
+                                <td><?php //echo $key_data_laporan_seluruhnnya->nama_bidang
+                                    ?></td>
+                                <td><?php // echo $key_data_laporan_seluruhnnya->nip
+                                    ?></td>
+                                <td><?php //echo $key_data_laporan_seluruhnnya->nama
+                                    ?></td>
+                                <td><?php //echo $key_data_laporan_seluruhnnya->kode_rekening_program
+                                    ?></td>
+
+                            </tr>
+                        <?php // endforeach
+                        ?>
+
+                    </tbody> -->
                 </table>
             </div>
         </section>
