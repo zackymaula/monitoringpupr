@@ -397,7 +397,7 @@
                 <h2 class="card-title">REKAP SEMUA DATA <?= date("Y") ?></h2>
             </header>
             <div class="card-body">
-                <a href="<?= base_url('laporan/ExportExcel') ?>" class="mt-3 mb-3 btn btn-success" id="default-success-downloadExportExcel">
+                <a href="<?= base_url('laporan/ExportExcel') ?>" class="btn btn-success">
                     <img src="<?= base_url('assets/img/icon-excel.png') ?>" alt="Excel Icon" width="20" height="20" class="me-2">
                     <!-- <i class="fas fa-file-excel"></i>  -->
                     Export ke Excel
