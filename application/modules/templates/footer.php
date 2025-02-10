@@ -242,6 +242,15 @@
 			})();
 		</script>
 
+		<script>
+			$('#default-success-downloadExportExcel').click(function() {
+				new PNotify({
+					title: 'Download',
+					text: 'SUKSES',
+					type: 'success'
+				});
+			});
+		</script>
 
 		<!-- 
 		<script>
