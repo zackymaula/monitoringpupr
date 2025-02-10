@@ -109,7 +109,7 @@ extract($user);
 							</li>
 						<?php } ?>
 
-						<?php if ($hak_akses == '1') { ?>
+						<?php if ($hak_akses == '1' or $hak_akses == '2') { ?>
 							<li>
 								<a class="nav-link" href="<?= base_url('laporan') ?>">
 									<i class="bx bx-collection" aria-hidden="true"></i>

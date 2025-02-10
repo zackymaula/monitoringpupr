@@ -1,10 +1,4 @@
-# Output LAPORAN
-    - Laporan bentuk excel seperti Data Kendari + Kontrak
-    - Seperti Data Rekap
-    - Seperti Data Rangkuman
 
-# GRAFIK
-    Grafik bentuk batang per bidang
 
 # MIKROTIK
     cari problem IP firewall
