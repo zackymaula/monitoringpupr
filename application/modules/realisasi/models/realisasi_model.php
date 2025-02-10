@@ -11,6 +11,7 @@ class Realisasi_model extends CI_Model
 
     public function get_list_kegiatan_sub()
     {
+        //load session dari login / tabel pengguna
         $user = $this->session->userdata('user');
         extract($user);
 
