@@ -397,7 +397,13 @@
                 <h2 class="card-title">REKAP SEMUA DATA</h2>
             </header>
             <div class="card-body">
+                <button class="btn btn-success" id="exportExcel">
+                    <img src="<?= base_url('assets/img/icon-excel.png') ?>" alt="Excel Icon" width="20" height="20" class="me-2">
+                    <!-- <i class="fas fa-file-excel"></i>  -->
+                    Export ke Excel
+                </button>
 
+                <hr>
                 <!-- <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-tabletools"> -->
                 <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="data_laporan_seluruhnya">
                     <!-- <table id="data_laporan_seluruhnya"> -->
