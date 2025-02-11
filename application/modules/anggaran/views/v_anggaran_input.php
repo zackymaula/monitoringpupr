@@ -1,3 +1,8 @@
+<?php
+$user = $this->session->userdata('user');
+extract($user);
+?>
+
 <div class="row">
 
     <div class="col-lg-12">
@@ -7,6 +12,10 @@
                     <h2 class="card-title">Tambah <?= $title ?></h2>
                 </header>
                 <div class="card-body">
+
+                    <?php if ($hak_akses == '3') { ?>
+                        <input type="text" name="input_pengguna" class="form-control" value="<?= $id_pengguna ?>" hidden>
+                    <?php } ?>
 
                     <div class="form-group row pb-3">
                         <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Tahun</b><span class="required">*</span></label>
@@ -34,17 +43,20 @@
                         </div>
                     </div>
 
-                    <div class="form-group row pb-3">
-                        <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih PPTK</b> <span class="required">*</span></label>
-                        <div class="col-lg-10">
-                            <select id="pilih_pengguna" name="input_pengguna" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
-                                <option value="">-- pilih pptk --</option>
-                                <?php foreach ($pengguna as $key_pengguna) : ?>
-                                    <option value="<?= $key_pengguna->id_pengguna ?>"><?= $key_pengguna->nip ?> - <?= $key_pengguna->nama ?></option>
-                                <?php endforeach ?>
-                            </select>
+
+                    <?php if ($hak_akses == '1') { ?>
+                        <div class="form-group row pb-3">
+                            <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih PPTK</b> <span class="required">*</span></label>
+                            <div class="col-lg-10">
+                                <select id="pilih_pengguna" name="input_pengguna" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
+                                    <option value="">-- pilih pptk --</option>
+                                    <?php foreach ($pengguna as $key_pengguna) : ?>
+                                        <option value="<?= $key_pengguna->id_pengguna ?>"><?= $key_pengguna->nip ?> - <?= $key_pengguna->nama ?></option>
+                                    <?php endforeach ?>
+                                </select>
+                            </div>
                         </div>
-                    </div>
+                    <?php } ?>
 
                     <div class="form-group row pb-3">
                         <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Rekening Program</b> <span class="required">*</span></label>
@@ -131,4 +143,64 @@
         </form>
     </div>
 
+</div>
+
+<div class="row">
+    <div class="col">
+        <section class="card card-primary">
+            <header class="card-header">
+                <h2 class="card-title"><?= $title ?></h2>
+            </header>
+            <div class="card-body">
+
+                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-tabletools">
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>BIDANG</th>
+                            <th>PROGRAM</th>
+                            <th>KEGIATAN</th>
+                            <th>SUB KEGIATAN</th>
+                            <th>TAHUN</th>
+                            <th>Edit</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <?php
+                        $no = 0;
+                        foreach ($list_kegiatan_sub as $key_kegiatan_sub) :
+                            $no++; ?>
+                            <tr>
+                                <td><?= $no ?></td>
+                                <td><?= $key_kegiatan_sub->nama_bidang ?></td>
+                                <td>
+                                    <b><i><?= $key_kegiatan_sub->kode_rekening_program ?></i></b>
+                                    <br>
+                                    <?= $key_kegiatan_sub->nama_rekening_program ?>
+                                </td>
+                                <td>
+                                    <b><i><?= $key_kegiatan_sub->kode_rekening_kegiatan ?></i></b>
+                                    <br><?= $key_kegiatan_sub->nama_rekening_kegiatan ?>
+                                </td>
+                                <td>
+                                    <b><i><?= $key_kegiatan_sub->kode_rekening_kegiatan_sub ?></i></b>
+                                    <br><?= $key_kegiatan_sub->nama_rekening_kegiatan_sub ?>
+                                </td>
+                                <td><?= $key_kegiatan_sub->tahun ?></td>
+                                <td><a href="<?= base_url('anggaran/input/') .
+                                                    $key_kegiatan_sub->id_pengguna . '-' .
+                                                    $key_kegiatan_sub->id_bidang . '-' .
+                                                    $key_kegiatan_sub->id_rekening_program . '-' .
+                                                    $key_kegiatan_sub->id_rekening_kegiatan . '-' .
+                                                    $key_kegiatan_sub->id_rekening_kegiatan_sub . '-' .
+                                                    $key_kegiatan_sub->tahun ?>"><i class="fa-solid fa-gear"></i></a></td> <!-- | <a href="#"><i class="fa-solid fa-trash"></i></a> -->
+                            </tr>
+                        <?php endforeach ?>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
 </div>

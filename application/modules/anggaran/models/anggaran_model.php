@@ -14,6 +14,31 @@ class Anggaran_model extends CI_Model
         return $this->db->order_by($order_by_column)->get($table); //sama aja dengan SELECT * FROM table
     }
 
+    public function get_list_kegiatan_sub()
+    {
+        //load session dari login / tabel pengguna
+        $user = $this->session->userdata('user');
+        extract($user);
+
+        if ($hak_akses == '1') {
+            //VIEW ALL DATA
+            $this->db->select('*')
+                ->from('view_anggaran_detail')
+                ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, tahun')
+                ->order_by('tahun', 'DESC');
+            return $this->db->get();
+        } else {
+            //VIEW CUMA ID NYA PPTK
+            $this->db->select('*')
+                ->from('view_anggaran_detail')
+                ->where('id_pengguna', $id_pengguna)
+                ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, tahun')
+                ->order_by('tahun', 'DESC')
+                ->order_by('kode_rekening_kegiatan_sub', 'ASC');
+            return $this->db->get();
+        }
+    }
+
     public function get_data_pengguna_prioritas_3()
     {
         $this->db->select('*')

@@ -14,6 +14,7 @@ class Anggaran extends CI_Controller
     {
         $data['title'] = 'Anggaran';
 
+        $data['list_kegiatan_sub'] = $this->anggaran_model->get_list_kegiatan_sub()->result();
         $data['pengguna'] = $this->anggaran_model->get_data_pengguna_prioritas_3()->result();
         $data['bidang'] = $this->anggaran_model->get_data('bidang', 'id_bidang', 'asc')->result();
         $data['rekening_program'] = $this->anggaran_model->get_data('rekening_program', 'kode_rekening_program', 'asc')->result();
@@ -38,6 +39,12 @@ class Anggaran extends CI_Controller
         $id =  $id_pengguna . '-' .  $id_bidang . '-' . $id_rekening_program . '-' . $id_rekening_kegiatan . '-' . $id_rekening_kegiatan_sub . '-' . $tahun;
         redirect('anggaran/input/' . $id);
     }
+
+    // public function proses_sebelum_view_klik_edit_pada_list($id_pengguna, $id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)
+    // {
+    //     $id =  $id_pengguna . '-' .  $id_bidang . '-' . $id_rekening_program . '-' . $id_rekening_kegiatan . '-' . $id_rekening_kegiatan_sub . '-' . $tahun;
+    //     redirect('anggaran/input/' . $id);
+    // }
 
     public function input($id)
     {
