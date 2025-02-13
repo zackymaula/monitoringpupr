@@ -1,4 +1,4 @@
-<script>
+<!-- <script>
     // new DataTable('#example');
 
     $(document).ready(function() {
@@ -50,7 +50,7 @@
 
         });
     });
-</script>
+</script> -->
 
 
 <script>

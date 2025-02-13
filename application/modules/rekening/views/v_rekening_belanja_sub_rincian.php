@@ -54,7 +54,7 @@
                                 <td><?= $no ?></td>
                                 <td><?= $key_rekening_belanja_sub_rincian->nama_rekening_belanja_sub_rincian ?></td>
                                 <td>
-                                    <a href="#edit<?= $key_rekening_belanja_sub_rincian->id_rekening_belanja_sub_rincian ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-gear"></i></a>
+                                    <!-- <a href="#edit<?= $key_rekening_belanja_sub_rincian->id_rekening_belanja_sub_rincian ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-gear"></i></a> -->
                                     <!-- <a href="#delete<?= $key_rekening_belanja_sub_rincian->id_rekening_belanja_sub_rincian ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-trash"></i></a> -->
                                 </td>
                             </tr>

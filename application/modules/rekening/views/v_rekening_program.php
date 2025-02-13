@@ -62,7 +62,7 @@
                                 <td><?= $key_rekening_program->kode_rekening_program ?></td>
                                 <td><?= $key_rekening_program->nama_rekening_program ?></td>
                                 <td>
-                                    <a href="#edit<?= $key_rekening_program->id_rekening_program ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-gear"></i></a>
+                                    <!-- <a href="#edit<?= $key_rekening_program->id_rekening_program ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-gear"></i></a> -->
                                     <!-- <a href="#delete<?= $key_rekening_program->id_rekening_program ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-trash"></i></a> -->
                                 </td>
                             </tr>

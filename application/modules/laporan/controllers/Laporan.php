@@ -13,6 +13,9 @@ class Laporan extends CI_Controller
 
     public function index()
     {
+
+        $tahun_default = date("Y");
+
         $data['title'] = 'Laporan';
 
         // $data['list_data_laporan_seluruhnnya'] = $this->laporan_model->get_data_laporan_seluruhnnya()->result();
@@ -24,12 +27,39 @@ class Laporan extends CI_Controller
         $data['statistik_data_rekap_realisasi_total_per_bulan'] =  $this->statistik_rekap_realisasi_total_per_bulan();
         $data['statistik_data_rekap_realisasi_persentase'] =  $this->statistik_rekap_realisasi_persentase();
 
+        $data['anggaran_total'] = $this->laporan_model->get_total_anggaran($tahun_default)->result();
+        $data['bidang'] = $this->laporan_model->get_data('bidang')->result();
+        $data['anggaran_bidang'] = $this->laporan_model->get_anggaran_join_bidang($tahun_default)->result();
+        $data['rekening_program'] = $this->laporan_model->get_anggaran_join_rekening_program($tahun_default)->result();
+        $data['rekening_kegiatan'] = $this->laporan_model->get_anggaran_join_rekening_kegiatan($tahun_default)->result();
+        $data['rekening_kegiatan_sub'] = $this->laporan_model->get_anggaran_join_rekening_kegiatan_sub($tahun_default)->result();
+        $data['rekening_belanja'] = $this->laporan_model->get_anggaran_join_rekening_belanja($tahun_default)->result();
+        $data['rekening_belanja_sub'] = $this->laporan_model->get_anggaran_join_rekening_belanja_sub($tahun_default)->result();
+
         // $this->load->view('v_laporan_header', $data);
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
         $this->load->view('v_laporan');
         $this->load->view('../../templates/footer');
         $this->load->view('v_laporan_footer');
+    }
+
+
+    public function belanja_detail($id)
+    {
+        $data['title'] = 'Detail Anggaran';
+
+        list($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun) = explode('-', $id);
+
+        $data['total_anggaran_sub_kegiatan'] = $this->laporan_model->get_total_anggaran_sub_kegiatan($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+        $data['list_belanja'] = $this->laporan_model->get_list_belanja($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+        $data['list_belanja_sub'] = $this->laporan_model->get_list_belanja_sub($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+        $data['list_belanja_sub_rincian'] = $this->laporan_model->get_list_belanja_sub_rincian($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
+
+        $this->load->view('../../templates/header', $data);
+        $this->load->view('../../templates/sidebar', $data);
+        $this->load->view('v_belanja_detail');
+        $this->load->view('../../templates/footer');
     }
 
 

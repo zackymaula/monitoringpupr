@@ -1,16 +1,31 @@
-# ANGGARAn
-    setting filter input anggaran pada Bidang masing2
+# PROSES PENCARIAN
+    yang lebih detail lagi
+
+# PROGRESS PEMBANGUNAN
+    data dari Google Drive
+
+# TARGET
+    fokus ngisinya di per SUB KEGIATAN per BULAN
+    perbandingannya REALISASI
+    ngisinya nominal
 
 # MIKROTIK
     cari problem IP firewall
     ayoooooo
 
-# TARGET
-    fokus ngisinya di SUB KEGIATAN
-    perbandingannya REALISASI
 
 //=================================
 
 Jika error pada Mysql di MAC
 
 SET GLOBAL sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
+
+
+//=================================
+
+#BUAT NAS
+    cloud server
+    FreeNas/TrueNAS,
+        bisa beli server sendiri 
+        atau bisa beli langsung Synologi (hardware langsung ada softwarenya)
+    atau pakai CasaOS (fitur lebih flexible)

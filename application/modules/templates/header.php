@@ -94,6 +94,15 @@ if (!$this->session->userdata('user')) {
 			<!-- start: search & user box -->
 			<div class="header-right">
 
+				<?php if ($hak_akses == '1' or $hak_akses == '2') { ?>
+					<a href="<?= base_url('pencarian') ?>" class="search nav-form">
+						<div class="input-group">
+							<input type="text" class="form-control" name="q" id="q" placeholder="Pencarian...">
+							<button class="btn btn-default"><i class="bx bx-search"></i></button>
+						</div>
+					</a>
+				<?php } ?>
+
 				<span class="separator"></span>
 
 				<div id="userbox" class="userbox">

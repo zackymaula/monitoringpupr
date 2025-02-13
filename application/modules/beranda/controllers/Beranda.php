@@ -22,15 +22,14 @@ class Beranda extends CI_Controller
         if ($hak_akses == '1' or $hak_akses == '2') {
 
             $data['title'] = 'Dashboard';
-            $data['bidang'] = $this->beranda_model->get_data('bidang')->result();
             $data['anggaran_total'] = $this->beranda_model->get_total_anggaran($tahun_default)->result();
-            $data['anggaran_bidang'] = $this->beranda_model->get_anggaran_join_bidang($tahun_default)->result();
-            $data['rekening_program'] = $this->beranda_model->get_anggaran_join_rekening_program($tahun_default)->result();
-            $data['rekening_kegiatan'] = $this->beranda_model->get_anggaran_join_rekening_kegiatan($tahun_default)->result();
-            $data['rekening_kegiatan_sub'] = $this->beranda_model->get_anggaran_join_rekening_kegiatan_sub($tahun_default)->result();
-            $data['rekening_belanja'] = $this->beranda_model->get_anggaran_join_rekening_belanja($tahun_default)->result();
-            $data['rekening_belanja_sub'] = $this->beranda_model->get_anggaran_join_rekening_belanja_sub($tahun_default)->result();
-            // $data['rekening_belanja_sub_rincian'] = $this->beranda_model->get_anggaran_join_rekening_belanja_sub_rincian($tahun_default)->result();
+            // $data['bidang'] = $this->beranda_model->get_data('bidang')->result();
+            // $data['anggaran_bidang'] = $this->beranda_model->get_anggaran_join_bidang($tahun_default)->result();
+            // $data['rekening_program'] = $this->beranda_model->get_anggaran_join_rekening_program($tahun_default)->result();
+            // $data['rekening_kegiatan'] = $this->beranda_model->get_anggaran_join_rekening_kegiatan($tahun_default)->result();
+            // $data['rekening_kegiatan_sub'] = $this->beranda_model->get_anggaran_join_rekening_kegiatan_sub($tahun_default)->result();
+            // $data['rekening_belanja'] = $this->beranda_model->get_anggaran_join_rekening_belanja($tahun_default)->result();
+            // $data['rekening_belanja_sub'] = $this->beranda_model->get_anggaran_join_rekening_belanja_sub($tahun_default)->result();
 
             // $data['statistik_total_realisasi_per_bulan'] = $this->statistik_total_realisasi_per_bulan($tahun_default);
             // $data['list_sub_kegiatan'] = $this->beranda_model->get_list_sub_kegiatan($tahun_default)->result();
@@ -42,8 +41,15 @@ class Beranda extends CI_Controller
         } else {
 
             $data['title'] = 'Dashboard';
+
             // $data['anggaran_total'] = $this->beranda_model->get_total_anggaran($tahun_default)->result();
-            // $data['statistik_total_realisasi_per_bulan'] = $this->statistik_total_realisasi_per_bulan($tahun_default);
+            $data['bidang'] = $this->beranda_model->get_data('bidang')->result();
+            $data['anggaran_bidang'] = $this->beranda_model->get_anggaran_join_bidang($tahun_default)->result();
+            $data['rekening_program'] = $this->beranda_model->get_anggaran_join_rekening_program($tahun_default)->result();
+            $data['rekening_kegiatan'] = $this->beranda_model->get_anggaran_join_rekening_kegiatan($tahun_default)->result();
+            $data['rekening_kegiatan_sub'] = $this->beranda_model->get_anggaran_join_rekening_kegiatan_sub($tahun_default)->result();
+            $data['rekening_belanja'] = $this->beranda_model->get_anggaran_join_rekening_belanja($tahun_default)->result();
+            $data['rekening_belanja_sub'] = $this->beranda_model->get_anggaran_join_rekening_belanja_sub($tahun_default)->result();
 
             $this->load->view('../../templates/header', $data);
             $this->load->view('../../templates/sidebar', $data);
