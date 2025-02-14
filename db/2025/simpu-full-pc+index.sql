@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Waktu pembuatan: 13 Feb 2025 pada 05.24
+-- Waktu pembuatan: 14 Feb 2025 pada 07.19
 -- Versi server: 10.4.32-MariaDB
 -- Versi PHP: 8.0.30
 
@@ -3695,11 +3695,93 @@ INSERT INTO `kontrak` (`id_kontrak`, `id_anggaran`, `nilai_kontrak`, `spk_nomor`
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `log`
+-- Struktur dari tabel `kontruksi_dokumentasi`
 --
 
-CREATE TABLE `log` (
-  `id_log` int(10) NOT NULL,
+CREATE TABLE `kontruksi_dokumentasi` (
+  `id_kontruksi_dokumentasi` int(10) NOT NULL,
+  `id_kontruksi_progres` int(10) DEFAULT NULL,
+  `nama_file` varchar(100) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data untuk tabel `kontruksi_dokumentasi`
+--
+
+INSERT INTO `kontruksi_dokumentasi` (`id_kontruksi_dokumentasi`, `id_kontruksi_progres`, `nama_file`) VALUES
+(1, 1, 'image1.png'),
+(2, 1, 'image2.png'),
+(3, 2, 'image2.png'),
+(4, 2, 'image3.png');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `kontruksi_paket`
+--
+
+CREATE TABLE `kontruksi_paket` (
+  `id_kontruksi_paket` int(10) NOT NULL,
+  `id_bidang` int(10) DEFAULT NULL,
+  `nama_paket` text DEFAULT NULL,
+  `metode_pemilihan` varchar(30) DEFAULT NULL,
+  `cv_kontraktor` varchar(100) DEFAULT NULL,
+  `cv_pengawas` varchar(100) DEFAULT NULL,
+  `nilai_kontrak_kontruksi` char(20) DEFAULT NULL,
+  `jangka_waktu` int(10) DEFAULT NULL,
+  `tanggal_spmk_mulai` char(40) DEFAULT NULL,
+  `tanggal_spmk_selesai` char(40) DEFAULT NULL,
+  `jenis_kontruksi` char(30) DEFAULT NULL,
+  `tahun_kontruksi` int(10) DEFAULT NULL,
+  `status_progres` varchar(30) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data untuk tabel `kontruksi_paket`
+--
+
+INSERT INTO `kontruksi_paket` (`id_kontruksi_paket`, `id_bidang`, `nama_paket`, `metode_pemilihan`, `cv_kontraktor`, `cv_pengawas`, `nilai_kontrak_kontruksi`, `jangka_waktu`, `tanggal_spmk_mulai`, `tanggal_spmk_selesai`, `jenis_kontruksi`, `tahun_kontruksi`, `status_progres`) VALUES
+(1, 5, 'Pembangunan Parapet dan Dinding Penahan Kel. Tamanan', 'Tender', 'CV. SUMBER KARYA UTAMA ENGINEERING', 'CV. SIGRA ASANKA CONSULTANT', '659300000', 120, '08/08/2024', '05/12/2024', 'kontruksi', 2024, 'Belum Selesai'),
+(2, 5, 'Pembangunan Plengsengan Bawang - Betet', 'PL', 'CV. SHAFA', 'CV. DAWS ARCHITECTS', '198654000', 90, '29/07/2024', '26/10/2024', 'kontruksi', 2024, 'Belum Selesai'),
+(3, 5, 'Pembangunan Plengsengan Kali Kandang Kel. Ngletih', 'Tender', 'CV. KENCONO WUNGU', 'CV. ZONA CIPTA ENGINEERING', '319600000', 90, '02/08/2024', '29/11/2024', 'kontruksi', 2024, 'Selesai'),
+(4, 3, 'Rehabilitasi Pagar Makodim 0809 Kediri', 'PL', 'CV. GARGA SADARA', 'CV. ALFA RIZKY CONSULTANT', '189322300', 60, '23/07/2024', '20/09/2024', 'kontruksi', 2024, 'Belum Selesai'),
+(5, 3, 'Rehabilitasi Gedung Kantor Dinas Kearsipan dan Perpustakaan Kota Kediri', 'PL', 'CV. FALLAH CONSTRUCTION', 'CV.ZONA CIPTA ENGINEERING', '197283450', 90, '23/07/2024', '20/10/2024', 'kontruksi', 2024, 'Selesai');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `kontruksi_progres`
+--
+
+CREATE TABLE `kontruksi_progres` (
+  `id_kontruksi_progres` int(10) NOT NULL,
+  `id_kontruksi_paket` int(10) DEFAULT NULL,
+  `minggu_ke` int(10) DEFAULT NULL,
+  `periode_start` char(30) DEFAULT NULL,
+  `periode_stop` char(30) DEFAULT NULL,
+  `rencana_pekerjaan` char(10) DEFAULT NULL,
+  `realisasi_pekerjaan` char(10) DEFAULT NULL,
+  `kendala_dan_tindakan` text DEFAULT NULL,
+  `file_laporan` varchar(100) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data untuk tabel `kontruksi_progres`
+--
+
+INSERT INTO `kontruksi_progres` (`id_kontruksi_progres`, `id_kontruksi_paket`, `minggu_ke`, `periode_start`, `periode_stop`, `rencana_pekerjaan`, `realisasi_pekerjaan`, `kendala_dan_tindakan`, `file_laporan`) VALUES
+(1, 1, 1, '08/08/2024', '11/08/2024', '0.119', '0.00', 'Lokasi yang sulit. Perijinan mobilisasi dan pempatan material', 'contoh-file.pdf'),
+(2, 1, 2, '12/08/2024', '18/08/2024', '0.525', '2.567', NULL, 'contoh-file.pdf'),
+(3, 1, 3, '19/08/2024', '25/08/2024', '1.896', '5.519', NULL, 'contoh-file.pdf');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `logs`
+--
+
+CREATE TABLE `logs` (
+  `id_logs` int(10) NOT NULL,
   `detail` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -3715,24 +3797,25 @@ CREATE TABLE `pengguna` (
   `nama` varchar(100) DEFAULT NULL,
   `hak_akses` int(10) DEFAULT NULL,
   `passwd` char(50) DEFAULT NULL,
-  `jabatan` varchar(50) DEFAULT NULL
+  `jabatan` varchar(50) DEFAULT NULL,
+  `id_bidang` int(10) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data untuk tabel `pengguna`
 --
 
-INSERT INTO `pengguna` (`id_pengguna`, `nip`, `nama`, `hak_akses`, `passwd`, `jabatan`) VALUES
-(1, 'admin', 'Administrator', 1, '123456', 'Administrator'),
-(2, 'kadin', 'Kepada Dinas', 2, '123456', 'Kepala Dinas'),
-(3, '197807092001121002', 'IKHWAN HARAHAP, S.T., M.M.', 3, '123456', 'PPTK'),
-(4, '197710102003122007', 'Ir. MERI OKTAVIA SULAIMAN, S.T., M.M.', 3, '123456', 'PPTK'),
-(5, '197906162010011019', 'HERMAWAN AGUNG T, S.T.', 3, '123456', 'PPTK'),
-(6, '197708242010011009', 'TIMBUL JOKO UTOMO, S.T.', 3, '123456', 'PPTK'),
-(7, '197704212001121003', 'Ir. DEDIK SUWANDRIANTO, S.T., M.Si', 3, '123456', 'PPTK'),
-(8, '196811151990031012', 'SUNARTO, S.T.', 3, '123456', 'PPTK'),
-(9, '197106302001121003', 'LINGGA GUNAWAN, A.Md.', 3, '123456', 'PPTK'),
-(10, '197112271998031012', 'CHAIRIL ANWAR, S.T., M.Eng.', 3, '123456', 'PPTK');
+INSERT INTO `pengguna` (`id_pengguna`, `nip`, `nama`, `hak_akses`, `passwd`, `jabatan`, `id_bidang`) VALUES
+(1, 'admin', 'Administrator', 1, '123456', 'Administrator', 0),
+(2, 'kadin', 'Kepada Dinas', 2, '123456', 'Kepala Dinas', 0),
+(3, '197807092001121002', 'IKHWAN HARAHAP, S.T., M.M.', 3, '123456', 'PPTK', 1),
+(4, '197710102003122007', 'Ir. MERI OKTAVIA SULAIMAN, S.T., M.M.', 3, '123456', 'PPTK', 5),
+(5, '197906162010011019', 'HERMAWAN AGUNG T, S.T.', 3, '123456', 'PPTK', 3),
+(6, '197708242010011009', 'TIMBUL JOKO UTOMO, S.T.', 3, '123456', 'PPTK', 4),
+(7, '197704212001121003', 'Ir. DEDIK SUWANDRIANTO, S.T., M.Si', 3, '123456', 'PPTK', 3),
+(8, '196811151990031012', 'SUNARTO, S.T.', 3, '123456', 'PPTK', 4),
+(9, '197106302001121003', 'LINGGA GUNAWAN, A.Md.', 3, '123456', 'PPTK', 4),
+(10, '197112271998031012', 'CHAIRIL ANWAR, S.T., M.Eng.', 3, '123456', 'PPTK', 2);
 
 -- --------------------------------------------------------
 
@@ -5857,7 +5940,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (276, 23, NULL, '0', NULL),
 (277, 24, NULL, '0', NULL),
 (278, 24, NULL, '0', NULL),
-(279, 24, NULL, '0', NULL),
+(279, 24, NULL, '10000000', NULL),
 (280, 24, NULL, '0', NULL),
 (281, 24, NULL, '0', NULL),
 (282, 24, NULL, '0', NULL),
@@ -28532,10 +28615,28 @@ ALTER TABLE `kontrak`
   ADD KEY `id_anggaran` (`id_anggaran`);
 
 --
--- Indeks untuk tabel `log`
+-- Indeks untuk tabel `kontruksi_dokumentasi`
 --
-ALTER TABLE `log`
-  ADD PRIMARY KEY (`id_log`);
+ALTER TABLE `kontruksi_dokumentasi`
+  ADD PRIMARY KEY (`id_kontruksi_dokumentasi`);
+
+--
+-- Indeks untuk tabel `kontruksi_paket`
+--
+ALTER TABLE `kontruksi_paket`
+  ADD PRIMARY KEY (`id_kontruksi_paket`);
+
+--
+-- Indeks untuk tabel `kontruksi_progres`
+--
+ALTER TABLE `kontruksi_progres`
+  ADD PRIMARY KEY (`id_kontruksi_progres`);
+
+--
+-- Indeks untuk tabel `logs`
+--
+ALTER TABLE `logs`
+  ADD PRIMARY KEY (`id_logs`);
 
 --
 -- Indeks untuk tabel `pengguna`
@@ -28634,10 +28735,28 @@ ALTER TABLE `kontrak`
   MODIFY `id_kontrak` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1798;
 
 --
--- AUTO_INCREMENT untuk tabel `log`
+-- AUTO_INCREMENT untuk tabel `kontruksi_dokumentasi`
 --
-ALTER TABLE `log`
-  MODIFY `id_log` int(10) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `kontruksi_dokumentasi`
+  MODIFY `id_kontruksi_dokumentasi` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT untuk tabel `kontruksi_paket`
+--
+ALTER TABLE `kontruksi_paket`
+  MODIFY `id_kontruksi_paket` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT untuk tabel `kontruksi_progres`
+--
+ALTER TABLE `kontruksi_progres`
+  MODIFY `id_kontruksi_progres` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT untuk tabel `logs`
+--
+ALTER TABLE `logs`
+  MODIFY `id_logs` int(10) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT untuk tabel `pengguna`

@@ -155,7 +155,7 @@ extract($user);
 
 						<?php if ($hak_akses == '1' or $hak_akses == '2' or $hak_akses == '3') { ?>
 							<li>
-								<a class="nav-link" href="<?= base_url('progres_kontruksi') ?>">
+								<a class="nav-link" href="<?= base_url('kontruksi') ?>">
 									<i class="fa-solid fa-person-digging" aria-hidden="true"></i>
 									<span>Progres Kontruksi</span>
 								</a>

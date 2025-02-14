@@ -1,0 +1,44 @@
+<?php
+
+defined('BASEPATH') or exit('No direct script access allowed');
+
+class Kontruksi_model extends CI_Model
+{
+    public function get_data($table)
+    {
+        return $this->db->get($table); //sama aja dengan SELECT * FROM table
+    }
+
+    public function get_data_kontruksi_paket()
+    {
+        //load session dari login / tabel pengguna
+        $user = $this->session->userdata('user');
+        extract($user);
+
+        if ($hak_akses == '1' or $hak_akses == '2') {
+            //VIEW ALL DATA
+            $this->db->select('*')
+                ->from('kontruksi_paket')
+                ->join('bidang', 'kontruksi_paket.id_bidang = bidang.id_bidang')
+                ->order_by('kontruksi_paket.status_progres', 'ASC');
+            return $this->db->get();
+        } else {
+            //VIEW SESUAI BIDANG
+            $this->db->select('*')
+                ->from('kontruksi_paket')
+                ->join('bidang', 'kontruksi_paket.id_bidang = bidang.id_bidang')
+                ->where('kontruksi_paket.id_bidang', $id_bidang)
+                ->order_by('kontruksi_paket.status_progres', 'ASC');
+            return $this->db->get();
+        }
+    }
+
+    public function get_data_kontruksi_paket_detail($id_kontruksi_paket)
+    {
+        $this->db->select('*')
+            ->from('kontruksi_paket')
+            ->join('bidang', 'kontruksi_paket.id_bidang = bidang.id_bidang')
+            ->where('kontruksi_paket.id_kontruksi_paket', $id_kontruksi_paket);
+        return $this->db->get();
+    }
+}
