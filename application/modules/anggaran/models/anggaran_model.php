@@ -130,8 +130,8 @@ class Anggaran_model extends CI_Model
     ) {
         $this->db->select('*')
             ->from('pengguna, bidang, rekening_program, rekening_kegiatan, rekening_kegiatan_sub')
-            ->where('id_pengguna', $pilih_pengguna)
-            ->where('id_bidang', $pilih_bidang)
+            ->where('pengguna.id_pengguna', $pilih_pengguna)
+            ->where('bidang.id_bidang', $pilih_bidang)
             ->where('id_rekening_program', $pilih_rekening_program)
             ->where('id_rekening_kegiatan', $pilih_rekening_kegiatan)
             ->where('id_rekening_kegiatan_sub', $pilih_rekening_kegiatan_sub);

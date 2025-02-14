@@ -49,7 +49,6 @@
                                     <?php } else { ?>
                                         <span class="badge badge-danger"><?= $key_data_kontruksi_paket->status_progres ?></span>
                                     <?php } ?>
-
                                 </td>
                                 <td><a href="<?= base_url('kontruksi/detail/') . $key_data_kontruksi_paket->id_kontruksi_paket ?>"><i class="fa-solid fa-eye"></i></a></td>
                             </tr>
