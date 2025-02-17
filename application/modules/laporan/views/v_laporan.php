@@ -16,7 +16,6 @@
 
 <!-- TOTAL ANGGARAN -->
 <?php foreach ($anggaran_total as $key_anggaran_total) : ?>
-
     <!-- start: page -->
     <div class="row">
         <div class="col-lg-12">

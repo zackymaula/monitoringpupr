@@ -28,37 +28,37 @@
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $list_data_form_tahun['tahun'] ?></p>
                             </div>
-                        </div>
+                            <!-- </div>
 
-                        <div class="form-group row pb-4">
+                        <div class="form-group row pb-4"> -->
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>Bidang</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_data_form->nama_bidang ?></p>
                             </div>
-                        </div>
+                            <!-- </div>
 
-                        <div class="form-group row pb-4">
+                        <div class="form-group row pb-4"> -->
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>PPTK</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_data_form->nip . '<br>' . $key_data_form->nama ?></p>
                             </div>
-                        </div>
+                            <!-- </div>
 
-                        <div class="form-group row pb-4">
+                        <div class="form-group row pb-4"> -->
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>Program</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_data_form->kode_rekening_program . '<br>' . $key_data_form->nama_rekening_program ?></p>
                             </div>
-                        </div>
+                            <!-- </div>
 
-                        <div class="form-group row pb-4">
+                        <div class="form-group row pb-4"> -->
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>Kegiatan</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_data_form->kode_rekening_kegiatan . '<br>' . $key_data_form->nama_rekening_kegiatan ?></p>
                             </div>
-                        </div>
+                            <!-- </div>
 
-                        <div class="form-group row pb-4">
+                        <div class="form-group row pb-4"> -->
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>Sub Kegiatan</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_data_form->kode_rekening_kegiatan_sub . '<br>' . $key_data_form->nama_rekening_kegiatan_sub ?></p>
@@ -88,9 +88,9 @@
                             </select>
                             <span class="help-block"><code>Catatan : Jika belum tersedia silahkan ditambahkan pada menu Input Rekening & Kegiatan</code></span>
                         </div>
-                    </div>
+                        <!-- </div>
 
-                    <div class="form-group row pb-4">
+                    <div class="form-group row pb-4"> -->
                         <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Sub Belanja</b><span class="required">*</span></label>
                         <div class="col-lg-10">
                             <select id="pilih_rekening_belanja_sub" name="input_rekening_belanja_sub" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
@@ -104,9 +104,9 @@
                             </select>
                             <span class="help-block"><code>Catatan : Jika belum tersedia silahkan ditambahkan pada menu Input Rekening & Kegiatan</code></span>
                         </div>
-                    </div>
+                        <!-- </div>
 
-                    <div class="form-group row pb-4">
+                    <div class="form-group row pb-4"> -->
                         <label class="col-lg-2 control-label text-lg-end pt-2"><b>Pilih Rincian</b><span class="required">*</span></label>
                         <div class="col-lg-10">
                             <select id="pilih_rekening_belanja_sub_rincian" name="input_rekening_belanja_sub_rincian" data-plugin-selectTwo class="form-control populate" title="Mohon pilih salah satu dulu" required>
@@ -119,9 +119,9 @@
                             </select>
                             <span class="help-block"><code>Catatan : Jika belum tersedia silahkan ditambahkan pada menu Input Rekening & Kegiatan</code></span>
                         </div>
-                    </div>
+                        <!-- </div>
 
-                    <div class="form-group row pb-4">
+                    <div class="form-group row pb-4"> -->
                         <label class="col-lg-2 control-label text-lg-end pt-1"><b>Spesifikasi</b></label>
                         <div class="col-lg-10">
                             <input type="text" name="input_spesifikasi" class="form-control">

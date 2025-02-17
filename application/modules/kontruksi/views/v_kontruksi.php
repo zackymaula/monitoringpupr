@@ -1,10 +1,15 @@
 <div class="row">
     <div class="col">
+
+        <?= $this->session->flashdata('pesan'); ?>
+
         <section class="card card-primary">
             <header class="card-header">
                 <h2 class="card-title"><?= $title ?></h2>
             </header>
             <div class="card-body">
+
+                <a href="#tambahPaket" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-success">Tambah Paket</a>
 
                 <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-tabletools">
 
@@ -50,7 +55,14 @@
                                         <span class="badge badge-danger"><?= $key_data_kontruksi_paket->status_progres ?></span>
                                     <?php } ?>
                                 </td>
-                                <td><a href="<?= base_url('kontruksi/detail/') . $key_data_kontruksi_paket->id_kontruksi_paket ?>"><i class="fa-solid fa-eye"></i></a></td>
+                                <td>
+                                    <a href="<?= base_url('kontruksi/detail/') . $key_data_kontruksi_paket->id_kontruksi_paket ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-primary"></i>Detail</a><br>
+                                    <?php if ($key_data_kontruksi_paket->status_progres == 'Belum Selesai') { ?>
+                                        <a type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-warning">Edit</a><br>
+                                        <a type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-danger">Hapus</a>
+                                    <?php } ?>
+
+                                </td>
                             </tr>
                         <?php endforeach ?>
                     </tbody>
@@ -58,4 +70,111 @@
             </div>
         </section>
     </div>
+
+</div>
+
+
+<div id="tambahPaket" class="modal-block modal-header-color modal-block-success mfp-hide">
+    <form action="<?= base_url('kontruksi/input_paket_proses') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menghapus?');">
+        <section class="card">
+            <header class="card-header">
+                <h2 class="card-title">Tambah Paket</h2>
+            </header>
+            <div class="card-body">
+                <div class="modal-wrapper">
+
+                    <!-- <input type="text" name="input_id_kontruksi_paket" class="form-control" value="<?= $key_data_kontruksi_paket->id_kontruksi_paket ?>" hidden> -->
+
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nama Bidang</b></label>
+                        <div class="col-sm-9">
+                            <select name="input_bidang" class="form-control mb-3">
+                                <?php foreach ($list_data_bidang as $key_data_bidang) : ?>
+                                    <option value="<?= $key_data_bidang->id_bidang ?>"><?= $key_data_bidang->nama_bidang ?></option>
+                                <?php endforeach ?>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nama Paket</b></label>
+                        <div class="col-sm-9">
+                            <input type="text" name="input_nama_paket" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Metode Pemilihan</b></label>
+                        <div class="col-sm-9">
+                            <select name="input_metode_pemilihan" class="form-control mb-3" required>
+                                <option value="Tender">Tender</option>
+                                <option value="PL">PL</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nama Kontraktor</b></label>
+                        <div class="col-sm-9">
+                            <input type="text" name="input_kontraktor" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nama Konsultan Pengawas</b></label>
+                        <div class="col-sm-9">
+                            <input type="text" name="input_pengawas" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nilai Kontrak</b></label>
+                        <div class="col-sm-9">
+                            <input type="number" name="input_nilai_kotrak" class="form-control" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Waktu Pengerjaan</b></label>
+                        <div class="col-sm-9">
+                            <div class="input-group mb-3">
+                                <input type="number" name="input_waktu_pengerjaan" class="form-control" min="0" required>
+                                <span class="input-group-text">Hari</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Tanggal SPMK Mulai</b></label>
+                        <div class="col-sm-9">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </span>
+                                <input id="date" name="input_tanggal_spmk_mulai" data-plugin-masked-input data-input-mask="99/99/9999" placeholder="__/__/____" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Tanggal SPMK Selesai</b></label>
+                        <div class="col-sm-9">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </span>
+                                <input id="date" name="input_tanggal_spmk_selesai" data-plugin-masked-input data-input-mask="99/99/9999" placeholder="__/__/____" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Tahun</b></label>
+                        <div class="col-sm-9">
+                            <input type="number" name="input_tahun" class="form-control" min="0" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="card-footer">
+                <div class="row">
+                    <div class="col-md-12 text-end">
+                        <button type="submit" class="btn btn-success">Simpan</button>
+                        <button type="reset" class="btn btn-default modal-dismiss">Batal</button>
+                    </div>
+                </div>
+            </footer>
+        </section>
+    </form>
 </div>

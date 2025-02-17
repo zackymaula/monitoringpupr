@@ -112,6 +112,7 @@
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.charts.js"></script>
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.dashboard.js"></script>
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.notifications.js"></script>
+		<script src="<?= base_url('assets/template') ?>/js/examples/examples.lightbox.js"></script>
 
 
 

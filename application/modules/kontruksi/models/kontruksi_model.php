@@ -41,4 +41,25 @@ class Kontruksi_model extends CI_Model
             ->where('kontruksi_paket.id_kontruksi_paket', $id_kontruksi_paket);
         return $this->db->get();
     }
+
+    public function get_data_kontruksi_progres_per_kontruksi($id_kontruksi_paket)
+    {
+        $this->db->select('*')
+            ->from('kontruksi_progres')
+            ->where('id_kontruksi_paket', $id_kontruksi_paket)
+            ->order_by('minggu_ke', 'ASC');
+        return $this->db->get();
+    }
+
+    public function get_data_kontruksi_dokumentasi()
+    {
+        $this->db->select('*')
+            ->from('kontruksi_dokumentasi');
+        return $this->db->get();
+    }
+
+    public function insert_data($data, $table)
+    {
+        $this->db->insert($table, $data);
+    }
 }

@@ -17,37 +17,37 @@
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_belanja->tahun ?></p>
                             </div>
-                        </div>
+                            <!-- </div>
 
-                        <div class="form-group row pb-4">
+                        <div class="form-group row pb-4"> -->
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>Bidang</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_belanja->nama_bidang ?></p>
                             </div>
-                        </div>
+                            <!-- </div>
 
-                        <div class="form-group row pb-4">
+                        <div class="form-group row pb-4"> -->
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>PPTK</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_belanja->nip . '<br>' . $key_belanja->nama ?></p>
                             </div>
-                        </div>
+                            <!-- </div>
 
-                        <div class="form-group row pb-4">
+                        <div class="form-group row pb-4"> -->
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>Program</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_belanja->kode_rekening_program . '<br>' . $key_belanja->nama_rekening_program ?></p>
                             </div>
-                        </div>
+                            <!-- </div>
 
-                        <div class="form-group row pb-4">
+                        <div class="form-group row pb-4"> -->
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>Kegiatan</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_belanja->kode_rekening_kegiatan . '<br>' . $key_belanja->nama_rekening_kegiatan ?></p>
                             </div>
-                        </div>
+                            <!-- </div>
 
-                        <div class="form-group row pb-4">
+                        <div class="form-group row pb-4"> -->
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>Sub Kegiatan</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_belanja->kode_rekening_kegiatan_sub . '<br>' . $key_belanja->nama_rekening_kegiatan_sub ?></p>
@@ -406,7 +406,7 @@
                         <div class="form-group">
                             <label for="input_waktu_pengerjaan"><b>Waktu Pengerjaan</b></label>
                             <div class="input-group">
-                                <input type="number" type="number" name="input_waktu_pengerjaan" class="form-control" id="input_waktu_pengerjaan" min="0" value="<?= $key->waktu_pengerjaan ?>" placeholder="0" required>
+                                <input type="number" name="input_waktu_pengerjaan" class="form-control" id="input_waktu_pengerjaan" min="0" value="<?= $key->waktu_pengerjaan ?>" placeholder="0" required>
                                 <span class="input-group-text">Hari</span>
                             </div>
                         </div>

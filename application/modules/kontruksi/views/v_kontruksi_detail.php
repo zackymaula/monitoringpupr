@@ -10,18 +10,6 @@
                 </header>
                 <div class="card-body">
 
-                    <!-- <th>BIDANG</th>
-                    <th>NAMA PAKET</th>
-                    <th>METODE PEMILIHAN</th>
-                    <th>NAMA KONTRAKTOR</th>
-                    <th>NAMA KONSULTAN PENGAWAS</th>
-                    <th>NILAI KONTRAK</th>
-                    <th>WAKTU PENGERJAAN</th>
-                    <th>SPMK MULAI</th>
-                    <th>SPMK SELESAI</th>
-                    <th>TAHUN</th>
-                    <th>STATUS PROGRES</th> -->
-
                     <?php foreach ($list_data_kontruksi_paket_detail as $key_data_kontruksi_paket_detail) : ?>
 
                         <div class="form-group row pb-12">
@@ -88,5 +76,115 @@
                 </div>
             </section>
         </form>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-lg-12">
+        <section class="card card-primary mb-12">
+            <header class="card-header">
+                <h2 class="card-title">PROGRES MINGGUAN</h2>
+            </header>
+            <div class="card-body">
+                <div class="toggle toggle-primary" data-plugin-toggle>
+
+                    <!-- ISIAN -->
+
+                    <?php foreach ($list_data_kontruksi_progres_per_kontruksi as $key_data_kontruksi_progres_per_kontruksi) : ?>
+
+                        <section class="toggle">
+                            <label>MINGGU KE <?= $key_data_kontruksi_progres_per_kontruksi->minggu_ke ?></label>
+                            <div class="toggle-content">
+
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <section class="card">
+                                            <div class="card-body">
+                                                <table class="table table-responsive-md table-sm mb-0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="width:40%"><b>Periode</b></td>
+                                                            <td style="width:60%"><?= $key_data_kontruksi_progres_per_kontruksi->periode_start ?> - <?= $key_data_kontruksi_progres_per_kontruksi->periode_stop ?></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><b>Rencana Pekerjaan</b></td>
+                                                            <td><?= $key_data_kontruksi_progres_per_kontruksi->rencana_pekerjaan ?> %</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><b>Realisasi Pekerjaan</b></td>
+                                                            <td><?= $key_data_kontruksi_progres_per_kontruksi->realisasi_pekerjaan ?> %</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><b>Deviasi</b></td>
+                                                            <td><?= $key_data_kontruksi_progres_per_kontruksi->rencana_pekerjaan - $key_data_kontruksi_progres_per_kontruksi->realisasi_pekerjaan ?> %</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><b>Kendala dan tindakan yang dilakukan</b></td>
+                                                            <td><?= $key_data_kontruksi_progres_per_kontruksi->kendala_dan_tindakan ?></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><b>Laporan</b></td>
+                                                            <td><a href="<?= base_url('assets/kontruksi_laporan/') . $key_data_kontruksi_progres_per_kontruksi->file_laporan ?>" target="_blank">
+                                                                    <img src="<?= base_url('assets/img/') ?>icon-pdf.png" height="35" />
+                                                                    <?= $key_data_kontruksi_progres_per_kontruksi->file_laporan ?>
+                                                                </a>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </section>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <section class="card">
+                                            <div class="card-body">
+
+                                                <b>DOKUMENTASI</b>
+                                                <div class="popup-gallery row">
+
+                                                    <?php
+                                                    $no = 0;
+                                                    foreach ($list_data_kontruksi_dokumentasi as $key_data_kontruksi_dokumentasi) :
+                                                        if ($key_data_kontruksi_dokumentasi->id_kontruksi_progres == $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres) {
+
+                                                            $no++; ?>
+
+                                                            <a class="col-xs-4 col-auto mb-1 me-1" href="<?= base_url('assets/kontruksi_foto/') . $key_data_kontruksi_dokumentasi->nama_file ?>" title="Gambar <?= $no ?>">
+                                                                <div class="img-fluid">
+                                                                    <img src="<?= base_url('assets/kontruksi_foto/') . $key_data_kontruksi_dokumentasi->nama_file ?>" width="105">
+                                                                </div>
+                                                            </a>
+
+                                                    <?php };
+                                                    endforeach; ?>
+
+                                                    <button type="button" class="mb-1 mt-1 me-1 btn btn-sm btn-warning">Tambah Dokumentasi</button>
+
+                                                </div>
+
+                                            </div>
+                                        </section>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </section>
+
+                    <?php endforeach; ?>
+
+                    <hr>
+
+                    <?php if ($key_data_kontruksi_paket_detail->status_progres == 'Selesai') { ?>
+                        <button type="button" class="mb-1 mt-1 me-1 btn btn-sm btn-success">Rubah status pekerjaan ke BELUM SELESAI</button>
+                    <?php } else { ?>
+                        <button type="button" class="mb-1 mt-1 me-1 btn btn-sm btn-warning">Tambah Progres Mingguan</button>
+                        <br>
+                        <button type="button" class="mb-1 mt-1 me-1 btn btn-sm btn-success">Rubah status pekerjaan ke SELESAI</button>
+                    <?php } ?>
+
+                </div>
+        </section>
     </div>
 </div>
