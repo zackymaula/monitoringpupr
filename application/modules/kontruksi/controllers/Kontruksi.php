@@ -78,4 +78,17 @@ class Kontruksi extends CI_Controller
 
         redirect('kontruksi');
     }
+
+    public function delete_data_paket_progres_dan_dokumentasi($id_kontruksi_paket)
+    {
+        $where_data = array('id_kontruksi_paket' => $id_kontruksi_paket);
+        $this->kontruksi_model->delete_data($where_data, 'kontruksi_paket');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													PAKET BERHASIL DIHAPUS !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+
+        redirect('kontruksi');
+    }
 }

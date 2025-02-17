@@ -59,7 +59,7 @@
                                     <a href="<?= base_url('kontruksi/detail/') . $key_data_kontruksi_paket->id_kontruksi_paket ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-primary"></i>Detail</a><br>
                                     <?php if ($key_data_kontruksi_paket->status_progres == 'Belum Selesai') { ?>
                                         <a type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-warning">Edit</a><br>
-                                        <a type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-danger">Hapus</a>
+                                        <a href="#hapusPaket<?= $key_data_kontruksi_paket->id_kontruksi_paket ?>" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-xs btn-danger">Hapus</a>
                                     <?php } ?>
 
                                 </td>
@@ -73,9 +73,9 @@
 
 </div>
 
-
+<!-- INPUT PAKET -->
 <div id="tambahPaket" class="modal-block modal-header-color modal-block-success mfp-hide">
-    <form action="<?= base_url('kontruksi/input_paket_proses') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menghapus?');">
+    <form action="<?= base_url('kontruksi/input_paket_proses') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');">
         <section class="card">
             <header class="card-header">
                 <h2 class="card-title">Tambah Paket</h2>
@@ -178,3 +178,84 @@
         </section>
     </form>
 </div>
+
+<!-- HAPUS PAKET -->
+<?php foreach ($list_data_kontruksi_paket as $key_data_kontruksi_paket) : ?>
+    <div id="hapusPaket<?= $key_data_kontruksi_paket->id_kontruksi_paket ?>" class="modal-block modal-header-color modal-block-danger mfp-hide">
+        <form action="<?= base_url('kontruksi/delete_data_paket_progres_dan_dokumentasi/') . $key_data_kontruksi_paket->id_kontruksi_paket ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menghapus?');">
+            <section class="card">
+                <header class="card-header">
+                    <h2 class="card-title">Hapus Paket</h2>
+                </header>
+                <div class="card-body">
+                    <div class="modal-wrapper">
+
+                        <!-- <input type="text" name="input_id_kontruksi_paket" class="form-control" value="<?= $key_data_kontruksi_paket->id_kontruksi_paket ?>" hidden> -->
+
+                        <div class="form-group row pb-3">
+
+                            <label class="col-sm-5 control-label"><b>Nama Bidang</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_paket->nama_bidang ?>
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>Nama Paket</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_paket->nama_paket ?>
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>Metode Pemilihan</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_paket->metode_pemilihan ?>
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>Nama Kontraktor</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_paket->cv_kontraktor ?>
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>Nama Konsultan Pengawas</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_paket->cv_pengawas ?>
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>Nilai Kontrak</b></label>
+                            <div class="col-sm-7">
+                                <?= "Rp " . number_format($key_data_kontruksi_paket->nilai_kontrak_kontruksi, 0, ",", ".") . ",-"  ?>
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>Waktu Pengerjaan</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_paket->jangka_waktu ?> Hari
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>Tanggal SPMK Mulai</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_paket->tanggal_spmk_mulai ?>
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>Tanggal SPMK Selesai</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_paket->tanggal_spmk_selesai ?>
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>Tahun</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_paket->tahun_kontruksi ?>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <footer class="card-footer">
+                    <div class="row">
+                        <div class="col-md-12 text-end">
+                            <button type="submit" class="btn btn-danger">Hapus</button>
+                            <button type="reset" class="btn btn-default modal-dismiss">Batal</button>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+        </form>
+    </div>
+<?php endforeach ?>
