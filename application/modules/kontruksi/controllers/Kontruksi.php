@@ -39,34 +39,21 @@ class Kontruksi extends CI_Controller
         $this->load->view('../../templates/footer');
     }
 
-    public function input_paket_proses()
+    public function insert_paket_proses()
     {
-        $id_bidang = $this->input->post('input_bidang');
-        $nama_paket = $this->input->post('input_nama_paket');
-        $metode_pemilihan = $this->input->post('input_metode_pemilihan');
-        $cv_kontraktor = $this->input->post('input_kontraktor');
-        $cv_pengawas = $this->input->post('input_pengawas');
-        $nilai_kontrak_kontruksi = $this->input->post('input_nilai_kotrak');
-        $jangka_waktu = $this->input->post('input_waktu_pengerjaan');
-        $tanggal_spmk_mulai = $this->input->post('input_tanggal_spmk_mulai');
-        $tanggal_spmk_selesai = $this->input->post('input_tanggal_spmk_selesai');
-        $jenis_kontruksi = 'kontruksi'; //ada yg non kontruksi, tapi belum di masukkan
-        $tahun_kontruksi = $this->input->post('input_tahun');
-        $status_progres = 'Belum Selesai';
-
         $data_insert = array(
-            'id_bidang' => $id_bidang,
-            'nama_paket' => $nama_paket,
-            'metode_pemilihan' => $metode_pemilihan,
-            'cv_kontraktor' => $cv_kontraktor,
-            'cv_pengawas' => $cv_pengawas,
-            'nilai_kontrak_kontruksi' => $nilai_kontrak_kontruksi,
-            'jangka_waktu' => $jangka_waktu,
-            'tanggal_spmk_mulai' => $tanggal_spmk_mulai,
-            'tanggal_spmk_selesai' => $tanggal_spmk_selesai,
-            'jenis_kontruksi' => $jenis_kontruksi,
-            'tahun_kontruksi' => $tahun_kontruksi,
-            'status_progres' => $status_progres,
+            'id_bidang' => $this->input->post('input_bidang'),
+            'nama_paket' => $this->input->post('input_nama_paket'),
+            'metode_pemilihan' => $this->input->post('input_metode_pemilihan'),
+            'cv_kontraktor' => $this->input->post('input_kontraktor'),
+            'cv_pengawas' => $this->input->post('input_pengawas'),
+            'nilai_kontrak_kontruksi' => $this->input->post('input_nilai_kotrak'),
+            'jangka_waktu' => $this->input->post('input_waktu_pengerjaan'),
+            'tanggal_spmk_mulai' => $this->input->post('input_tanggal_spmk_mulai'),
+            'tanggal_spmk_selesai' => $this->input->post('input_tanggal_spmk_selesai'),
+            'jenis_kontruksi' => 'kontruksi', //ada yg non kontruksi, tapi belum di masukkan dalam aplikasi
+            'tahun_kontruksi' => $this->input->post('input_tahun'),
+            'status_progres' => 'Belum Selesai',
         );
 
         $this->kontruksi_model->insert_data($data_insert, 'kontruksi_paket');
@@ -86,6 +73,33 @@ class Kontruksi extends CI_Controller
 
         $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
 													PAKET BERHASIL DIHAPUS !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+
+        redirect('kontruksi');
+    }
+
+
+    public function update_paket_proses()
+    {
+        $data_update = array(
+            'id_kontruksi_paket' => $this->input->post('input_id_kontruksi_paket'),
+            'id_bidang' => $this->input->post('input_bidang'),
+            'nama_paket' => $this->input->post('input_nama_paket'),
+            'metode_pemilihan' => $this->input->post('input_metode_pemilihan'),
+            'cv_kontraktor' => $this->input->post('input_kontraktor'),
+            'cv_pengawas' => $this->input->post('input_pengawas'),
+            'nilai_kontrak_kontruksi' => $this->input->post('input_nilai_kotrak'),
+            'jangka_waktu' => $this->input->post('input_waktu_pengerjaan'),
+            'tanggal_spmk_mulai' => $this->input->post('input_tanggal_spmk_mulai'),
+            'tanggal_spmk_selesai' => $this->input->post('input_tanggal_spmk_selesai'),
+            'tahun_kontruksi' => $this->input->post('input_tahun'),
+        );
+
+        $this->kontruksi_model->update_data_kontruksi_paket($data_update, 'kontruksi_paket');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													PAKET BERHASIL DIUPDATE !
 													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
 												</div>');
 
