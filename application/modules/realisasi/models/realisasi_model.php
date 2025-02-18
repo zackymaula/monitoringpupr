@@ -17,19 +17,71 @@ class Realisasi_model extends CI_Model
 
         if ($hak_akses == '1' or $hak_akses == '2') {
             //VIEW ALL DATA
-            $this->db->select('*')
-                ->from('view_anggaran_detail')
-                ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, tahun')
-                ->order_by('tahun', 'DESC');
+            // $this->db->select('*')
+            //     ->from('view_anggaran_detail')
+            //     ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, tahun')
+            //     ->order_by('tahun', 'DESC');
+            // return $this->db->get();
+
+            $this->db->select('view_anggaran_detail.id_bidang, 
+                            view_anggaran_detail.nama_bidang,
+                            view_anggaran_detail.id_rekening_program, 
+                            view_anggaran_detail.kode_rekening_program, 
+                            view_anggaran_detail.nama_rekening_program,
+                            view_anggaran_detail.id_rekening_kegiatan, 
+                            view_anggaran_detail.kode_rekening_kegiatan, 
+                            view_anggaran_detail.nama_rekening_kegiatan,
+                            view_anggaran_detail.id_rekening_kegiatan_sub, 
+                            view_anggaran_detail.kode_rekening_kegiatan_sub, 
+                            view_anggaran_detail.nama_rekening_kegiatan_sub,
+                            view_anggaran_detail.tahun,
+                            SUM(view_anggaran_realisasi_rincian.nominal_anggaran) AS total_rekening_kegiatan_sub, 
+                            SUM(view_anggaran_realisasi_rincian.total_realisasi) AS total_realisasi_rekening_kegiatan_sub, 
+                            SUM(view_anggaran_realisasi_rincian.nominal_anggaran-view_anggaran_realisasi_rincian.total_realisasi) AS total_sisa_rekening_kegiatan_sub,
+                            (SUM(view_anggaran_realisasi_rincian.total_realisasi) * 100 / SUM(view_anggaran_realisasi_rincian.nominal_anggaran)) AS persentase_realisasi_rekening_kegiatan_sub')
+                ->from('view_anggaran_realisasi_rincian')
+                ->join('view_anggaran_detail', 'view_anggaran_detail.id_anggaran = view_anggaran_realisasi_rincian.id_anggaran')
+                ->group_by('view_anggaran_detail.id_bidang, 
+                            view_anggaran_detail.id_rekening_program, 
+                            view_anggaran_detail.id_rekening_kegiatan, 
+                            view_anggaran_detail.id_rekening_kegiatan_sub,
+                            view_anggaran_detail.tahun')
+                ->order_by('view_anggaran_detail.tahun', 'DESC');
             return $this->db->get();
         } else {
             //VIEW CUMA ID NYA PPTK
-            $this->db->select('*')
-                ->from('view_anggaran_detail')
-                ->where('id_pengguna', $id_pengguna)
-                ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, tahun')
-                ->order_by('tahun', 'DESC')
-                ->order_by('kode_rekening_kegiatan_sub', 'ASC');
+            // $this->db->select('*')
+            //     ->from('view_anggaran_detail')
+            //     ->where('id_pengguna', $id_pengguna)
+            //     ->group_by('id_bidang, id_rekening_program, id_rekening_kegiatan, id_rekening_kegiatan_sub, tahun')
+            //     ->order_by('tahun', 'DESC')
+            //     ->order_by('kode_rekening_kegiatan_sub', 'ASC');
+
+            $this->db->select('view_anggaran_detail.id_bidang, 
+                            view_anggaran_detail.nama_bidang,
+                            view_anggaran_detail.id_rekening_program, 
+                            view_anggaran_detail.kode_rekening_program, 
+                            view_anggaran_detail.nama_rekening_program,
+                            view_anggaran_detail.id_rekening_kegiatan, 
+                            view_anggaran_detail.kode_rekening_kegiatan, 
+                            view_anggaran_detail.nama_rekening_kegiatan,
+                            view_anggaran_detail.id_rekening_kegiatan_sub, 
+                            view_anggaran_detail.kode_rekening_kegiatan_sub, 
+                            view_anggaran_detail.nama_rekening_kegiatan_sub,
+                            view_anggaran_detail.tahun,
+                            SUM(view_anggaran_realisasi_rincian.nominal_anggaran) AS total_rekening_kegiatan_sub, 
+                            SUM(view_anggaran_realisasi_rincian.total_realisasi) AS total_realisasi_rekening_kegiatan_sub, 
+                            SUM(view_anggaran_realisasi_rincian.nominal_anggaran-view_anggaran_realisasi_rincian.total_realisasi) AS total_sisa_rekening_kegiatan_sub,
+                            (SUM(view_anggaran_realisasi_rincian.total_realisasi) * 100 / SUM(view_anggaran_realisasi_rincian.nominal_anggaran)) AS persentase_realisasi_rekening_kegiatan_sub')
+                ->from('view_anggaran_realisasi_rincian')
+                ->join('view_anggaran_detail', 'view_anggaran_detail.id_anggaran = view_anggaran_realisasi_rincian.id_anggaran')
+                ->where('view_anggaran_detail.id_pengguna', $id_pengguna)
+                ->group_by('view_anggaran_detail.id_bidang, 
+                            view_anggaran_detail.id_rekening_program, 
+                            view_anggaran_detail.id_rekening_kegiatan, 
+                            view_anggaran_detail.id_rekening_kegiatan_sub,
+                            view_anggaran_detail.tahun')
+                ->order_by('view_anggaran_detail.tahun', 'DESC');
             return $this->db->get();
         }
     }

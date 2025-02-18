@@ -160,7 +160,7 @@
                                                     <?php };
                                                     endforeach; ?>
 
-                                                    <button type="button" class="mb-1 mt-1 me-1 btn btn-sm btn-warning">Tambah Dokumentasi</button>
+                                                    <button type="button" class="mb-1 mt-1 me-1 btn btn-sm btn-default">+ Tambah Dokumentasi</button>
 
                                                 </div>
 

@@ -15,6 +15,9 @@
                             <th>PROGRAM</th>
                             <th>KEGIATAN</th>
                             <th>SUB KEGIATAN</th>
+                            <th>ANGGARAN</th>
+                            <th>REALISASI</th>
+                            <th>SISA ANGGARAN</th>
                             <th>TAHUN</th>
                             <th>Edit</th>
                         </tr>
@@ -41,6 +44,9 @@
                                     <b><i><?= $key_kegiatan_sub->kode_rekening_kegiatan_sub ?></i></b>
                                     <br><?= $key_kegiatan_sub->nama_rekening_kegiatan_sub ?>
                                 </td>
+                                <td><?= "Rp " . number_format($key_kegiatan_sub->total_rekening_kegiatan_sub, 0, ",", ".") . ",-"  ?></td>
+                                <td><?= "Rp " . number_format($key_kegiatan_sub->total_realisasi_rekening_kegiatan_sub, 0, ",", ".") . ",-"  ?></td>
+                                <td><?= "Rp " . number_format($key_kegiatan_sub->total_sisa_rekening_kegiatan_sub, 0, ",", ".") . ",-"  ?></td>
                                 <td><?= $key_kegiatan_sub->tahun ?></td>
                                 <td><a href="<?= base_url('realisasi/belanja_detail/') .
                                                     $key_kegiatan_sub->id_bidang . '-' .
