@@ -25,19 +25,19 @@ class Kontruksi extends CI_Controller
         $this->load->view('../../templates/footer');
     }
 
-    public function detail($id_kontruksi_paket)
-    {
-        $data['title'] = 'Detail Progres Kontruksi';
+    // public function detail($id_kontruksi_paket)
+    // {
+    //     $data['title'] = 'Detail Progres Kontruksi';
 
-        $data['list_data_kontruksi_paket_detail'] = $this->kontruksi_model->get_data_kontruksi_paket_detail($id_kontruksi_paket)->result();
-        $data['list_data_kontruksi_progres_per_kontruksi'] = $this->kontruksi_model->get_data_kontruksi_progres_per_kontruksi($id_kontruksi_paket)->result();
-        $data['list_data_kontruksi_dokumentasi'] = $this->kontruksi_model->get_data_kontruksi_dokumentasi()->result();
+    //     $data['list_data_kontruksi_paket_detail'] = $this->kontruksi_model->get_data_kontruksi_paket_detail($id_kontruksi_paket)->result();
+    //     $data['list_data_kontruksi_progres_per_kontruksi'] = $this->kontruksi_model->get_data_kontruksi_progres_per_kontruksi($id_kontruksi_paket)->result();
+    //     $data['list_data_kontruksi_dokumentasi'] = $this->kontruksi_model->get_data_kontruksi_dokumentasi()->result();
 
-        $this->load->view('../../templates/header', $data);
-        $this->load->view('../../templates/sidebar', $data);
-        $this->load->view('v_kontruksi_detail');
-        $this->load->view('../../templates/footer');
-    }
+    //     $this->load->view('../../templates/header', $data);
+    //     $this->load->view('../../templates/sidebar', $data);
+    //     $this->load->view('v_kontruksi_detail');
+    //     $this->load->view('../../templates/footer');
+    // }
 
     public function insert_paket_proses()
     {

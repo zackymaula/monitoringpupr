@@ -38,7 +38,7 @@
                                 <p class="form-control-static mb-0"><?= $key_data_kontruksi_paket_detail->cv_pengawas ?></p>
                             </div>
 
-                            <label class="col-lg-2 control-label text-lg-end pt-1"><b>Nilai Kontran</b></label>
+                            <label class="col-lg-2 control-label text-lg-end pt-1"><b>Nilai Kontrak</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= "Rp " . number_format($key_data_kontruksi_paket_detail->nilai_kontrak_kontruksi, 0, ",", ".") . ",-"  ?></p>
                             </div>
@@ -117,7 +117,7 @@
                                                         </tr>
                                                         <tr>
                                                             <td><b>Deviasi</b></td>
-                                                            <td><?= $key_data_kontruksi_progres_per_kontruksi->rencana_pekerjaan - $key_data_kontruksi_progres_per_kontruksi->realisasi_pekerjaan ?> %</td>
+                                                            <td><?= $key_data_kontruksi_progres_per_kontruksi->realisasi_pekerjaan - $key_data_kontruksi_progres_per_kontruksi->rencana_pekerjaan ?> %</td>
                                                         </tr>
                                                         <tr>
                                                             <td><b>Kendala dan tindakan yang dilakukan</b></td>
@@ -125,11 +125,22 @@
                                                         </tr>
                                                         <tr>
                                                             <td><b>Laporan</b></td>
-                                                            <td><a href="<?= base_url('assets/kontruksi_laporan/') . $key_data_kontruksi_progres_per_kontruksi->file_laporan ?>" target="_blank">
-                                                                    <img src="<?= base_url('assets/img/') ?>icon-pdf.png" height="35" />
-                                                                    <?= $key_data_kontruksi_progres_per_kontruksi->file_laporan ?>
-                                                                </a>
+                                                            <td>
+                                                                <?php if ($key_data_kontruksi_progres_per_kontruksi->file_laporan != '') { ?>
+                                                                    <a href="<?= base_url('assets/kontruksi_laporan/') . $key_data_kontruksi_progres_per_kontruksi->file_laporan ?>" target="_blank">
+                                                                        <img src="<?= base_url('assets/img/') ?>icon-pdf.png" height="35" />
+                                                                        <?= $key_data_kontruksi_progres_per_kontruksi->file_laporan ?>
+                                                                    </a>
+                                                                <?php } ?>
                                                             </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>
+                                                                <a type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-default">Edit</a>
+                                                                <a href="#hapusProgres<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-default">Hapus</a>
+                                                            </td>
+                                                            <td></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -154,9 +165,11 @@
                                                             <a class="col-xs-4 col-auto mb-1 me-1" href="<?= base_url('assets/kontruksi_foto/') . $key_data_kontruksi_dokumentasi->nama_file ?>" title="Gambar <?= $no ?>">
                                                                 <div class="img-fluid">
                                                                     <img src="<?= base_url('assets/kontruksi_foto/') . $key_data_kontruksi_dokumentasi->nama_file ?>" width="105">
+                                                                    <a type="button" class="mb-1 mt-1 me-1 btn btn-sm btn-default">Hapus</a>
                                                                 </div>
                                                             </a>
 
+                                                            <!-- <a type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-danger">Hapus</a> -->
                                                     <?php };
                                                     endforeach; ?>
 
@@ -177,14 +190,189 @@
                     <hr>
 
                     <?php if ($key_data_kontruksi_paket_detail->status_progres == 'Selesai') { ?>
-                        <button type="button" class="mb-1 mt-1 me-1 btn btn-sm btn-success">Rubah status pekerjaan ke BELUM SELESAI</button>
+                        <a href="#tambahPaketA" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-success">Rubah status pekerjaan ke BELUM SELESAI</a>
                     <?php } else { ?>
-                        <button type="button" class="mb-1 mt-1 me-1 btn btn-sm btn-warning">Tambah Progres Mingguan</button>
+                        <a href="#tambahProgres" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-warning">Tambah Progres Mingguan</a>
                         <br>
-                        <button type="button" class="mb-1 mt-1 me-1 btn btn-sm btn-success">Rubah status pekerjaan ke SELESAI</button>
+                        <a href="#tambahPaketB" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-success">Rubah status pekerjaan ke SELESAI</a>
                     <?php } ?>
 
                 </div>
         </section>
     </div>
 </div>
+
+<!-- INPUT PROGRES MINGGUAN -->
+<div id="tambahProgres" class="modal-block modal-header-color modal-block-success mfp-hide">
+    <form action="<?= base_url('kontruksi/kontruksi_detail/insert_progres_mingguan') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');" enctype="multipart/form-data">
+        <section class="card">
+            <header class="card-header">
+                <h2 class="card-title">Tambah Progres Mingguan</h2>
+            </header>
+            <div class="card-body">
+                <div class="modal-wrapper">
+
+                    <input type="text" name="input_id_kontruksi_paket" class="form-control" value="<?= $key_data_kontruksi_paket_detail->id_kontruksi_paket ?>" hidden>
+
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Minggu ke -</b></label>
+                        <div class="col-sm-9">
+                            <input type="number" name="input_minggu_ke" class="form-control" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Tanggal Periode Mulai</b></label>
+                        <div class="col-sm-9">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </span>
+                                <input id="date" name="input_tanggal_periode_mulai" data-plugin-masked-input data-input-mask="99/99/9999" placeholder="__/__/____" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Tanggal Periode Selesai</b></label>
+                        <div class="col-sm-9">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </span>
+                                <input id="date" name="input_tanggal_periode_selesai" data-plugin-masked-input data-input-mask="99/99/9999" placeholder="__/__/____" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Rencana Pengerjaan</b></label>
+                        <div class="col-sm-9">
+                            <div class="input-group mb-3">
+                                <input type="number" name="input_rencana_pekerjaan" class="form-control" min="0" step="0.0001" placeholder="0.000" required>
+                                <span class="input-group-text">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Realisasi Pengerjaan</b></label>
+                        <div class="col-sm-9">
+                            <div class="input-group mb-3">
+                                <input type="number" name="input_realisasi_pekerjaan" class="form-control" min="0" step="0.0001" placeholder="0.000" required>
+                                <span class="input-group-text">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Kendala dan tindakan yang dilakukan</b></label>
+                        <div class="col-sm-9">
+                            <textarea name="input_kendala_dan_tindakan" class="form-control" rows="3" id="input" data-plugin-textarea-autosize></textarea>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>File laporan (.pdf)</b></label>
+                        <div class="col-sm-9">
+                            <div class="fileupload fileupload-new" data-provides="fileupload">
+                                <div class="input-append">
+                                    <div class="uneditable-input">
+                                        <i class="fas fa-file fileupload-exists"></i>
+                                        <span class="fileupload-preview"></span>
+                                    </div>
+                                    <span class="btn btn-default btn-file">
+                                        <span class="fileupload-exists">Ganti</span>
+                                        <span class="fileupload-new">Pilih file</span>
+                                        <input type="file" name="input_file_laporan" accept=".pdf" />
+                                    </span>
+                                    <a href="#" class="btn btn-default fileupload-exists" data-dismiss="fileupload">Hapus</a>
+                                </div>
+                            </div>
+
+                            <span class="help-block">Max 10 MB</span>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+            <footer class="card-footer">
+                <div class="row">
+                    <div class="col-md-12 text-end">
+                        <button type="submit" class="btn btn-success">SIMPAN</button>
+                        <button type="reset" class="btn btn-default modal-dismiss">Batal</button>
+                    </div>
+                </div>
+            </footer>
+        </section>
+    </form>
+</div>
+
+
+<!-- HAPUS PROGRES MINGGUAN -->
+<?php foreach ($list_data_kontruksi_progres_per_kontruksi as $key_data_kontruksi_progres_per_kontruksi) : ?>
+    <div id="hapusProgres<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" class="modal-block modal-header-color modal-block-danger mfp-hide">
+        <form action="<?= base_url('kontruksi/kontruksi_detail/delete_progres_mingguan') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menghapus?');">
+            <section class="card">
+                <header class="card-header">
+                    <h2 class="card-title">Hapus Progres Mingguan</h2>
+                </header>
+                <div class="card-body">
+                    <div class="modal-wrapper">
+
+                        <input type="text" name="input_id_kontruksi_paket" class="form-control" value="<?= $key_data_kontruksi_paket_detail->id_kontruksi_paket ?>" hidden>
+                        <input type="text" name="input_id_kontruksi_progres" class="form-control" value="<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" hidden>
+                        <input type="text" name="input_file_laporan" class="form-control" value="<?= $key_data_kontruksi_progres_per_kontruksi->file_laporan ?>" hidden>
+
+                        <div class="form-group row pb-3">
+
+                            <label class="col-sm-5 control-label"><b>Minggu ke -</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_progres_per_kontruksi->minggu_ke ?>
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>Tanggal Periode</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_progres_per_kontruksi->periode_start ?> -
+                                <?= $key_data_kontruksi_progres_per_kontruksi->periode_stop ?>
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>Rencana Pengerjaan</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_progres_per_kontruksi->rencana_pekerjaan ?> %
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>Realisasi Pengerjaan</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_progres_per_kontruksi->realisasi_pekerjaan ?> %
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>Deviasi</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_progres_per_kontruksi->realisasi_pekerjaan - $key_data_kontruksi_progres_per_kontruksi->rencana_pekerjaan ?> %
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>Kendala dan tindakan yang dilakukan</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_progres_per_kontruksi->kendala_dan_tindakan ?>
+                            </div>
+
+                            <label class="col-sm-5 control-label"><b>File laporan</b></label>
+                            <div class="col-sm-7">
+                                <?= $key_data_kontruksi_progres_per_kontruksi->file_laporan ?>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <footer class="card-footer">
+                    <div class="row">
+                        <div class="col-md-12 text-end">
+                            <button type="submit" class="btn btn-danger">HAPUS</button>
+                            <button type="reset" class="btn btn-default modal-dismiss">Batal</button>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+        </form>
+    </div>
+<?php endforeach ?>

@@ -1,0 +1,93 @@
+<?php
+defined('BASEPATH') or exit('No direct script access allowed');
+
+class Kontruksi_detail extends CI_Controller
+{
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->load->model('kontruksi_model');
+    }
+
+    public function detail($id_kontruksi_paket)
+    {
+        $data['title'] = 'Detail Progres Kontruksi';
+
+        $data['list_data_kontruksi_paket_detail'] = $this->kontruksi_model->get_data_kontruksi_paket_detail($id_kontruksi_paket)->result();
+        $data['list_data_kontruksi_progres_per_kontruksi'] = $this->kontruksi_model->get_data_kontruksi_progres_per_kontruksi($id_kontruksi_paket)->result();
+        $data['list_data_kontruksi_dokumentasi'] = $this->kontruksi_model->get_data_kontruksi_dokumentasi()->result();
+
+        $this->load->view('../../templates/header', $data);
+        $this->load->view('../../templates/sidebar', $data);
+        $this->load->view('v_kontruksi_detail');
+        $this->load->view('../../templates/footer');
+    }
+
+
+    public function insert_progres_mingguan()
+    {
+        $nama_file_laporan = '';
+
+        if (!empty($_FILES['input_file_laporan']['name'])) {
+
+            $nama_file_laporan = md5(time());
+
+            $config['upload_path']          = './assets/kontruksi_laporan/';
+            $config['allowed_types']        = 'pdf';
+            $config['max_size']             = 10000;
+            $config['overwrite']            = TRUE;
+            $config['file_name']            = $nama_file_laporan;
+            $config['remove_spaces']        = TRUE;
+            // $config['max_width']            = 1024;
+            // $config['max_height']           = 768;
+
+            $this->load->library('upload', $config);
+            $this->upload->do_upload('input_file_laporan');
+
+            $nama_file_laporan = md5(time()) . '.pdf';
+        }
+
+        $id_kontruksi_paket = $this->input->post('input_id_kontruksi_paket');
+
+        $data_insert = array(
+            'id_kontruksi_paket' => $id_kontruksi_paket,
+            'minggu_ke' => $this->input->post('input_minggu_ke'),
+            'periode_start' => $this->input->post('input_tanggal_periode_mulai'),
+            'periode_stop' => $this->input->post('input_tanggal_periode_selesai'),
+            'rencana_pekerjaan' => $this->input->post('input_rencana_pekerjaan'),
+            'realisasi_pekerjaan' => $this->input->post('input_realisasi_pekerjaan'),
+            'kendala_dan_tindakan' => $this->input->post('input_kendala_dan_tindakan'),
+            'file_laporan' => $nama_file_laporan
+        );
+
+
+        $this->kontruksi_model->insert_data($data_insert, 'kontruksi_progres');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													PROGRES MINGGUAN BERHASIL DITAMBAHKAN !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+
+        redirect('kontruksi/kontruksi_detail/detail/' . $id_kontruksi_paket);
+    }
+
+    public function delete_progres_mingguan()
+    {
+        $id_kontruksi_paket = $this->input->post('input_id_kontruksi_paket');
+        $id_kontruksi_progres = $this->input->post('input_id_kontruksi_progres');
+        $nama_file_laporan = $this->input->post('input_file_laporan');
+
+        unlink('./assets/kontruksi_laporan/' . $nama_file_laporan);
+
+        $where_data = array('id_kontruksi_progres' => $id_kontruksi_progres);
+        $this->kontruksi_model->delete_data($where_data, 'kontruksi_progres');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													PROGRES MINGGUAN BERHASIL DIHAPUS !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+
+        redirect('kontruksi/kontruksi_detail/detail/' . $id_kontruksi_paket);
+    }
+}

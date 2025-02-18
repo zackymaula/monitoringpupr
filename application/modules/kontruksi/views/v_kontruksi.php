@@ -61,7 +61,7 @@ extract($user);
                                     <?php } ?>
                                 </td>
                                 <td>
-                                    <a href="<?= base_url('kontruksi/detail/') . $key_data_kontruksi_paket->id_kontruksi_paket ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-primary"></i>Detail</a><br>
+                                    <a href="<?= base_url('kontruksi/kontruksi_detail/detail/') . $key_data_kontruksi_paket->id_kontruksi_paket ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-primary"></i>Detail</a><br>
                                     <?php if ($key_data_kontruksi_paket->status_progres == 'Belum Selesai') { ?>
                                         <a href="#editPaket<?= $key_data_kontruksi_paket->id_kontruksi_paket ?>" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-xs btn-warning">Edit</a><br>
                                         <a href="#hapusPaket<?= $key_data_kontruksi_paket->id_kontruksi_paket ?>" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-xs btn-danger">Hapus</a>
