@@ -121,8 +121,6 @@ class Kontruksi_detail extends CI_Controller
             $nama_file_laporan = md5(time()) . '.pdf';
         }
 
-        // $id_kontruksi_paket = $this->input->post('input_id_kontruksi_paket');
-
         $data_update = array(
             'id_kontruksi_progres' => $this->input->post('input_id_kontruksi_progres'),
             'minggu_ke' => $this->input->post('input_minggu_ke'),
@@ -139,6 +137,32 @@ class Kontruksi_detail extends CI_Controller
 
         $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
 													PROGRES MINGGUAN BERHASIL DIUPDATE !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+
+        redirect('kontruksi/kontruksi_detail/detail/' . $id_kontruksi_paket);
+    }
+
+
+    public function update_status_paket()
+    {
+        $id_kontruksi_paket = $this->input->post('input_id_kontruksi_paket');
+        $status_progres = $this->input->post('input_status_progres_sekarang');
+        if ($status_progres == 'Selesai') {
+            $status_progres = 'Belum Selesai';
+        } else {
+            $status_progres = 'Selesai';
+        }
+
+        $data_update = array(
+            'id_kontruksi_paket' => $id_kontruksi_paket,
+            'status_progres' => $status_progres,
+        );
+
+        $this->kontruksi_model->update_data_kontruksi_paket($data_update, 'kontruksi_paket');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													PAKET BERHASIL DIRUBAH STATUSNYA !
 													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
 												</div>');
 

@@ -173,7 +173,7 @@
                                                     <?php };
                                                     endforeach; ?>
 
-                                                    <button type="button" class="mb-1 mt-1 me-1 btn btn-sm btn-default">+ Tambah Dokumentasi</button>
+                                                    <button type="button" class="mb-1 mt-1 me-1 btn btn-sm btn-default">+ Upload Gambar</button>
 
                                                 </div>
 
@@ -190,11 +190,11 @@
                     <hr>
 
                     <?php if ($key_data_kontruksi_paket_detail->status_progres == 'Selesai') { ?>
-                        <a href="#tambahPaketA" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-success">Rubah status pekerjaan ke BELUM SELESAI</a>
+                        <a href="#editStatusPaket" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-success">Rubah status pekerjaan ke BELUM SELESAI</a>
                     <?php } else { ?>
                         <a href="#tambahProgres" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-warning">Tambah Progres Mingguan</a>
                         <br>
-                        <a href="#tambahPaketB" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-success">Rubah status pekerjaan ke SELESAI</a>
+                        <a href="#editStatusPaket" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-success">Rubah status pekerjaan ke SELESAI</a>
                     <?php } ?>
 
                 </div>
@@ -306,7 +306,6 @@
     </form>
 </div>
 
-
 <!-- HAPUS PROGRES MINGGUAN -->
 <?php foreach ($list_data_kontruksi_progres_per_kontruksi as $key_data_kontruksi_progres_per_kontruksi) : ?>
     <div id="hapusProgres<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" class="modal-block modal-header-color modal-block-danger mfp-hide">
@@ -379,11 +378,11 @@
 
 <!-- EDIT PROGRES MINGGUAN -->
 <?php foreach ($list_data_kontruksi_progres_per_kontruksi as $key_data_kontruksi_progres_per_kontruksi) : ?>
-    <div id="editProgres<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" class="modal-block modal-header-color modal-block-danger mfp-hide">
+    <div id="editProgres<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" class="modal-block modal-header-color modal-block-warning mfp-hide">
         <form action="<?= base_url('kontruksi/kontruksi_detail/update_progres_mingguan') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk mengedit data?');" enctype="multipart/form-data">
             <section class="card">
                 <header class="card-header">
-                    <h2 class="card-title">Hapus Progres Mingguan</h2>
+                    <h2 class="card-title">Edit Progres Mingguan</h2>
                 </header>
                 <div class="card-body">
                     <div class="modal-wrapper">
@@ -477,7 +476,7 @@
                 <footer class="card-footer">
                     <div class="row">
                         <div class="col-md-12 text-end">
-                            <button type="submit" class="btn btn-danger">EDIT</button>
+                            <button type="submit" class="btn btn-warning">EDIT</button>
                             <button type="reset" class="btn btn-default modal-dismiss">Batal</button>
                         </div>
                     </div>
@@ -486,3 +485,43 @@
         </form>
     </div>
 <?php endforeach ?>
+
+<!-- GANTI STATUS PAKET -->
+<div id="editStatusPaket" class="modal-block modal-header-color modal-block-success mfp-hide">
+    <form action="<?= base_url('kontruksi/kontruksi_detail/update_status_paket') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk update status?');" enctype="multipart/form-data">
+        <section class="card">
+            <header class="card-header">
+                <h2 class="card-title">Rubah Status Pekerjaan</h2>
+            </header>
+            <div class="card-body">
+                <div class="modal-wrapper">
+
+                    <input type="text" name="input_id_kontruksi_paket" class="form-control" value="<?= $key_data_kontruksi_paket_detail->id_kontruksi_paket ?>" hidden>
+                    <input type="text" name="input_status_progres_sekarang" class="form-control" value="<?= $key_data_kontruksi_paket_detail->status_progres ?>" hidden>
+
+                    <div class="modal-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="modal-text">
+                        <p class="mb-0">
+                            <?php if ($key_data_kontruksi_paket_detail->status_progres == 'Selesai') { ?>
+                                Rubah status pekerjaan ke <b>BELUM SELESAI</b>
+                            <?php } else { ?>
+                                Rubah status pekerjaan ke <b>SELESAI</b>
+                            <?php } ?>
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+            <footer class="card-footer">
+                <div class="row">
+                    <div class="col-md-12 text-end">
+                        <button type="submit" class="btn btn-success">MENGUBAH</button>
+                        <button type="reset" class="btn btn-default modal-dismiss">Batal</button>
+                    </div>
+                </div>
+            </footer>
+        </section>
+    </form>
+</div>
