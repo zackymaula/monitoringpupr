@@ -75,4 +75,11 @@ class Kontruksi_model extends CI_Model
         $this->db->where('id_kontruksi_paket', $data['id_kontruksi_paket']);
         $this->db->update($table, $data);
     }
+
+    //UPDATE DATA KONTRUKSI PROGRES
+    public function update_data_kontruksi_progres($data, $table)
+    {
+        $this->db->where('id_kontruksi_progres', $data['id_kontruksi_progres']);
+        $this->db->update($table, $data);
+    }
 }

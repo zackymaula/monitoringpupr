@@ -90,4 +90,58 @@ class Kontruksi_detail extends CI_Controller
 
         redirect('kontruksi/kontruksi_detail/detail/' . $id_kontruksi_paket);
     }
+
+
+    public function update_progres_mingguan()
+    {
+        $id_kontruksi_paket = $this->input->post('input_id_kontruksi_paket');
+        $nama_file_laporan = $this->input->post('input_file_laporan_lama');
+
+        //$nama_file_laporan = '';
+
+        if (!empty($_FILES['input_file_laporan_baru']['name'])) {
+
+            //HAPUS YANG LAMA DAHULU
+            unlink('./assets/kontruksi_laporan/' . $nama_file_laporan);
+
+            $nama_file_laporan = md5(time());
+
+            $config['upload_path']          = './assets/kontruksi_laporan/';
+            $config['allowed_types']        = 'pdf';
+            $config['max_size']             = 10000;
+            $config['overwrite']            = TRUE;
+            $config['file_name']            = $nama_file_laporan;
+            $config['remove_spaces']        = TRUE;
+            // $config['max_width']            = 1024;
+            // $config['max_height']           = 768;
+
+            $this->load->library('upload', $config);
+            $this->upload->do_upload('input_file_laporan_baru');
+
+            $nama_file_laporan = md5(time()) . '.pdf';
+        }
+
+        // $id_kontruksi_paket = $this->input->post('input_id_kontruksi_paket');
+
+        $data_update = array(
+            'id_kontruksi_progres' => $this->input->post('input_id_kontruksi_progres'),
+            'minggu_ke' => $this->input->post('input_minggu_ke'),
+            'periode_start' => $this->input->post('input_tanggal_periode_mulai'),
+            'periode_stop' => $this->input->post('input_tanggal_periode_selesai'),
+            'rencana_pekerjaan' => $this->input->post('input_rencana_pekerjaan'),
+            'realisasi_pekerjaan' => $this->input->post('input_realisasi_pekerjaan'),
+            'kendala_dan_tindakan' => $this->input->post('input_kendala_dan_tindakan'),
+            'file_laporan' => $nama_file_laporan
+        );
+
+
+        $this->kontruksi_model->update_data_kontruksi_progres($data_update, 'kontruksi_progres');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													PROGRES MINGGUAN BERHASIL DIUPDATE !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+
+        redirect('kontruksi/kontruksi_detail/detail/' . $id_kontruksi_paket);
+    }
 }
