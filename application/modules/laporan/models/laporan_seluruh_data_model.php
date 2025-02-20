@@ -71,7 +71,48 @@ class Laporan_seluruh_data_model extends CI_Model
         'cv_alamat',
         'bast_nomor'
     ); //Sesuaikan dengan field
-    var $column_search = array('nama_bidang', 'nama'); //field yang diizin untuk pencarian 
+    var $column_search = array(
+        'nama_bidang',
+        'nip',
+        'nama',
+        'kode_rekening_program',
+        'nama_rekening_program',
+        'kode_rekening_kegiatan',
+        'nama_rekening_kegiatan',
+        'kode_rekening_kegiatan_sub',
+        'nama_rekening_kegiatan_sub',
+        'kode_rekening_belanja',
+        'nama_rekening_belanja',
+        'nama_rekening_belanja_sub',
+        'nama_rekening_belanja_sub_rincian',
+        'spesifikasi',
+        'tahun',
+        'nominal_anggaran',
+        'nominal_bulan_1',
+        'nominal_bulan_2',
+        'nominal_bulan_3',
+        'nominal_bulan_4',
+        'nominal_bulan_5',
+        'nominal_bulan_6',
+        'nominal_bulan_7',
+        'nominal_bulan_8',
+        'nominal_bulan_9',
+        'nominal_bulan_10',
+        'nominal_bulan_11',
+        'nominal_bulan_12',
+        'total_realisasi',
+        'sisa_anggaran',
+        'nilai_kontrak',
+        'spk_nomor',
+        'spk_tanggal',
+        'spmk_nomor',
+        'spmk_tanggal',
+        'spmk_tanggal_akhir',
+        'waktu_pengerjaan',
+        'cv_nama',
+        'cv_alamat',
+        'bast_nomor'
+    ); //field yang diizin untuk pencarian 
     var $order = array('nama_bidang' => 'asc'); // default order 
 
     private function _get_datatables_query()

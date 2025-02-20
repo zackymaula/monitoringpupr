@@ -500,11 +500,11 @@
     </div>
 </div>
 
-
-<hr width="100%" size="1" color="grey" noshade>
+<!-- 
+<hr width="100%" size="1" color="grey" noshade> -->
 
 <!-- STATISTIK -->
-<div class="row">
+<!-- <div class="row">
     <div class="col-md-12">
         <section class="card card-primary">
             <header class="card-header">
@@ -512,75 +512,97 @@
             </header>
             <div class="card-body">
 
-                <!-- Morris: Bar -->
                 <div class="chart chart-md" id="morrisBarRekap"></div>
                 <script type="text/javascript">
                     var morrisBarDataRekap = <?= $statistik_data_rekap_realisasi_total_per_bulan ?>
-                    // var morrisBarDataRekap = [{
-                    //     y: 'Januari',
-                    //     a: 10,
-                    //     b: 30,
-                    //     c: 10
-                    // }, {
-                    //     y: 'Februari',
-                    //     a: 100,
-                    //     b: 25,
-                    //     c: 100
-                    // }, {
-                    //     y: 'Maret',
-                    //     a: 60,
-                    //     b: 25,
-                    //     c: 60
-                    // }, {
-                    //     y: 'April',
-                    //     a: 75,
-                    //     b: 35,
-                    //     c: 75
-                    // }, {
-                    //     y: 'Mei',
-                    //     a: 90,
-                    //     b: 20,
-                    //     c: 90
-                    // }, {
-                    //     y: 'Juni',
-                    //     a: 75,
-                    //     b: 15,
-                    //     c: 75
-                    // }, {
-                    //     y: 'Juli',
-                    //     a: 50,
-                    //     b: 10,
-                    //     c: 50
-                    // }, {
-                    //     y: 'Agustus',
-                    //     a: 75,
-                    //     b: 25,
-                    //     c: 75
-                    // }, {
-                    //     y: 'September',
-                    //     a: 30,
-                    //     b: 10,
-                    //     c: 30
-                    // }, {
-                    //     y: 'Oktober',
-                    //     a: 75,
-                    //     b: 5,
-                    //     c: 75
-                    // }, {
-                    //     y: 'November',
-                    //     a: 60,
-                    //     b: 8,
-                    //     c: 60
-                    // }, {
-                    //     y: 'Desember',
-                    //     a: 75,
-                    //     b: 5,
-                    //     c: 75
-                    // }];
-
-                    // See: js/examples/examples.charts.js for more settings.
                 </script>
 
+            </div>
+        </section>
+    </div>
+</div> -->
+
+<hr width="100%" size="1" color="grey" noshade>
+
+<!-- STATISTIK -->
+<div class="row">
+    <div class="col-md-4">
+        <section class="card card-primary">
+            <header class="card-header">
+                <h2 class="card-title">RANGKUMAN PERSENTASE REALISASI <?= date("Y") ?></h2>
+            </header>
+            <div class="card-body">
+
+                <!-- Morris: Bar -->
+                <!-- <div class="chart chart-md" id="morrisBarRangkuman"></div> -->
+                <div class="chart chart-md" id="flotBarsRekapPersentase"></div>
+                <script type="text/javascript">
+                    var flotBarsRekapPersentaseData = <?= $statistik_data_rekap_realisasi_persentase ?>;
+
+                    // var morrisBarDataRangkuman = <?php // $statistik_data_rekap_realisasi_persentase 
+                                                    ?>;
+                    // [{
+                    //     y: 'Sekretariat',
+                    //     a: 10
+                    // }, {
+                    //     y: 'Tata Ruang',
+                    //     a: 100
+                    // }, {
+                    //     y: 'Cipta Karya',
+                    //     a: 60
+                    // }, {
+                    //     y: 'Bina Marga',
+                    //     a: 75
+                    // }, {
+                    //     y: 'Sumber Daya Air',
+                    //     a: 90
+                    // }];
+                </script>
+
+            </div>
+        </section>
+    </div>
+
+    <div class="col-md-8">
+        <section class="card card-primary">
+            <header class="card-header">
+                <h2 class="card-title">RANGKUMAN PERSENTASE REALISASI <?= date("Y") ?></h2>
+            </header>
+            <div class="card-body">
+                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0">
+
+                    <thead>
+                        <tr style="text-align: center;">
+                            <th style="background:#9acdfc;">BIDANG</th>
+                            <th style="background:#9acdfc;">ANGGARAN</th>
+                            <th style="background:#9acdfc;">REALISASI</th>
+                            <th style="background:#9acdfc;">SISA ANGGARAN</th>
+                            <th style="background:#9acdfc;">PERSENTASE REALISASI</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <?php foreach ($list_data_rekap_realisasi_persentase as $key_data_rekap_realisasi_persentase) : ?>
+                            <tr>
+                                <td><?= $key_data_rekap_realisasi_persentase->nama_bidang ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_persentase->total_anggaran, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_persentase->total_realisasi, 0, ",", ".") . ",-" ?></td>
+                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_persentase->total_sisa_anggaran, 0, ",", ".") . ",-" ?></td>
+                                <td><?= number_format($key_data_rekap_realisasi_persentase->persentase_realisasi_anggaran, 2, ",", "") . "%"  ?></td>
+                            </tr>
+                        <?php endforeach ?>
+                        <?php foreach ($list_data_rekap_realisasi_persentase_total as $key_data_rekap_realisasi_persentase_total) : ?>
+                            <tr style="font-weight: bold;">
+                                <td style="text-align: center; background:#fcfc9a; font-weight: bold;">JUMLAH</td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_persentase_total->total_anggaran, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_persentase_total->total_realisasi, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_persentase_total->total_sisa_anggaran, 0, ",", ".") . ",-" ?></td>
+                                <td style="background:#fcfc9a;"><?= number_format($key_data_rekap_realisasi_persentase_total->persentase_realisasi_anggaran, 2, ",", "") . "%"  ?></td>
+                            </tr>
+                        <?php endforeach ?>
+
+                    </tbody>
+                </table>
             </div>
         </section>
     </div>
@@ -673,92 +695,9 @@
 
 <hr width="100%" size="1" color="grey" noshade>
 
-<!-- STATISTIK -->
-<div class="row">
-    <div class="col-md-4">
-        <section class="card card-primary">
-            <header class="card-header">
-                <h2 class="card-title">RANGKUMAN PERSENTASE REALISASI <?= date("Y") ?></h2>
-            </header>
-            <div class="card-body">
 
-                <!-- Morris: Bar -->
-                <!-- <div class="chart chart-md" id="morrisBarRangkuman"></div> -->
-                <div class="chart chart-md" id="flotBarsRekapPersentase"></div>
-                <script type="text/javascript">
-                    var flotBarsRekapPersentaseData = <?= $statistik_data_rekap_realisasi_persentase ?>;
 
-                    // var morrisBarDataRangkuman = <?php // $statistik_data_rekap_realisasi_persentase 
-                                                    ?>;
-                    // [{
-                    //     y: 'Sekretariat',
-                    //     a: 10
-                    // }, {
-                    //     y: 'Tata Ruang',
-                    //     a: 100
-                    // }, {
-                    //     y: 'Cipta Karya',
-                    //     a: 60
-                    // }, {
-                    //     y: 'Bina Marga',
-                    //     a: 75
-                    // }, {
-                    //     y: 'Sumber Daya Air',
-                    //     a: 90
-                    // }];
-                </script>
-
-            </div>
-        </section>
-    </div>
-
-    <div class="col-md-8">
-        <section class="card card-primary">
-            <header class="card-header">
-                <h2 class="card-title">RANGKUMAN PERSENTASE REALISASI <?= date("Y") ?></h2>
-            </header>
-            <div class="card-body">
-                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0">
-
-                    <thead>
-                        <tr style="text-align: center;">
-                            <th style="background:#9acdfc;">BIDANG</th>
-                            <th style="background:#9acdfc;">ANGGARAN</th>
-                            <th style="background:#9acdfc;">REALISASI</th>
-                            <th style="background:#9acdfc;">SISA ANGGARAN</th>
-                            <th style="background:#9acdfc;">PERSENTASE REALISASI</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <?php foreach ($list_data_rekap_realisasi_persentase as $key_data_rekap_realisasi_persentase) : ?>
-                            <tr>
-                                <td><?= $key_data_rekap_realisasi_persentase->nama_bidang ?></td>
-                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_persentase->total_anggaran, 0, ",", ".") . ",-" ?></td>
-                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_persentase->total_realisasi, 0, ",", ".") . ",-" ?></td>
-                                <td><?= "Rp " . number_format($key_data_rekap_realisasi_persentase->total_sisa_anggaran, 0, ",", ".") . ",-" ?></td>
-                                <td><?= number_format($key_data_rekap_realisasi_persentase->persentase_realisasi_anggaran, 2, ",", "") . "%"  ?></td>
-                            </tr>
-                        <?php endforeach ?>
-                        <?php foreach ($list_data_rekap_realisasi_persentase_total as $key_data_rekap_realisasi_persentase_total) : ?>
-                            <tr style="font-weight: bold;">
-                                <td style="text-align: center; background:#fcfc9a; font-weight: bold;">JUMLAH</td>
-                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_persentase_total->total_anggaran, 0, ",", ".") . ",-" ?></td>
-                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_persentase_total->total_realisasi, 0, ",", ".") . ",-" ?></td>
-                                <td style="background:#fcfc9a;"><?= "Rp " . number_format($key_data_rekap_realisasi_persentase_total->total_sisa_anggaran, 0, ",", ".") . ",-" ?></td>
-                                <td style="background:#fcfc9a;"><?= number_format($key_data_rekap_realisasi_persentase_total->persentase_realisasi_anggaran, 2, ",", "") . "%"  ?></td>
-                            </tr>
-                        <?php endforeach ?>
-
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </div>
-</div>
-
-<hr width="100%" size="1" color="grey" noshade>
-
+<!-- LOAD DATA SEMUANYA MANUAL - BUKAN SERVERSIDE -->
 <!-- <div class="row">
     <div class="col">
         <section class="card card-primary">
@@ -887,8 +826,8 @@
                 </a>
 
                 <!-- <hr> -->
-                <!-- <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-tabletools"> -->
-                <!-- <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="data_laporan_seluruhnya">
+                <!-- LOAD DATA SEMUANYA PAKAI SERVERSIDE -->
+                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="data_laporan_seluruhnya">
 
                     <thead>
                         <tr>
@@ -935,7 +874,7 @@
                             <th>NOMOR BAST</th>
                         </tr>
                     </thead>
-                </table> -->
+                </table>
             </div>
         </section>
     </div>

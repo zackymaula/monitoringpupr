@@ -231,6 +231,7 @@ class Laporan_model extends CI_Model
         return $this->db->get();
     }
 
+    //LEMOOOTTTTT
     public function get_data_statistik_rekap_realisasi_total_per_bulan()
     {
         $tahun_default = date("Y");

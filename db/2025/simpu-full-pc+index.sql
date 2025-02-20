@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Waktu pembuatan: 18 Feb 2025 pada 04.22
+-- Waktu pembuatan: 20 Feb 2025 pada 02.36
 -- Versi server: 10.4.32-MariaDB
 -- Versi PHP: 8.0.30
 
@@ -3746,7 +3746,7 @@ INSERT INTO `kontruksi_paket` (`id_kontruksi_paket`, `id_bidang`, `nama_paket`, 
 (3, 5, 'Pembangunan Plengsengan Kali Kandang Kel. Ngletih', 'Tender', 'CV. KENCONO WUNGU', 'CV. ZONA CIPTA ENGINEERING', '319600000', 90, '02/08/2024', '29/11/2024', 'kontruksi', 2024, 'Selesai'),
 (4, 3, 'Rehabilitasi Pagar Makodim 0809 Kediri', 'PL', 'CV. GARGA SADARA', 'CV. ALFA RIZKY CONSULTANT', '189322300', 60, '23/07/2024', '20/09/2024', 'kontruksi', 2024, 'Belum Selesai'),
 (5, 3, 'Rehabilitasi Gedung Kantor Dinas Kearsipan dan Perpustakaan Kota Kediri', 'PL', 'CV. FALLAH CONSTRUCTION', 'CV.ZONA CIPTA ENGINEERING', '197283450', 90, '23/07/2024', '20/10/2024', 'kontruksi', 2024, 'Selesai'),
-(6, 5, 'asd', 'PL', 'asdA', 'asdA', '1000', 100, '12/12/2001', '12/12/2001', 'kontruksi', 2025, 'Belum Selesai'),
+(6, 5, 'asdA', 'PL', 'asdA', 'asdA', '1000', 100, '12/12/2001', '12/12/2001', 'kontruksi', 2025, 'Belum Selesai'),
 (11, 5, 'asdX', 'PL', 'asd', 'asd', '100', 10, '12/12/2000', '12/12/2000', 'kontruksi', 2000, 'Belum Selesai'),
 (12, 5, 'asdM', 'PL', 'asd', 'asd', '100', 10, '12/12/2000', '12/12/2000', 'kontruksi', 2000, 'Belum Selesai');
 
@@ -3775,7 +3775,11 @@ CREATE TABLE `kontruksi_progres` (
 INSERT INTO `kontruksi_progres` (`id_kontruksi_progres`, `id_kontruksi_paket`, `minggu_ke`, `periode_start`, `periode_stop`, `rencana_pekerjaan`, `realisasi_pekerjaan`, `kendala_dan_tindakan`, `file_laporan`) VALUES
 (1, 1, 1, '08/08/2024', '11/08/2024', '0.119', '0.00', 'Lokasi yang sulit. Perijinan mobilisasi dan pempatan material, Lokasi yang sulit. Perijinan mobilisasi dan pempatan material, Lokasi yang sulit. Perijinan mobilisasi dan pempatan material,', 'contoh-file.pdf'),
 (2, 1, 2, '12/08/2024', '18/08/2024', '0.525', '2.567', NULL, 'contoh-file.pdf'),
-(3, 1, 3, '19/08/2024', '25/08/2024', '1.896', '5.519', NULL, 'contoh-file.pdf');
+(3, 1, 3, '19/08/2024', '25/08/2024', '1.896', '5.519', NULL, 'contoh-file.pdf'),
+(4, 1, 4, '10/10/2000', '20/10/2000', '10', '9', 'Aman', NULL),
+(15, 6, 1, '10/10/2000', '20/10/2000', '0.001', '0.2', '-', '3639a404e9edcade0541795864dda2ed.pdf'),
+(16, 6, 2, '10/10/2002', '20/10/2002', '20', '30', 'XX', 'adca02d3771e4f21afe446776c7f50da.pdf'),
+(17, 6, 3, '10/10/2000', '20/10/2000', '4', '3', '', '500cd824542f31a24d0d6861e130fe04.pdf');
 
 -- --------------------------------------------------------
 
@@ -28759,7 +28763,7 @@ ALTER TABLE `kontruksi_paket`
 -- AUTO_INCREMENT untuk tabel `kontruksi_progres`
 --
 ALTER TABLE `kontruksi_progres`
-  MODIFY `id_kontruksi_progres` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_kontruksi_progres` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT untuk tabel `logs`

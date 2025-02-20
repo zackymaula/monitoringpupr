@@ -1,3 +1,77 @@
+<style>
+    /* body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        } */
+    .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        max-width: 800px;
+    }
+
+    .gallery-item {
+        position: relative;
+    }
+
+    .gallery-item img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .delete-btn {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        background-color: red;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 25px;
+        height: 25px;
+        cursor: pointer;
+        font-size: 14px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    .lightbox {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .lightbox img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 8px;
+    }
+
+    .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 30px;
+        color: white;
+        cursor: pointer;
+    }
+</style>
+
 <div class="row">
     <div class="col-lg-12">
 
@@ -153,8 +227,8 @@
                                             <div class="card-body">
 
                                                 <b>DOKUMENTASI</b>
-                                                <div class="popup-gallery row">
 
+                                                <div class="gallery" id="gallery">
                                                     <?php
                                                     $no = 0;
                                                     foreach ($list_data_kontruksi_dokumentasi as $key_data_kontruksi_dokumentasi) :
@@ -162,20 +236,19 @@
 
                                                             $no++; ?>
 
-                                                            <a class="col-xs-4 col-auto mb-1 me-1" href="<?= base_url('assets/kontruksi_foto/') . $key_data_kontruksi_dokumentasi->nama_file ?>" title="Gambar <?= $no ?>">
-                                                                <div class="img-fluid">
-                                                                    <img src="<?= base_url('assets/kontruksi_foto/') . $key_data_kontruksi_dokumentasi->nama_file ?>" width="105">
+                                                            <div class="gallery-item">
+                                                                <img src="<?= base_url('assets/kontruksi_foto/') . $key_data_kontruksi_dokumentasi->nama_file ?>" alt="Gambar <?= $no ?>" onclick="openLightbox(this.src)">
+                                                                <!-- <button class="delete-btn" onclick="deleteImage(this)">×</button> -->
+                                                                <a href="#" class="delete-btn" onclick="deleteImage(this)">×</a>
+                                                            </div>
 
-                                                                </div>
-                                                            </a>
-
-                                                            <!-- <a type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-danger">Hapus</a> -->
                                                     <?php };
                                                     endforeach; ?>
 
-                                                    <button type="button" class="mb-1 mt-1 me-1 btn btn-sm btn-default">+ Upload Gambar</button>
-
                                                 </div>
+
+                                                <a href="#uploadGambar<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-default">+ Upload Gambar</a>
+
 
                                             </div>
                                         </section>
@@ -201,6 +274,7 @@
         </section>
     </div>
 </div>
+
 
 <!-- INPUT PROGRES MINGGUAN -->
 <div id="tambahProgres" class="modal-block modal-header-color modal-block-success mfp-hide">
@@ -525,3 +599,71 @@
         </section>
     </form>
 </div>
+
+<!-- UPLOAD GAMBAR PROGRES MINGGUAN -->
+<?php foreach ($list_data_kontruksi_progres_per_kontruksi as $key_data_kontruksi_progres_per_kontruksi) : ?>
+    <div id="uploadGambar<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" class="modal-block modal-header-color modal-block-success mfp-hide">
+        <form action="<?= base_url('kontruksi/kontruksi_detail/upload_gambar_progres_mingguan') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menyimpan data?');" enctype="multipart/form-data">
+            <section class="card">
+                <header class="card-header">
+                    <h2 class="card-title">Tambah Progres Mingguan</h2>
+                </header>
+                <div class="card-body">
+                    <div class="modal-wrapper">
+
+                        <input type="text" name="input_id_kontruksi_paket" class="form-control" value="<?= $key_data_kontruksi_paket_detail->id_kontruksi_paket ?>" hidden>
+                        <input type="text" name="input_id_kontruksi_progres" class="form-control" value="<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" hidden>
+
+                        <div class="form-group row pb-3">
+                            <label class="col-sm-3 control-label text-sm-end pt-2"><b>File gambar</b></label>
+                            <div class="col-sm-9">
+                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                    <div class="input-append">
+                                        <div class="uneditable-input">
+                                            <i class="fas fa-file fileupload-exists"></i>
+                                            <span class="fileupload-preview"></span>
+                                        </div>
+                                        <span class="btn btn-default btn-file">
+                                            <span class="fileupload-exists">Ganti</span>
+                                            <span class="fileupload-new">Pilih gambar</span>
+                                            <input type="file" name="input_file_gambar" accept=".jpg,.jpeg" required />
+                                        </span>
+                                        <a href="#" class="btn btn-default fileupload-exists" data-dismiss="fileupload">Hapus</a>
+                                    </div>
+                                </div>
+
+                                <span class="help-block">Max 5 MB</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <footer class="card-footer">
+                    <div class="row">
+                        <div class="col-md-12 text-end">
+                            <button type="submit" class="btn btn-success">UPLOAD</button>
+                            <button type="reset" class="btn btn-default modal-dismiss">Batal</button>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+        </form>
+    </div>
+<?php endforeach ?>
+
+<!-- UNTUK TAMPILAN MENGAMBANG GALERY -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="">
+</div>
+
+<script>
+    function openLightbox(src) {
+        document.getElementById('lightbox-img').src = src;
+        document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').style.display = 'none';
+    }
+</script>

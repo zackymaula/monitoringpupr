@@ -1,6 +1,4 @@
-<!-- <script>
-    // new DataTable('#example');
-
+<script>
     $(document).ready(function() {
 
         // CARA 1 - Datatables ServerSide
@@ -9,7 +7,8 @@
         //     'processing': true,
         //     'serverSide': true,
         //     'serverMethod': 'post',
-        //     "ajax": "<?php echo base_url('laporan/data_laporan_seluruhnya_Ajax') ?>",
+        //     "ajax": "<?php //echo base_url('laporan/data_laporan_seluruhnya_Ajax') 
+                        ?>",
         //     "columns": [{
         //         "data": "nama_bidang"
         //     }, {
@@ -50,13 +49,10 @@
 
         });
     });
-</script> -->
+</script>
 
 
 <script>
-    /*
-			Morris: Bar
-			*/
     if ($('#morrisBarRekap').get(0)) {
         Morris.Bar({
             resize: true,

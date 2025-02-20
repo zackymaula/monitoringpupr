@@ -24,7 +24,7 @@ class Laporan extends CI_Controller
         $data['list_data_rekap_realisasi_persentase'] = $this->laporan_model->get_data_rekap_realisasi_persentase()->result();
         $data['list_data_rekap_realisasi_persentase_total'] = $this->laporan_model->get_data_rekap_realisasi_persentase_total()->result();
 
-        $data['statistik_data_rekap_realisasi_total_per_bulan'] =  $this->statistik_rekap_realisasi_total_per_bulan();
+        // $data['statistik_data_rekap_realisasi_total_per_bulan'] =  $this->statistik_rekap_realisasi_total_per_bulan(); //LEMOOOTTTT
         $data['statistik_data_rekap_realisasi_persentase'] =  $this->statistik_rekap_realisasi_persentase();
 
         $data['anggaran_total'] = $this->laporan_model->get_total_anggaran($tahun_default)->result();
@@ -114,22 +114,22 @@ class Laporan extends CI_Controller
                 $row[] = $field->nama_rekening_belanja_sub_rincian;
                 $row[] = $field->spesifikasi;
                 $row[] = $field->tahun;
-                $row[] = $field->nominal_anggaran;
-                $row[] = $field->nominal_bulan_1;
-                $row[] = $field->nominal_bulan_2;
-                $row[] = $field->nominal_bulan_3;
-                $row[] = $field->nominal_bulan_4;
-                $row[] = $field->nominal_bulan_5;
-                $row[] = $field->nominal_bulan_6;
-                $row[] = $field->nominal_bulan_7;
-                $row[] = $field->nominal_bulan_8;
-                $row[] = $field->nominal_bulan_9;
-                $row[] = $field->nominal_bulan_10;
-                $row[] = $field->nominal_bulan_11;
-                $row[] = $field->nominal_bulan_12;
-                $row[] = $field->total_realisasi;
-                $row[] = $field->sisa_anggaran;
-                $row[] = $field->nilai_kontrak;
+                $row[] = "Rp " . number_format($field->nominal_anggaran, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->nominal_bulan_1, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->nominal_bulan_2, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->nominal_bulan_3, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->nominal_bulan_4, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->nominal_bulan_5, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->nominal_bulan_6, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->nominal_bulan_7, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->nominal_bulan_8, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->nominal_bulan_9, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->nominal_bulan_10, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->nominal_bulan_11, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->nominal_bulan_12, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->total_realisasi, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->sisa_anggaran, 0, ",", ".") . ",-";
+                $row[] = "Rp " . number_format($field->nilai_kontrak, 0, ",", ".") . ",-";
                 $row[] = $field->spk_nomor;
                 $row[] = $field->spk_tanggal;
                 $row[] = $field->spmk_nomor;
@@ -141,9 +141,6 @@ class Laporan extends CI_Controller
                 $row[] = $field->bast_nomor;
                 $data[] = $row;
             }
-
-
-
 
             $output = array(
                 "draw" => $_POST['draw'],
@@ -178,28 +175,6 @@ class Laporan extends CI_Controller
 
         return json_encode($array_statistik_rekap_realisasi_total_per_bulan, JSON_PRETTY_PRINT);
     }
-
-    // TRICK FROM ChatGPT
-    // function statistik_rekap_realisasi_total_per_bulan()
-    // {
-    //     $data = [
-    //         ['y' => 'Januari2', 'a' => 200, 'b' => 30, 'c' => 10],
-    //         ['y' => 'Februari', 'a' => 100, 'b' => 25, 'c' => 100],
-    //         ['y' => 'Maret', 'a' => 60, 'b' => 25, 'c' => 60],
-    //         ['y' => 'April', 'a' => 75, 'b' => 35, 'c' => 75],
-    //         ['y' => 'Mei', 'a' => 90, 'b' => 20, 'c' => 90],
-    //         ['y' => 'Juni', 'a' => 75, 'b' => 15, 'c' => 75],
-    //         ['y' => 'Juli', 'a' => 50, 'b' => 10, 'c' => 50],
-    //         ['y' => 'Agustus', 'a' => 75, 'b' => 25, 'c' => 75],
-    //         ['y' => 'September', 'a' => 30, 'b' => 10, 'c' => 30],
-    //         ['y' => 'Oktober', 'a' => 75, 'b' => 5, 'c' => 75],
-    //         ['y' => 'November', 'a' => 60, 'b' => 8, 'c' => 60],
-    //         ['y' => 'Desember', 'a' => 75, 'b' => 5, 'c' => 75],
-    //     ];
-
-    //     // echo json_encode($data, JSON_PRETTY_PRINT);
-    //     return json_encode($data, JSON_PRETTY_PRINT);
-    // }
 
     function statistik_rekap_realisasi_persentase()
     {

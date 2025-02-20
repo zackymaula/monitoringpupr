@@ -30,3 +30,5 @@ SET GLOBAL sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
         atau bisa beli langsung Synologi (hardware langsung ada softwarenya)
     atau pakai CasaOS (fitur lebih flexible)
     #CARI SPECS SERVER NAS
+
+#TANYA KE KOMINFO

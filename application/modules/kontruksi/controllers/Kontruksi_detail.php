@@ -31,7 +31,7 @@ class Kontruksi_detail extends CI_Controller
 
         if (!empty($_FILES['input_file_laporan']['name'])) {
 
-            $nama_file_laporan = md5(time());
+            $nama_file_laporan = md5(time() + rand(10, 10000));
 
             $config['upload_path']          = './assets/kontruksi_laporan/';
             $config['allowed_types']        = 'pdf';
@@ -45,7 +45,7 @@ class Kontruksi_detail extends CI_Controller
             $this->load->library('upload', $config);
             $this->upload->do_upload('input_file_laporan');
 
-            $nama_file_laporan = md5(time()) . '.pdf';
+            $nama_file_laporan_save = $nama_file_laporan . '.pdf';
         }
 
         $id_kontruksi_paket = $this->input->post('input_id_kontruksi_paket');
@@ -58,7 +58,7 @@ class Kontruksi_detail extends CI_Controller
             'rencana_pekerjaan' => $this->input->post('input_rencana_pekerjaan'),
             'realisasi_pekerjaan' => $this->input->post('input_realisasi_pekerjaan'),
             'kendala_dan_tindakan' => $this->input->post('input_kendala_dan_tindakan'),
-            'file_laporan' => $nama_file_laporan
+            'file_laporan' => $nama_file_laporan_save
         );
 
 
@@ -104,7 +104,7 @@ class Kontruksi_detail extends CI_Controller
             //HAPUS YANG LAMA DAHULU
             unlink('./assets/kontruksi_laporan/' . $nama_file_laporan);
 
-            $nama_file_laporan = md5(time());
+            $nama_file_laporan = md5(time() + rand(10, 10000));
 
             $config['upload_path']          = './assets/kontruksi_laporan/';
             $config['allowed_types']        = 'pdf';
@@ -118,7 +118,7 @@ class Kontruksi_detail extends CI_Controller
             $this->load->library('upload', $config);
             $this->upload->do_upload('input_file_laporan_baru');
 
-            $nama_file_laporan = md5(time()) . '.pdf';
+            $nama_file_laporan_save = $nama_file_laporan . '.pdf';
         }
 
         $data_update = array(
@@ -129,7 +129,7 @@ class Kontruksi_detail extends CI_Controller
             'rencana_pekerjaan' => $this->input->post('input_rencana_pekerjaan'),
             'realisasi_pekerjaan' => $this->input->post('input_realisasi_pekerjaan'),
             'kendala_dan_tindakan' => $this->input->post('input_kendala_dan_tindakan'),
-            'file_laporan' => $nama_file_laporan
+            'file_laporan' => $nama_file_laporan_save
         );
 
 
@@ -163,6 +163,51 @@ class Kontruksi_detail extends CI_Controller
 
         $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
 													PAKET BERHASIL DIRUBAH STATUSNYA !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+
+        redirect('kontruksi/kontruksi_detail/detail/' . $id_kontruksi_paket);
+    }
+
+    public function upload_gambar_progres_mingguan()
+    {
+        $nama_file_gambar = '';
+
+        if (!empty($_FILES['input_file_gambar']['name'])) {
+
+            // $file_name = $_FILES['userfile']['name'];
+            $file_ext = pathinfo($_FILES['input_file_gambar']['name'], PATHINFO_EXTENSION);
+
+            $nama_file_gambar = md5(time() + rand(10, 10000));
+
+            $config['upload_path']          = './assets/kontruksi_foto/';
+            $config['allowed_types']        = 'jpg|jpeg|png';
+            $config['max_size']             = 10000;
+            $config['overwrite']            = TRUE;
+            $config['file_name']            = $nama_file_gambar;
+            $config['remove_spaces']        = TRUE;
+            // $config['max_width']            = 1024;
+            // $config['max_height']           = 768;
+
+            $this->load->library('upload', $config);
+            $this->upload->do_upload('input_file_gambar');
+
+            $nama_file_gambar_save = $nama_file_gambar . '.' . $file_ext;
+        }
+
+        $id_kontruksi_paket = $this->input->post('input_id_kontruksi_paket');
+        $id_kontruksi_progres = $this->input->post('input_id_kontruksi_progres');
+
+        $data_insert = array(
+            'id_kontruksi_progres' => $id_kontruksi_progres,
+            'nama_file' => $nama_file_gambar_save
+        );
+
+
+        $this->kontruksi_model->insert_data($data_insert, 'kontruksi_dokumentasi');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+													DOKUMENTASI BERHASIL DIUPLOAD !
 													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
 												</div>');
 

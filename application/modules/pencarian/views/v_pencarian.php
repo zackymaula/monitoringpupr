@@ -1,0 +1,128 @@
+<!-- DOWNLOAD EXCEL -->
+<div class="row">
+    <div class="col">
+        <section class="card card-primary">
+            <header class="card-header">
+                <h2 class="card-title">REKAP SEMUA DATA</h2>
+            </header>
+            <div class="card-body">
+
+                <!-- <hr> -->
+                <!-- LOAD DATA SEMUANYA PAKAI SERVERSIDE -->
+                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="data_laporan_seluruhnya">
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>BIDANG</th>
+                            <th>NIP PPTK</th>
+                            <th>NAMA PPTK</th>
+                            <th>KODE REKENING PROGRAM</th>
+                            <th>NAMA PROGRAM</th>
+                            <th>KODE REKENING KEGIATAN</th>
+                            <th>NAMA KEGIATAN</th>
+                            <th>KODE REKENING SUB KEGIATAN</th>
+                            <th>NAMA SUB KEGIATAN</th>
+                            <th>KODE REKENING BELANJA</th>
+                            <th>NAMA BELANJA</th>
+                            <th>SUB BELANJA</th>
+                            <th>RINCIAN</th>
+                            <th>SPESIFIKASI</th>
+                            <th>TAHUN</th>
+                            <th>ANGGARAN</th>
+                            <th>JANUARI</th>
+                            <th>FEBRUARI</th>
+                            <th>MARET</th>
+                            <th>APRIL</th>
+                            <th>MEI</th>
+                            <th>JUNI</th>
+                            <th>JULI</th>
+                            <th>AGUSTUS</th>
+                            <th>SEPTEMBER</th>
+                            <th>OKTOBER</th>
+                            <th>NOVEMBER</th>
+                            <th>DESEMBER</th>
+                            <th>TOTAL REALISASI</th>
+                            <th>SISA ANGGARAN</th>
+                            <th>NILAI KONTRAK</th>
+                            <th>NOMOR SPK</th>
+                            <th>TANGGAL SPK</th>
+                            <th>NOMOR SPMK</th>
+                            <th>TANGGAL SPMK</th>
+                            <th>TANGGAL AKHIR SPMK</th>
+                            <th>WAKTU PENGERJAAN</th>
+                            <th>NAMA CV</th>
+                            <th>ALAMAT CV</th>
+                            <th>NOMOR BAST</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <section class="card card-primary">
+            <header class="card-header">
+                <h2 class="card-title">Per Sub Kegiatan</h2>
+            </header>
+            <div class="card-body">
+
+                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-tabletools">
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>BIDANG</th>
+                            <th>PROGRAM</th>
+                            <th>KEGIATAN</th>
+                            <th>SUB KEGIATAN</th>
+                            <th>ANGGARAN</th>
+                            <th>REALISASI</th>
+                            <th>SISA ANGGARAN</th>
+                            <th>TAHUN</th>
+                            <th>Edit</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <?php
+                        $no = 0;
+                        foreach ($list_kegiatan_sub as $key_kegiatan_sub) :
+                            $no++; ?>
+                            <tr>
+                                <td><?= $no ?></td>
+                                <td><?= $key_kegiatan_sub->nama_bidang ?></td>
+                                <td>
+                                    <b><i><?= $key_kegiatan_sub->kode_rekening_program ?></i></b>
+                                    <br>
+                                    <?= $key_kegiatan_sub->nama_rekening_program ?>
+                                </td>
+                                <td>
+                                    <b><i><?= $key_kegiatan_sub->kode_rekening_kegiatan ?></i></b>
+                                    <br><?= $key_kegiatan_sub->nama_rekening_kegiatan ?>
+                                </td>
+                                <td>
+                                    <b><i><?= $key_kegiatan_sub->kode_rekening_kegiatan_sub ?></i></b>
+                                    <br><?= $key_kegiatan_sub->nama_rekening_kegiatan_sub ?>
+                                </td>
+                                <td><?= "Rp " . number_format($key_kegiatan_sub->total_rekening_kegiatan_sub, 0, ",", ".") . ",-"  ?></td>
+                                <td><?= "Rp " . number_format($key_kegiatan_sub->total_realisasi_rekening_kegiatan_sub, 0, ",", ".") . ",-"  ?></td>
+                                <td><?= "Rp " . number_format($key_kegiatan_sub->total_sisa_rekening_kegiatan_sub, 0, ",", ".") . ",-"  ?></td>
+                                <td><?= $key_kegiatan_sub->tahun ?></td>
+                                <td><a href="<?= base_url('pencarian/sub_kegiatan_detail/') .
+                                                    $key_kegiatan_sub->id_bidang . '-' .
+                                                    $key_kegiatan_sub->id_rekening_program . '-' .
+                                                    $key_kegiatan_sub->id_rekening_kegiatan . '-' .
+                                                    $key_kegiatan_sub->id_rekening_kegiatan_sub . '-' .
+                                                    $key_kegiatan_sub->tahun ?>"><i class="fa-solid fa-gear"></i></a></td> <!-- | <a href="#"><i class="fa-solid fa-trash"></i></a> -->
+                            </tr>
+                        <?php endforeach ?>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
