@@ -78,15 +78,25 @@ class Kontruksi_detail extends CI_Controller
         $id_kontruksi_progres = $this->input->post('input_id_kontruksi_progres');
         $nama_file_laporan = $this->input->post('input_file_laporan');
 
+        //PROSES HAPUS DATA PADA GAMBAR-GAMBAR DOKUMENTASI
+        $list_data_kontruksi_dokumentasi_per_progres = $this->kontruksi_model->get_data_kontruksi_dokumentasi_per_progres($id_kontruksi_progres)->result();
+        foreach ($list_data_kontruksi_dokumentasi_per_progres as $key) :
+            unlink('./assets/kontruksi_foto/' . $key->nama_file);
+        endforeach;
+        $where_data_dokumentasi = array('id_kontruksi_progres' => $id_kontruksi_progres);
+        $this->kontruksi_model->delete_data($where_data_dokumentasi, 'kontruksi_dokumentasi');
+
+        //HAPUS FILE LAPORAN MINGGUAN
         unlink('./assets/kontruksi_laporan/' . $nama_file_laporan);
 
-        $where_data = array('id_kontruksi_progres' => $id_kontruksi_progres);
-        $this->kontruksi_model->delete_data($where_data, 'kontruksi_progres');
+        //HAPUS DATA PROGRES MINGGUAN
+        $where_data_progres_mingguan = array('id_kontruksi_progres' => $id_kontruksi_progres);
+        $this->kontruksi_model->delete_data($where_data_progres_mingguan, 'kontruksi_progres');
 
         $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-													PROGRES MINGGUAN BERHASIL DIHAPUS !
-													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
-												</div>');
+        											PROGRES MINGGUAN BERHASIL DIHAPUS !
+        											<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+        										</div>');
 
         redirect('kontruksi/kontruksi_detail/detail/' . $id_kontruksi_paket);
     }
@@ -208,6 +218,23 @@ class Kontruksi_detail extends CI_Controller
 
         $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
 													DOKUMENTASI BERHASIL DIUPLOAD !
+													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+												</div>');
+
+        redirect('kontruksi/kontruksi_detail/detail/' . $id_kontruksi_paket);
+    }
+
+    public function delete_gambar_progres_mingguan($id)
+    {
+        list($id_kontruksi_paket, $id_kontruksi_dokumentasi, $nama_file) = explode('-', $id);
+
+        unlink('./assets/kontruksi_foto/' . $nama_file);
+
+        $where_data = array('id_kontruksi_dokumentasi' => $id_kontruksi_dokumentasi);
+        $this->kontruksi_model->delete_data($where_data, 'kontruksi_dokumentasi');
+
+        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
+												    DOKUMENTASI BERHASIL DIHAPUS !
 													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
 												</div>');
 

@@ -239,7 +239,11 @@
                                                             <div class="gallery-item">
                                                                 <img src="<?= base_url('assets/kontruksi_foto/') . $key_data_kontruksi_dokumentasi->nama_file ?>" alt="Gambar <?= $no ?>" onclick="openLightbox(this.src)">
                                                                 <!-- <button class="delete-btn" onclick="deleteImage(this)">×</button> -->
-                                                                <a href="#" class="delete-btn" onclick="deleteImage(this)">×</a>
+                                                                <a href="<?= base_url('kontruksi/kontruksi_detail/delete_gambar_progres_mingguan/') .
+                                                                                $key_data_kontruksi_paket_detail->id_kontruksi_paket . '-' .
+                                                                                //$key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres . '-' .
+                                                                                $key_data_kontruksi_dokumentasi->id_kontruksi_dokumentasi . '-' .
+                                                                                $key_data_kontruksi_dokumentasi->nama_file ?>" class="delete-btn" onclick="return confirm('Yakin untuk menghapus gambar?');">×</a>
                                                             </div>
 
                                                     <?php };
