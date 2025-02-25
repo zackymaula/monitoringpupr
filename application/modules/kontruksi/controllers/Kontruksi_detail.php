@@ -216,10 +216,16 @@ class Kontruksi_detail extends CI_Controller
 
         $this->kontruksi_model->insert_data($data_insert, 'kontruksi_dokumentasi');
 
-        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-													DOKUMENTASI BERHASIL DIUPLOAD !
-													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
-												</div>');
+        $this->session->set_flashdata('pesan', '<div class="toast-container">
+                                                    <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
+                                                        <div class="d-flex">
+                                                            <div class="toast-body">
+                                                                DOKUMENTASI BERHASIL DIUPLOAD !
+                                                            </div>
+                                                            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>');
 
         redirect('kontruksi/kontruksi_detail/detail/' . $id_kontruksi_paket);
     }
@@ -233,10 +239,16 @@ class Kontruksi_detail extends CI_Controller
         $where_data = array('id_kontruksi_dokumentasi' => $id_kontruksi_dokumentasi);
         $this->kontruksi_model->delete_data($where_data, 'kontruksi_dokumentasi');
 
-        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-												    DOKUMENTASI BERHASIL DIHAPUS !
-													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
-												</div>');
+        $this->session->set_flashdata('pesan', '<div class="toast-container">
+                                                    <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
+                                                        <div class="d-flex">
+                                                            <div class="toast-body">
+                                                                DOKUMENTASI BERHASIL DIHAPUS !
+                                                            </div>
+                                                            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>');
 
         redirect('kontruksi/kontruksi_detail/detail/' . $id_kontruksi_paket);
     }

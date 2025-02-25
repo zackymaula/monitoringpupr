@@ -68,6 +68,20 @@ class Kontruksi extends CI_Controller
 
     public function delete_data_paket_progres_dan_dokumentasi($id_kontruksi_paket)
     {
+        //PROSES HAPUS DATA PADA GAMBAR-GAMBAR DOKUMENTASI
+        $list_data_kontruksi_full = $this->kontruksi_model->get_data_kontruksi_full($id_kontruksi_paket)->result();
+        foreach ($list_data_kontruksi_full as $key) :
+
+            unlink('./assets/kontruksi_foto/' . $key->nama_file_dokumentasi);
+            $where_data_dokumentasi = array('id_kontruksi_progres' =>  $key->id_kontruksi_progres);
+            $this->kontruksi_model->delete_data($where_data_dokumentasi, 'kontruksi_dokumentasi');
+
+            unlink('./assets/kontruksi_laporan/' . $key->file_laporan);
+            $where_data_progres = array('id_kontruksi_paket' => $id_kontruksi_paket);
+            $this->kontruksi_model->delete_data($where_data_progres, 'kontruksi_progres');
+
+        endforeach;
+
         $where_data = array('id_kontruksi_paket' => $id_kontruksi_paket);
         $this->kontruksi_model->delete_data($where_data, 'kontruksi_paket');
 

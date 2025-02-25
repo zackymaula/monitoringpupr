@@ -73,6 +73,22 @@ if (!$this->session->userdata('user')) {
 	<!-- <link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css" />
 	<link rel="stylesheet" href="https://cdn.datatables.net/buttons/3.2.1/css/buttons.dataTables.css" /> -->
 
+	<!-- ALERT NOTIF CUSTOME -->
+	<style>
+		.toast-container {
+			position: fixed;
+			top: 20px;
+			right: 20px;
+			z-index: 1050;
+		}
+
+		.toast {
+			background-color: rgba(40, 167, 69, 0.8) !important;
+			/* Transparan dengan warna hijau */
+			color: white;
+		}
+	</style>
+
 </head>
 
 <body>

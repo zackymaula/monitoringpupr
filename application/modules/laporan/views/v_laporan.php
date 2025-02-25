@@ -827,7 +827,7 @@
 
                 <!-- <hr> -->
                 <!-- LOAD DATA SEMUANYA PAKAI SERVERSIDE -->
-                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="data_laporan_seluruhnya">
+                <!-- <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="data_laporan_seluruhnya">
 
                     <thead>
                         <tr>
@@ -874,7 +874,7 @@
                             <th>NOMOR BAST</th>
                         </tr>
                     </thead>
-                </table>
+                </table> -->
             </div>
         </section>
     </div>

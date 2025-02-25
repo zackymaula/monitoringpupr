@@ -114,7 +114,16 @@
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.notifications.js"></script>
 		<script src="<?= base_url('assets/template') ?>/js/examples/examples.lightbox.js"></script>
 
-
+		<!-- ALERT NOTIF CUSTOME -->
+		<script>
+			document.addEventListener("DOMContentLoaded", function() {
+				var toastEl = document.getElementById('liveToast');
+				var toast = new bootstrap.Toast(toastEl, {
+					delay: 3000
+				});
+				toast.show();
+			});
+		</script>
 
 
 		<!-- 

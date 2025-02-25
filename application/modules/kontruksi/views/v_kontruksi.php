@@ -31,6 +31,9 @@ extract($user);
                             <th>SPMK MULAI</th>
                             <th>SPMK SELESAI</th>
                             <th>TAHUN</th>
+                            <th>RENCANA PEKERJAAN (%)</th>
+                            <th>REALISASI PEKERJAAN (%)</th>
+                            <th>DEVIASI (%)</th>
                             <th>STATUS PROGRES</th>
                             <th>Detail</th>
                         </tr>
@@ -53,6 +56,9 @@ extract($user);
                                 <td><?= $key_data_kontruksi_paket->tanggal_spmk_mulai ?></td>
                                 <td><?= $key_data_kontruksi_paket->tanggal_spmk_selesai ?></td>
                                 <td><?= $key_data_kontruksi_paket->tahun_kontruksi ?></td>
+                                <td><?= $key_data_kontruksi_paket->rencana_pekerjaan_terakhir ?> %</td>
+                                <td><?= $key_data_kontruksi_paket->realisasi_pekerjaan_terakhir ?> %</td>
+                                <td><?= $key_data_kontruksi_paket->realisasi_pekerjaan_terakhir - $key_data_kontruksi_paket->rencana_pekerjaan_terakhir ?> %</td>
                                 <td>
                                     <?php if ($key_data_kontruksi_paket->status_progres == 'Selesai') { ?>
                                         <span class="badge badge-success"><?= $key_data_kontruksi_paket->status_progres ?></span>
@@ -60,6 +66,13 @@ extract($user);
                                         <span class="badge badge-danger"><?= $key_data_kontruksi_paket->status_progres ?></span>
                                     <?php } ?>
                                 </td>
+                                <!-- <td>
+                                    <div class="progress progress-md progress-half-rounded m-2 light">
+                                        <div class="progress-bar" role="progressbar" aria-valuenow="<?= $key_data_kontruksi_paket->realisasi_pekerjaan_terakhir ?>" aria-valuemin="0" aria-valuemax="100" style="width: <?= $key_data_kontruksi_paket->realisasi_pekerjaan_terakhir ?>%;">
+                                            <?= $key_data_kontruksi_paket->realisasi_pekerjaan_terakhir ?> %
+                                        </div>
+                                    </div>
+                                </td> -->
                                 <td>
                                     <a href="<?= base_url('kontruksi/kontruksi_detail/detail/') . $key_data_kontruksi_paket->id_kontruksi_paket ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-primary"></i>Detail</a><br>
                                     <?php if ($key_data_kontruksi_paket->status_progres == 'Belum Selesai') { ?>

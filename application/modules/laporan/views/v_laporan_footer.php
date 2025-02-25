@@ -1,4 +1,4 @@
-<script>
+<!-- <script>
     $(document).ready(function() {
 
         // CARA 1 - Datatables ServerSide
@@ -49,7 +49,7 @@
 
         });
     });
-</script>
+</script> -->
 
 
 <script>

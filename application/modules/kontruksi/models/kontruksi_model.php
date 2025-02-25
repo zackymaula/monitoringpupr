@@ -18,9 +18,12 @@ class Kontruksi_model extends CI_Model
         if ($hak_akses == '1' or $hak_akses == '2') {
             //VIEW ALL DATA
             $this->db->select('*')
-                ->from('kontruksi_paket')
-                ->join('bidang', 'kontruksi_paket.id_bidang = bidang.id_bidang')
-                ->order_by('kontruksi_paket.status_progres', 'ASC');
+                ->from('view_kontruksi')
+                ->order_by('status_progres', 'ASC');
+            // $this->db->select('*')
+            //     ->from('kontruksi_paket')
+            //     ->join('bidang', 'kontruksi_paket.id_bidang = bidang.id_bidang')
+            //     ->order_by('kontruksi_paket.status_progres', 'ASC');
             return $this->db->get();
         } else {
             //VIEW SESUAI BIDANG
@@ -89,5 +92,16 @@ class Kontruksi_model extends CI_Model
     {
         $this->db->where('id_kontruksi_progres', $data['id_kontruksi_progres']);
         $this->db->update($table, $data);
+    }
+
+    //
+    public function get_data_kontruksi_full($id_kontruksi_paket)
+    {
+        $this->db->select('kp.id_kontruksi_paket, kpr.id_kontruksi_progres, kpr.file_laporan, kd.id_kontruksi_dokumentasi, kd.nama_file AS nama_file_dokumentasi')
+            ->from('kontruksi_paket kp')
+            ->join('kontruksi_progres kpr', 'kp.id_kontruksi_paket = kpr.id_kontruksi_paket', 'left')
+            ->join('kontruksi_dokumentasi kd', 'kpr.id_kontruksi_progres = kd.id_kontruksi_progres', 'left')
+            ->where('kp.id_kontruksi_paket', $id_kontruksi_paket);
+        return $this->db->get();
     }
 }
