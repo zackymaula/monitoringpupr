@@ -52,7 +52,7 @@ extract($user);
 							</li>
 						<?php } ?>
 
-						<?php if ($hak_akses == '1' or $hak_akses == '3') { ?>
+						<?php if ($hak_akses == '1') { ?>
 							<li class="nav-parent">
 								<a class="nav-link" href="#">
 									<i class="fa-solid fa-money-check-dollar" aria-hidden="true"></i>

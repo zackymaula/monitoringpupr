@@ -1,9 +1,3 @@
-# PROSES PENCARIAN
-    yang lebih detail lagi
-
-# PROGRESS PEMBANGUNAN
-    data dari Google Drive
-
 # TARGET
     fokus ngisinya di per SUB KEGIATAN per BULAN
     perbandingannya REALISASI
@@ -32,10 +26,14 @@ SET GLOBAL sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
     #CARI SPECS SERVER NAS
 
 #TANYA KE KOMINFO
-    - Form pengajuan pasang website? ke pak bayu
-    - Pasang web profile wordpres boleh nggak? ke pak bayu
-    - Server PU bisa ditambahkan harddsik nggak? ke mas ibad
     - Paling ini kedepan ada beberapa aplikasi lagi pak, 
         aplikasi Arsip Digital, 
         aplikasi Realisasi, 
         aplikasi Proger Paket Pekerjaan
+        web Profile
+
+
+//=================================
+
+Buat contoh beberapa template Web Profile
+Buat beberapa foto

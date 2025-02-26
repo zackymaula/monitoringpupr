@@ -28,10 +28,14 @@ class Kontruksi_model extends CI_Model
         } else {
             //VIEW SESUAI BIDANG
             $this->db->select('*')
-                ->from('kontruksi_paket')
-                ->join('bidang', 'kontruksi_paket.id_bidang = bidang.id_bidang')
-                ->where('kontruksi_paket.id_bidang', $id_bidang)
-                ->order_by('kontruksi_paket.status_progres', 'ASC');
+                ->from('view_kontruksi')
+                ->where('id_bidang', $id_bidang)
+                ->order_by('status_progres', 'ASC');
+            // $this->db->select('*')
+            //     ->from('kontruksi_paket')
+            //     ->join('bidang', 'kontruksi_paket.id_bidang = bidang.id_bidang')
+            //     ->where('kontruksi_paket.id_bidang', $id_bidang)
+            //     ->order_by('kontruksi_paket.status_progres', 'ASC');
             return $this->db->get();
         }
     }
