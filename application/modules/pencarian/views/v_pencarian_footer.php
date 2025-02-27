@@ -41,11 +41,11 @@
 
             scrollX: true,
 
-            layout: {
-                topStart: {
-                    buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
-                }
-            }
+            // layout: {
+            //     topStart: {
+            //         buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
+            //     }
+            // }
 
         });
     });

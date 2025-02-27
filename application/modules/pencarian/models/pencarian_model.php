@@ -13,6 +13,8 @@ class Pencarian_model extends CI_Model
     {
         $this->db->select('view_anggaran_detail.id_bidang, 
                             view_anggaran_detail.nama_bidang,
+                            view_anggaran_detail.nip, 
+                            view_anggaran_detail.nama,
                             view_anggaran_detail.id_rekening_program, 
                             view_anggaran_detail.kode_rekening_program, 
                             view_anggaran_detail.nama_rekening_program,

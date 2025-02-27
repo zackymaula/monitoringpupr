@@ -51,10 +51,16 @@ class Realisasi extends CI_Controller
 
         $this->realisasi_model->update_data_realisasi_rincian($data_update, 'realisasi_rincian');
 
-        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-													DATA REALISASI BERHASIL DIUPDATE !
-													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
-												</div>');
+        $this->session->set_flashdata('pesan', '<div class="toast-container">
+                                                    <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
+                                                        <div class="d-flex">
+                                                            <div class="toast-body">
+                                                                DATA REALISASI BERHASIL DIUPDATE !
+                                                            </div>
+                                                            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>');
 
         redirect('realisasi/belanja_detail/' . $id);
     }
@@ -78,10 +84,16 @@ class Realisasi extends CI_Controller
 
         $this->realisasi_model->update_data_kontrak($data_update, 'kontrak');
 
-        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-													DATA KONTRAK BERHASIL DIUPDATE !
-													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
-												</div>');
+        $this->session->set_flashdata('pesan', '<div class="toast-container">
+                                                    <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
+                                                        <div class="d-flex">
+                                                            <div class="toast-body">
+                                                                DATA KONTRAK BERHASIL DIUPDATE !
+                                                            </div>
+                                                            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>');
 
         redirect('realisasi/belanja_detail/' . $id);
     }

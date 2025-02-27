@@ -16,6 +16,7 @@ class Login extends CI_Controller
 			redirect('beranda');
 		} else {
 			$this->load->view('v_login');
+			// $this->load->view('v_login_maintenance');
 		}
 	}
 

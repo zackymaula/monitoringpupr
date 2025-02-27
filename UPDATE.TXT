@@ -1,5 +1,16 @@
 # LOGIN
-    pilihan tahun di awal
+    pilihan tahun di awal ?? 
+    enak nggak
+
+# Progres Kontruksi - PENCARIAN DOUBLE
+	Bidang + Nama + Tahun Pengadaan
+
+# Progres Kontruksi - Kendala dan tindakan dipisah
+	Kendala
+	Tindak lanjut
+
+# Input realisasi gaji dan tunjangan
+    Januari dan Februari
 
 # TARGET
     fokus ngisinya di per SUB KEGIATAN per BULAN
@@ -47,3 +58,9 @@ http://localhost/template/client/Ezy/multi-purpose-8.html
     Headernya logo di tengah
 http://localhost/template/client/Ezy/multi-purpose-12.html
     Footernya logo di tengah
+
+
+//===================
+
+
+
