@@ -1,3 +1,6 @@
+# LOGIN
+    pilihan tahun di awal
+
 # TARGET
     fokus ngisinya di per SUB KEGIATAN per BULAN
     perbandingannya REALISASI
@@ -37,3 +40,10 @@ SET GLOBAL sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
 
 Buat contoh beberapa template Web Profile
 Buat beberapa foto
+
+http://localhost/template/client/Ezy/multi-purpose-5.html
+    Slidenya bagus
+http://localhost/template/client/Ezy/multi-purpose-8.html
+    Headernya logo di tengah
+http://localhost/template/client/Ezy/multi-purpose-12.html
+    Footernya logo di tengah

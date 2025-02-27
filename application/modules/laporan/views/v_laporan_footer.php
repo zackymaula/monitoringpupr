@@ -29,7 +29,8 @@
             "order": [],
 
             "ajax": {
-                "url": "<?= base_url('laporan/data_laporan_seluruhnya_Ajax') ?>",
+                "url": "<?php //echo base_url('laporan/data_laporan_seluruhnya_Ajax') 
+                        ?>",
                 "type": "POST"
             },
 
