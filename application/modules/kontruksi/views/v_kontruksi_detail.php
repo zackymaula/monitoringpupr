@@ -194,8 +194,12 @@
                                                             <td><?= $key_data_kontruksi_progres_per_kontruksi->realisasi_pekerjaan - $key_data_kontruksi_progres_per_kontruksi->rencana_pekerjaan ?> %</td>
                                                         </tr>
                                                         <tr>
-                                                            <td><b>Kendala dan tindakan yang dilakukan</b></td>
-                                                            <td><?= $key_data_kontruksi_progres_per_kontruksi->kendala_dan_tindakan ?></td>
+                                                            <td><b>Kendala</b></td>
+                                                            <td><?= $key_data_kontruksi_progres_per_kontruksi->kendala ?></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><b>Tindak Lanjut</b></td>
+                                                            <td><?= $key_data_kontruksi_progres_per_kontruksi->tindak_lanjut ?></td>
                                                         </tr>
                                                         <tr>
                                                             <td><b>Laporan</b></td>
@@ -341,9 +345,17 @@
                     </div>
 
                     <div class="form-group row pb-3">
-                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Kendala dan tindakan yang dilakukan</b></label>
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Kendala</b></label>
                         <div class="col-sm-9">
-                            <textarea name="input_kendala_dan_tindakan" class="form-control" rows="3" id="input" data-plugin-textarea-autosize></textarea>
+                            <textarea name="input_kendala" class="form-control" rows="3" id="input" data-plugin-textarea-autosize></textarea>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group row pb-3">
+                        <label class="col-sm-3 control-label text-sm-end pt-2"><b>Tindak Lanjut</b></label>
+                        <div class="col-sm-9">
+                            <textarea name="input_tindak_lanjut" class="form-control" rows="3" id="input" data-plugin-textarea-autosize></textarea>
                         </div>
                     </div>
 
@@ -427,16 +439,6 @@
                                 <?= $key_data_kontruksi_progres_per_kontruksi->realisasi_pekerjaan - $key_data_kontruksi_progres_per_kontruksi->rencana_pekerjaan ?> %
                             </div>
 
-                            <label class="col-sm-5 control-label"><b>Kendala dan tindakan yang dilakukan</b></label>
-                            <div class="col-sm-7">
-                                <?= $key_data_kontruksi_progres_per_kontruksi->kendala_dan_tindakan ?>
-                            </div>
-
-                            <label class="col-sm-5 control-label"><b>File laporan</b></label>
-                            <div class="col-sm-7">
-                                <?= $key_data_kontruksi_progres_per_kontruksi->file_laporan ?>
-                            </div>
-
                         </div>
                     </div>
                 </div>
@@ -518,9 +520,16 @@
                         </div>
 
                         <div class="form-group row pb-3">
-                            <label class="col-sm-3 control-label text-sm-end pt-2"><b>Kendala dan tindakan yang dilakukan</b></label>
+                            <label class="col-sm-3 control-label text-sm-end pt-2"><b>Kendala</b></label>
                             <div class="col-sm-9">
-                                <textarea name="input_kendala_dan_tindakan" class="form-control" rows="3" id="input" data-plugin-textarea-autosize><?= $key_data_kontruksi_progres_per_kontruksi->kendala_dan_tindakan ?></textarea>
+                                <textarea name="input_kendala" class="form-control" rows="3" id="input" data-plugin-textarea-autosize><?= $key_data_kontruksi_progres_per_kontruksi->kendala ?></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group row pb-3">
+                            <label class="col-sm-3 control-label text-sm-end pt-2"><b>Tindak Lanjur</b></label>
+                            <div class="col-sm-9">
+                                <textarea name="input_tindak_lanjut" class="form-control" rows="3" id="input" data-plugin-textarea-autosize><?= $key_data_kontruksi_progres_per_kontruksi->tindak_lanjut ?></textarea>
                             </div>
                         </div>
 

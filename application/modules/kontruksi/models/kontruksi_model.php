@@ -98,7 +98,7 @@ class Kontruksi_model extends CI_Model
         $this->db->update($table, $data);
     }
 
-    //
+    //UNTUK PROSES DELETE PAKET
     public function get_data_kontruksi_full($id_kontruksi_paket)
     {
         $this->db->select('kp.id_kontruksi_paket, kpr.id_kontruksi_progres, kpr.file_laporan, kd.id_kontruksi_dokumentasi, kd.nama_file AS nama_file_dokumentasi')

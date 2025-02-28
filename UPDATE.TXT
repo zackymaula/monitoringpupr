@@ -5,12 +5,11 @@
 # Progres Kontruksi - PENCARIAN DOUBLE
 	Bidang + Nama + Tahun Pengadaan
 
-# Progres Kontruksi - Kendala dan tindakan dipisah
-	Kendala
-	Tindak lanjut
-
 # Input realisasi gaji dan tunjangan
     Januari dan Februari
+
+# Input realisasi
+    tapi memakai kuitansi
 
 # TARGET
     fokus ngisinya di per SUB KEGIATAN per BULAN

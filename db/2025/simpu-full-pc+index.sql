@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Waktu pembuatan: 20 Feb 2025 pada 02.36
+-- Waktu pembuatan: 28 Feb 2025 pada 08.43
 -- Versi server: 10.4.32-MariaDB
 -- Versi PHP: 8.0.30
 
@@ -3745,10 +3745,7 @@ INSERT INTO `kontruksi_paket` (`id_kontruksi_paket`, `id_bidang`, `nama_paket`, 
 (2, 5, 'Pembangunan Plengsengan Bawang - Betet', 'PL', 'CV. SHAFA', 'CV. DAWS ARCHITECTS', '198654000', 90, '29/07/2024', '26/10/2024', 'kontruksi', 2024, 'Belum Selesai'),
 (3, 5, 'Pembangunan Plengsengan Kali Kandang Kel. Ngletih', 'Tender', 'CV. KENCONO WUNGU', 'CV. ZONA CIPTA ENGINEERING', '319600000', 90, '02/08/2024', '29/11/2024', 'kontruksi', 2024, 'Selesai'),
 (4, 3, 'Rehabilitasi Pagar Makodim 0809 Kediri', 'PL', 'CV. GARGA SADARA', 'CV. ALFA RIZKY CONSULTANT', '189322300', 60, '23/07/2024', '20/09/2024', 'kontruksi', 2024, 'Belum Selesai'),
-(5, 3, 'Rehabilitasi Gedung Kantor Dinas Kearsipan dan Perpustakaan Kota Kediri', 'PL', 'CV. FALLAH CONSTRUCTION', 'CV.ZONA CIPTA ENGINEERING', '197283450', 90, '23/07/2024', '20/10/2024', 'kontruksi', 2024, 'Selesai'),
-(6, 5, 'asdA', 'PL', 'asdA', 'asdA', '1000', 100, '12/12/2001', '12/12/2001', 'kontruksi', 2025, 'Belum Selesai'),
-(11, 5, 'asdX', 'PL', 'asd', 'asd', '100', 10, '12/12/2000', '12/12/2000', 'kontruksi', 2000, 'Belum Selesai'),
-(12, 5, 'asdM', 'PL', 'asd', 'asd', '100', 10, '12/12/2000', '12/12/2000', 'kontruksi', 2000, 'Belum Selesai');
+(5, 3, 'Rehabilitasi Gedung Kantor Dinas Kearsipan dan Perpustakaan Kota Kediri', 'PL', 'CV. FALLAH CONSTRUCTION', 'CV.ZONA CIPTA ENGINEERING', '197283450', 90, '23/07/2024', '20/10/2024', 'kontruksi', 2024, 'Selesai');
 
 -- --------------------------------------------------------
 
@@ -3764,7 +3761,8 @@ CREATE TABLE `kontruksi_progres` (
   `periode_stop` char(30) DEFAULT NULL,
   `rencana_pekerjaan` char(10) DEFAULT NULL,
   `realisasi_pekerjaan` char(10) DEFAULT NULL,
-  `kendala_dan_tindakan` text DEFAULT NULL,
+  `kendala` text DEFAULT NULL,
+  `tindak_lanjut` text DEFAULT NULL,
   `file_laporan` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -3772,14 +3770,11 @@ CREATE TABLE `kontruksi_progres` (
 -- Dumping data untuk tabel `kontruksi_progres`
 --
 
-INSERT INTO `kontruksi_progres` (`id_kontruksi_progres`, `id_kontruksi_paket`, `minggu_ke`, `periode_start`, `periode_stop`, `rencana_pekerjaan`, `realisasi_pekerjaan`, `kendala_dan_tindakan`, `file_laporan`) VALUES
-(1, 1, 1, '08/08/2024', '11/08/2024', '0.119', '0.00', 'Lokasi yang sulit. Perijinan mobilisasi dan pempatan material, Lokasi yang sulit. Perijinan mobilisasi dan pempatan material, Lokasi yang sulit. Perijinan mobilisasi dan pempatan material,', 'contoh-file.pdf'),
-(2, 1, 2, '12/08/2024', '18/08/2024', '0.525', '2.567', NULL, 'contoh-file.pdf'),
-(3, 1, 3, '19/08/2024', '25/08/2024', '1.896', '5.519', NULL, 'contoh-file.pdf'),
-(4, 1, 4, '10/10/2000', '20/10/2000', '10', '9', 'Aman', NULL),
-(15, 6, 1, '10/10/2000', '20/10/2000', '0.001', '0.2', '-', '3639a404e9edcade0541795864dda2ed.pdf'),
-(16, 6, 2, '10/10/2002', '20/10/2002', '20', '30', 'XX', 'adca02d3771e4f21afe446776c7f50da.pdf'),
-(17, 6, 3, '10/10/2000', '20/10/2000', '4', '3', '', '500cd824542f31a24d0d6861e130fe04.pdf');
+INSERT INTO `kontruksi_progres` (`id_kontruksi_progres`, `id_kontruksi_paket`, `minggu_ke`, `periode_start`, `periode_stop`, `rencana_pekerjaan`, `realisasi_pekerjaan`, `kendala`, `tindak_lanjut`, `file_laporan`) VALUES
+(1, 1, 1, '08/08/2024', '11/08/2024', '0.119', '0.00', 'Lokasi yang sulit', 'Perijinan mobilisasi dan pempatan material', 'contoh-file.pdf'),
+(2, 1, 2, '12/08/2024', '18/08/2024', '0.525', '2.567', NULL, NULL, 'contoh-file.pdf'),
+(3, 1, 3, '19/08/2024', '25/08/2024', '1.896', '5.519', NULL, NULL, 'contoh-file.pdf'),
+(21, 1, 4, '10/10/2000', '20/10/2001', '20', '30', 'asd', 'asd', NULL);
 
 -- --------------------------------------------------------
 
@@ -6017,8 +6012,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (346, 29, NULL, '0', NULL),
 (347, 29, NULL, '0', NULL),
 (348, 29, NULL, '0', NULL),
-(349, 30, NULL, '0', NULL),
-(350, 30, NULL, '0', NULL),
+(349, 30, NULL, '265153600', NULL),
+(350, 30, NULL, '262270000', NULL),
 (351, 30, NULL, '0', NULL),
 (352, 30, NULL, '0', NULL),
 (353, 30, NULL, '0', NULL),
@@ -6029,8 +6024,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (358, 30, NULL, '0', NULL),
 (359, 30, NULL, '0', NULL),
 (360, 30, NULL, '0', NULL),
-(361, 31, NULL, '0', NULL),
-(362, 31, NULL, '0', NULL),
+(361, 31, NULL, '18876800', NULL),
+(362, 31, NULL, '18876800', NULL),
 (363, 31, NULL, '0', NULL),
 (364, 31, NULL, '0', NULL),
 (365, 31, NULL, '0', NULL),
@@ -6041,8 +6036,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (370, 31, NULL, '0', NULL),
 (371, 31, NULL, '0', NULL),
 (372, 31, NULL, '0', NULL),
-(373, 32, NULL, '0', NULL),
-(374, 32, NULL, '0', NULL),
+(373, 32, NULL, '29710248', NULL),
+(374, 32, NULL, '29354382', NULL),
 (375, 32, NULL, '0', NULL),
 (376, 32, NULL, '0', NULL),
 (377, 32, NULL, '0', NULL),
@@ -6053,8 +6048,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (382, 32, NULL, '0', NULL),
 (383, 32, NULL, '0', NULL),
 (384, 32, NULL, '0', NULL),
-(385, 33, NULL, '0', NULL),
-(386, 33, NULL, '0', NULL),
+(385, 33, NULL, '2008928', NULL),
+(386, 33, NULL, '2008928', NULL),
 (387, 33, NULL, '0', NULL),
 (388, 33, NULL, '0', NULL),
 (389, 33, NULL, '0', NULL),
@@ -6065,8 +6060,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (394, 33, NULL, '0', NULL),
 (395, 33, NULL, '0', NULL),
 (396, 33, NULL, '0', NULL),
-(397, 34, NULL, '0', NULL),
-(398, 34, NULL, '0', NULL),
+(397, 34, NULL, '11120000', NULL),
+(398, 34, NULL, '11120000', NULL),
 (399, 34, NULL, '0', NULL),
 (400, 34, NULL, '0', NULL),
 (401, 34, NULL, '0', NULL),
@@ -6089,8 +6084,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (418, 35, NULL, '0', NULL),
 (419, 35, NULL, '0', NULL),
 (420, 35, NULL, '0', NULL),
-(421, 36, NULL, '0', NULL),
-(422, 36, NULL, '0', NULL),
+(421, 36, NULL, '9390000', NULL),
+(422, 36, NULL, '9205000', NULL),
 (423, 36, NULL, '0', NULL),
 (424, 36, NULL, '0', NULL),
 (425, 36, NULL, '0', NULL),
@@ -6101,8 +6096,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (430, 36, NULL, '0', NULL),
 (431, 36, NULL, '0', NULL),
 (432, 36, NULL, '0', NULL),
-(433, 37, NULL, '0', NULL),
-(434, 37, NULL, '0', NULL),
+(433, 37, NULL, '1105000', NULL),
+(434, 37, NULL, '1105000', NULL),
 (435, 37, NULL, '0', NULL),
 (436, 37, NULL, '0', NULL),
 (437, 37, NULL, '0', NULL),
@@ -6113,8 +6108,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (442, 37, NULL, '0', NULL),
 (443, 37, NULL, '0', NULL),
 (444, 37, NULL, '0', NULL),
-(445, 38, NULL, '0', NULL),
-(446, 38, NULL, '0', NULL),
+(445, 38, NULL, '15932400', NULL),
+(446, 38, NULL, '15715140', NULL),
 (447, 38, NULL, '0', NULL),
 (448, 38, NULL, '0', NULL),
 (449, 38, NULL, '0', NULL),
@@ -6125,8 +6120,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (454, 38, NULL, '0', NULL),
 (455, 38, NULL, '0', NULL),
 (456, 38, NULL, '0', NULL),
-(457, 39, NULL, '0', NULL),
-(458, 39, NULL, '0', NULL),
+(457, 39, NULL, '1303560', NULL),
+(458, 39, NULL, '1303560', NULL),
 (459, 39, NULL, '0', NULL),
 (460, 39, NULL, '0', NULL),
 (461, 39, NULL, '0', NULL),
@@ -6137,8 +6132,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (466, 39, NULL, '0', NULL),
 (467, 39, NULL, '0', NULL),
 (468, 39, NULL, '0', NULL),
-(469, 40, NULL, '0', NULL),
-(470, 40, NULL, '0', NULL),
+(469, 40, NULL, '312495', NULL),
+(470, 40, NULL, '312495', NULL),
 (471, 40, NULL, '0', NULL),
 (472, 40, NULL, '0', NULL),
 (473, 40, NULL, '0', NULL),
@@ -6161,8 +6156,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (490, 41, NULL, '0', NULL),
 (491, 41, NULL, '0', NULL),
 (492, 41, NULL, '0', NULL),
-(493, 42, NULL, '0', NULL),
-(494, 42, NULL, '0', NULL),
+(493, 42, NULL, '3827', NULL),
+(494, 42, NULL, '3752', NULL),
 (495, 42, NULL, '0', NULL),
 (496, 42, NULL, '0', NULL),
 (497, 42, NULL, '0', NULL),
@@ -6173,8 +6168,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (502, 42, NULL, '0', NULL),
 (503, 42, NULL, '0', NULL),
 (504, 42, NULL, '0', NULL),
-(505, 43, NULL, '0', NULL),
-(506, 43, NULL, '0', NULL),
+(505, 43, NULL, '404', NULL),
+(506, 43, NULL, '404', NULL),
 (507, 43, NULL, '0', NULL),
 (508, 43, NULL, '0', NULL),
 (509, 43, NULL, '0', NULL),
@@ -6185,8 +6180,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (514, 43, NULL, '0', NULL),
 (515, 43, NULL, '0', NULL),
 (516, 43, NULL, '0', NULL),
-(517, 44, NULL, '0', NULL),
-(518, 44, NULL, '0', NULL),
+(517, 44, NULL, '12614958', NULL),
+(518, 44, NULL, '21919792', NULL),
 (519, 44, NULL, '0', NULL),
 (520, 44, NULL, '0', NULL),
 (521, 44, NULL, '0', NULL),
@@ -6197,8 +6192,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (526, 44, NULL, '0', NULL),
 (527, 44, NULL, '0', NULL),
 (528, 44, NULL, '0', NULL),
-(529, 45, NULL, '0', NULL),
-(530, 45, NULL, '0', NULL),
+(529, 45, NULL, '879628', NULL),
+(530, 45, NULL, '1525628', NULL),
 (531, 45, NULL, '0', NULL),
 (532, 45, NULL, '0', NULL),
 (533, 45, NULL, '0', NULL),
@@ -6209,8 +6204,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (538, 45, NULL, '0', NULL),
 (539, 45, NULL, '0', NULL),
 (540, 45, NULL, '0', NULL),
-(541, 46, NULL, '0', NULL),
-(542, 46, NULL, '0', NULL),
+(541, 46, NULL, '625938', NULL),
+(542, 46, NULL, '619017', NULL),
 (543, 46, NULL, '0', NULL),
 (544, 46, NULL, '0', NULL),
 (545, 46, NULL, '0', NULL),
@@ -6221,8 +6216,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (550, 46, NULL, '0', NULL),
 (551, 46, NULL, '0', NULL),
 (552, 46, NULL, '0', NULL),
-(553, 47, NULL, '0', NULL),
-(554, 47, NULL, '0', NULL),
+(553, 47, NULL, '45306', NULL),
+(554, 47, NULL, '45306', NULL),
 (555, 47, NULL, '0', NULL),
 (556, 47, NULL, '0', NULL),
 (557, 47, NULL, '0', NULL),
@@ -6233,8 +6228,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (562, 47, NULL, '0', NULL),
 (563, 47, NULL, '0', NULL),
 (564, 47, NULL, '0', NULL),
-(565, 48, NULL, '0', NULL),
-(566, 48, NULL, '0', NULL),
+(565, 48, NULL, '1877820', NULL),
+(566, 48, NULL, '1857058', NULL),
 (567, 48, NULL, '0', NULL),
 (568, 48, NULL, '0', NULL),
 (569, 48, NULL, '0', NULL),
@@ -6245,8 +6240,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (574, 48, NULL, '0', NULL),
 (575, 48, NULL, '0', NULL),
 (576, 48, NULL, '0', NULL),
-(577, 49, NULL, '0', NULL),
-(578, 49, NULL, '0', NULL),
+(577, 49, NULL, '135913', NULL),
+(578, 49, NULL, '135913', NULL),
 (579, 49, NULL, '0', NULL),
 (580, 49, NULL, '0', NULL),
 (581, 49, NULL, '0', NULL),
@@ -6282,7 +6277,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (611, 51, NULL, '0', NULL),
 (612, 51, NULL, '0', NULL),
 (613, 52, NULL, '0', NULL),
-(614, 52, NULL, '0', NULL),
+(614, 52, NULL, '205711985', NULL),
 (615, 52, NULL, '0', NULL),
 (616, 52, NULL, '0', NULL),
 (617, 52, NULL, '0', NULL),
@@ -6294,7 +6289,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (623, 52, NULL, '0', NULL),
 (624, 52, NULL, '0', NULL),
 (625, 53, NULL, '0', NULL),
-(626, 53, NULL, '0', NULL),
+(626, 53, NULL, '17607500', NULL),
 (627, 53, NULL, '0', NULL),
 (628, 53, NULL, '0', NULL),
 (629, 53, NULL, '0', NULL),
@@ -6306,7 +6301,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (635, 53, NULL, '0', NULL),
 (636, 53, NULL, '0', NULL),
 (637, 54, NULL, '0', NULL),
-(638, 54, NULL, '0', NULL),
+(638, 54, NULL, '56153500', NULL),
 (639, 54, NULL, '0', NULL),
 (640, 54, NULL, '0', NULL),
 (641, 54, NULL, '0', NULL),
@@ -7527,7 +7522,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (1856, 155, NULL, '0', NULL),
 (1857, 155, NULL, '0', NULL),
 (1858, 155, NULL, '0', NULL),
-(1859, 155, NULL, '0', NULL),
+(1859, 155, NULL, '0', NULL);
+INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
 (1860, 155, NULL, '0', NULL),
 (1861, 156, NULL, '0', NULL),
 (1862, 156, NULL, '0', NULL),
@@ -7535,8 +7531,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (1864, 156, NULL, '0', NULL),
 (1865, 156, NULL, '0', NULL),
 (1866, 156, NULL, '0', NULL),
-(1867, 156, NULL, '0', NULL);
-INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
+(1867, 156, NULL, '0', NULL),
 (1868, 156, NULL, '0', NULL),
 (1869, 156, NULL, '0', NULL),
 (1870, 156, NULL, '0', NULL),
@@ -9309,7 +9304,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (3637, 304, NULL, '0', NULL),
 (3638, 304, NULL, '0', NULL),
 (3639, 304, NULL, '0', NULL),
-(3640, 304, NULL, '0', NULL),
+(3640, 304, NULL, '0', NULL);
+INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
 (3641, 304, NULL, '0', NULL),
 (3642, 304, NULL, '0', NULL),
 (3643, 304, NULL, '0', NULL),
@@ -9317,8 +9313,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (3645, 304, NULL, '0', NULL),
 (3646, 304, NULL, '0', NULL),
 (3647, 304, NULL, '0', NULL),
-(3648, 304, NULL, '0', NULL);
-INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
+(3648, 304, NULL, '0', NULL),
 (3649, 305, NULL, '0', NULL),
 (3650, 305, NULL, '0', NULL),
 (3651, 305, NULL, '0', NULL),
@@ -11091,7 +11086,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (5418, 452, NULL, '0', NULL),
 (5419, 452, NULL, '0', NULL),
 (5420, 452, NULL, '0', NULL),
-(5421, 452, NULL, '0', NULL),
+(5421, 452, NULL, '0', NULL);
+INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
 (5422, 452, NULL, '0', NULL),
 (5423, 452, NULL, '0', NULL),
 (5424, 452, NULL, '0', NULL),
@@ -11099,8 +11095,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (5426, 453, NULL, '0', NULL),
 (5427, 453, NULL, '0', NULL),
 (5428, 453, NULL, '0', NULL),
-(5429, 453, NULL, '0', NULL);
-INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
+(5429, 453, NULL, '0', NULL),
 (5430, 453, NULL, '0', NULL),
 (5431, 453, NULL, '0', NULL),
 (5432, 453, NULL, '0', NULL),
@@ -12873,7 +12868,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (7199, 600, NULL, '0', NULL),
 (7200, 600, NULL, '0', NULL),
 (7201, 601, NULL, '0', NULL),
-(7202, 601, NULL, '0', NULL),
+(7202, 601, NULL, '0', NULL);
+INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
 (7203, 601, NULL, '0', NULL),
 (7204, 601, NULL, '0', NULL),
 (7205, 601, NULL, '0', NULL),
@@ -12881,8 +12877,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (7207, 601, NULL, '0', NULL),
 (7208, 601, NULL, '0', NULL),
 (7209, 601, NULL, '0', NULL),
-(7210, 601, NULL, '0', NULL);
-INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
+(7210, 601, NULL, '0', NULL),
 (7211, 601, NULL, '0', NULL),
 (7212, 601, NULL, '0', NULL),
 (7213, 602, NULL, '0', NULL),
@@ -14655,7 +14650,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (8980, 749, NULL, '0', NULL),
 (8981, 749, NULL, '0', NULL),
 (8982, 749, NULL, '0', NULL),
-(8983, 749, NULL, '0', NULL),
+(8983, 749, NULL, '0', NULL);
+INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
 (8984, 749, NULL, '0', NULL),
 (8985, 749, NULL, '0', NULL),
 (8986, 749, NULL, '0', NULL),
@@ -14663,8 +14659,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (8988, 749, NULL, '0', NULL),
 (8989, 750, NULL, '0', NULL),
 (8990, 750, NULL, '0', NULL),
-(8991, 750, NULL, '0', NULL);
-INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
+(8991, 750, NULL, '0', NULL),
 (8992, 750, NULL, '0', NULL),
 (8993, 750, NULL, '0', NULL),
 (8994, 750, NULL, '0', NULL),
@@ -16410,7 +16405,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (10734, 895, NULL, '0', NULL),
 (10735, 895, NULL, '0', NULL),
 (10736, 895, NULL, '0', NULL),
-(10737, 895, NULL, '0', NULL),
+(10737, 895, NULL, '0', NULL);
+INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
 (10738, 895, NULL, '0', NULL),
 (10739, 895, NULL, '0', NULL),
 (10740, 895, NULL, '0', NULL),
@@ -16418,8 +16414,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (10742, 896, NULL, '0', NULL),
 (10743, 896, NULL, '0', NULL),
 (10744, 896, NULL, '0', NULL),
-(10745, 896, NULL, '0', NULL);
-INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
+(10745, 896, NULL, '0', NULL),
 (10746, 896, NULL, '0', NULL),
 (10747, 896, NULL, '0', NULL),
 (10748, 896, NULL, '0', NULL),
@@ -18115,7 +18110,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (12438, 1037, NULL, '0', NULL),
 (12439, 1037, NULL, '0', NULL),
 (12440, 1037, NULL, '0', NULL),
-(12441, 1037, NULL, '0', NULL),
+(12441, 1037, NULL, '0', NULL);
+INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
 (12442, 1037, NULL, '0', NULL),
 (12443, 1037, NULL, '0', NULL),
 (12444, 1037, NULL, '0', NULL),
@@ -18123,8 +18119,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (12446, 1038, NULL, '0', NULL),
 (12447, 1038, NULL, '0', NULL),
 (12448, 1038, NULL, '0', NULL),
-(12449, 1038, NULL, '0', NULL);
-INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
+(12449, 1038, NULL, '0', NULL),
 (12450, 1038, NULL, '0', NULL),
 (12451, 1038, NULL, '0', NULL),
 (12452, 1038, NULL, '0', NULL),
@@ -19778,7 +19773,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (14100, 1175, NULL, '0', NULL),
 (14101, 1176, NULL, '0', NULL),
 (14102, 1176, NULL, '0', NULL),
-(14103, 1176, NULL, '0', NULL),
+(14103, 1176, NULL, '0', NULL);
+INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
 (14104, 1176, NULL, '0', NULL),
 (14105, 1176, NULL, '0', NULL),
 (14106, 1176, NULL, '0', NULL),
@@ -19786,8 +19782,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (14108, 1176, NULL, '0', NULL),
 (14109, 1176, NULL, '0', NULL),
 (14110, 1176, NULL, '0', NULL),
-(14111, 1176, NULL, '0', NULL);
-INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
+(14111, 1176, NULL, '0', NULL),
 (14112, 1176, NULL, '0', NULL),
 (14113, 1177, NULL, '0', NULL),
 (14114, 1177, NULL, '0', NULL),
@@ -21441,7 +21436,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (15762, 1314, NULL, '0', NULL),
 (15763, 1314, NULL, '0', NULL),
 (15764, 1314, NULL, '0', NULL),
-(15765, 1314, NULL, '0', NULL),
+(15765, 1314, NULL, '0', NULL);
+INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
 (15766, 1314, NULL, '0', NULL),
 (15767, 1314, NULL, '0', NULL),
 (15768, 1314, NULL, '0', NULL),
@@ -21449,8 +21445,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (15770, 1315, NULL, '0', NULL),
 (15771, 1315, NULL, '0', NULL),
 (15772, 1315, NULL, '0', NULL),
-(15773, 1315, NULL, '0', NULL);
-INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
+(15773, 1315, NULL, '0', NULL),
 (15774, 1315, NULL, '0', NULL),
 (15775, 1315, NULL, '0', NULL),
 (15776, 1315, NULL, '0', NULL),
@@ -23104,7 +23099,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (17424, 1452, NULL, '0', NULL),
 (17425, 1453, NULL, '0', NULL),
 (17426, 1453, NULL, '0', NULL),
-(17427, 1453, NULL, '0', NULL),
+(17427, 1453, NULL, '0', NULL);
+INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
 (17428, 1453, NULL, '0', NULL),
 (17429, 1453, NULL, '0', NULL),
 (17430, 1453, NULL, '0', NULL),
@@ -23112,8 +23108,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (17432, 1453, NULL, '0', NULL),
 (17433, 1453, NULL, '0', NULL),
 (17434, 1453, NULL, '0', NULL),
-(17435, 1453, NULL, '0', NULL);
-INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
+(17435, 1453, NULL, '0', NULL),
 (17436, 1453, NULL, '0', NULL),
 (17461, 1456, NULL, '0', NULL),
 (17462, 1456, NULL, '0', NULL),
@@ -24767,7 +24762,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (19110, 1593, NULL, '0', NULL),
 (19111, 1593, NULL, '0', NULL),
 (19112, 1593, NULL, '0', NULL),
-(19113, 1593, NULL, '0', NULL),
+(19113, 1593, NULL, '0', NULL);
+INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
 (19114, 1593, NULL, '0', NULL),
 (19115, 1593, NULL, '0', NULL),
 (19116, 1593, NULL, '0', NULL),
@@ -24775,8 +24771,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (19118, 1594, NULL, '0', NULL),
 (19119, 1594, NULL, '0', NULL),
 (19120, 1594, NULL, '0', NULL),
-(19121, 1594, NULL, '0', NULL);
-INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
+(19121, 1594, NULL, '0', NULL),
 (19122, 1594, NULL, '0', NULL),
 (19123, 1594, NULL, '0', NULL),
 (19124, 1594, NULL, '0', NULL),
@@ -26430,7 +26425,8 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (20772, 1731, NULL, '0', NULL),
 (20773, 1732, NULL, '0', NULL),
 (20774, 1732, NULL, '0', NULL),
-(20775, 1732, NULL, '0', NULL),
+(20775, 1732, NULL, '0', NULL);
+INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
 (20776, 1732, NULL, '0', NULL),
 (20777, 1732, NULL, '0', NULL),
 (20778, 1732, NULL, '0', NULL),
@@ -26438,8 +26434,7 @@ INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian
 (20780, 1732, NULL, '0', NULL),
 (20781, 1732, NULL, '0', NULL),
 (20782, 1732, NULL, '0', NULL),
-(20783, 1732, NULL, '0', NULL);
-INSERT INTO `realisasi_rincian` (`id_realisasi_rincian`, `id_anggaran`, `rincian`, `nominal_realisasi`, `datetime`) VALUES
+(20783, 1732, NULL, '0', NULL),
 (20784, 1732, NULL, '0', NULL),
 (20785, 1733, NULL, '0', NULL),
 (20786, 1733, NULL, '0', NULL),
@@ -28565,6 +28560,32 @@ CREATE TABLE `view_anggaran_realisasi_rincian` (
 -- --------------------------------------------------------
 
 --
+-- Stand-in struktur untuk tampilan `view_kontruksi`
+-- (Lihat di bawah untuk tampilan aktual)
+--
+CREATE TABLE `view_kontruksi` (
+`nama_bidang` char(30)
+,`id_kontruksi_paket` int(10)
+,`id_bidang` int(10)
+,`nama_paket` text
+,`metode_pemilihan` varchar(30)
+,`cv_kontraktor` varchar(100)
+,`cv_pengawas` varchar(100)
+,`nilai_kontrak_kontruksi` char(20)
+,`jangka_waktu` int(10)
+,`tanggal_spmk_mulai` char(40)
+,`tanggal_spmk_selesai` char(40)
+,`jenis_kontruksi` char(30)
+,`tahun_kontruksi` int(10)
+,`status_progres` varchar(30)
+,`minggu_ke_terakhir` int(11)
+,`rencana_pekerjaan_terakhir` varchar(10)
+,`realisasi_pekerjaan_terakhir` varchar(10)
+);
+
+-- --------------------------------------------------------
+
+--
 -- Struktur untuk view `view_anggaran_detail`
 --
 DROP TABLE IF EXISTS `view_anggaran_detail`;
@@ -28588,6 +28609,15 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 DROP TABLE IF EXISTS `view_anggaran_realisasi_rincian`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_anggaran_realisasi_rincian`  AS SELECT `anggaran`.`id_anggaran` AS `id_anggaran`, `anggaran`.`id_bidang` AS `id_bidang`, `anggaran`.`id_rekening_program` AS `id_rekening_program`, `anggaran`.`id_rekening_kegiatan` AS `id_rekening_kegiatan`, `anggaran`.`id_rekening_kegiatan_sub` AS `id_rekening_kegiatan_sub`, `anggaran`.`id_rekening_belanja` AS `id_rekening_belanja`, `anggaran`.`id_rekening_belanja_sub` AS `id_rekening_belanja_sub`, `anggaran`.`id_rekening_belanja_sub_rincian` AS `id_rekening_belanja_sub_rincian`, `anggaran`.`spesifikasi` AS `spesifikasi`, `anggaran`.`tahun` AS `tahun`, `anggaran`.`nominal_anggaran` AS `nominal_anggaran`, `realisasi`.`id_realisasi` AS `id_realisasi`, `realisasi`.`bulan_1` AS `bulan_1`, ifnull(`rr1`.`nominal_realisasi`,0) AS `nominal_bulan_1`, `rr1`.`rincian` AS `rincian_bulan_1`, `realisasi`.`bulan_2` AS `bulan_2`, ifnull(`rr2`.`nominal_realisasi`,0) AS `nominal_bulan_2`, `rr2`.`rincian` AS `rincian_bulan_2`, `realisasi`.`bulan_3` AS `bulan_3`, ifnull(`rr3`.`nominal_realisasi`,0) AS `nominal_bulan_3`, `rr3`.`rincian` AS `rincian_bulan_3`, `realisasi`.`bulan_4` AS `bulan_4`, ifnull(`rr4`.`nominal_realisasi`,0) AS `nominal_bulan_4`, `rr4`.`rincian` AS `rincian_bulan_4`, `realisasi`.`bulan_5` AS `bulan_5`, ifnull(`rr5`.`nominal_realisasi`,0) AS `nominal_bulan_5`, `rr5`.`rincian` AS `rincian_bulan_5`, `realisasi`.`bulan_6` AS `bulan_6`, ifnull(`rr6`.`nominal_realisasi`,0) AS `nominal_bulan_6`, `rr6`.`rincian` AS `rincian_bulan_6`, `realisasi`.`bulan_7` AS `bulan_7`, ifnull(`rr7`.`nominal_realisasi`,0) AS `nominal_bulan_7`, `rr7`.`rincian` AS `rincian_bulan_7`, `realisasi`.`bulan_8` AS `bulan_8`, ifnull(`rr8`.`nominal_realisasi`,0) AS `nominal_bulan_8`, `rr8`.`rincian` AS `rincian_bulan_8`, `realisasi`.`bulan_9` AS `bulan_9`, ifnull(`rr9`.`nominal_realisasi`,0) AS `nominal_bulan_9`, `rr9`.`rincian` AS `rincian_bulan_9`, `realisasi`.`bulan_10` AS `bulan_10`, ifnull(`rr10`.`nominal_realisasi`,0) AS `nominal_bulan_10`, `rr10`.`rincian` AS `rincian_bulan_10`, `realisasi`.`bulan_11` AS `bulan_11`, ifnull(`rr11`.`nominal_realisasi`,0) AS `nominal_bulan_11`, `rr11`.`rincian` AS `rincian_bulan_11`, `realisasi`.`bulan_12` AS `bulan_12`, ifnull(`rr12`.`nominal_realisasi`,0) AS `nominal_bulan_12`, `rr12`.`rincian` AS `rincian_bulan_12`, sum(ifnull(`rr1`.`nominal_realisasi`,0) + ifnull(`rr2`.`nominal_realisasi`,0) + ifnull(`rr3`.`nominal_realisasi`,0) + ifnull(`rr4`.`nominal_realisasi`,0) + ifnull(`rr5`.`nominal_realisasi`,0) + ifnull(`rr6`.`nominal_realisasi`,0) + ifnull(`rr7`.`nominal_realisasi`,0) + ifnull(`rr8`.`nominal_realisasi`,0) + ifnull(`rr9`.`nominal_realisasi`,0) + ifnull(`rr10`.`nominal_realisasi`,0) + ifnull(`rr11`.`nominal_realisasi`,0) + ifnull(`rr12`.`nominal_realisasi`,0)) AS `total_realisasi`, sum(`anggaran`.`nominal_anggaran` - (ifnull(`rr1`.`nominal_realisasi`,0) + ifnull(`rr2`.`nominal_realisasi`,0) + ifnull(`rr3`.`nominal_realisasi`,0) + ifnull(`rr4`.`nominal_realisasi`,0) + ifnull(`rr5`.`nominal_realisasi`,0) + ifnull(`rr6`.`nominal_realisasi`,0) + ifnull(`rr7`.`nominal_realisasi`,0) + ifnull(`rr8`.`nominal_realisasi`,0) + ifnull(`rr9`.`nominal_realisasi`,0) + ifnull(`rr10`.`nominal_realisasi`,0) + ifnull(`rr11`.`nominal_realisasi`,0) + ifnull(`rr12`.`nominal_realisasi`,0))) AS `sisa_anggaran` FROM (((((((((((((`anggaran` left join `realisasi` on(`anggaran`.`id_anggaran` = `realisasi`.`id_anggaran`)) left join `realisasi_rincian` `rr1` on(`realisasi`.`bulan_1` = `rr1`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr2` on(`realisasi`.`bulan_2` = `rr2`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr3` on(`realisasi`.`bulan_3` = `rr3`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr4` on(`realisasi`.`bulan_4` = `rr4`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr5` on(`realisasi`.`bulan_5` = `rr5`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr6` on(`realisasi`.`bulan_6` = `rr6`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr7` on(`realisasi`.`bulan_7` = `rr7`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr8` on(`realisasi`.`bulan_8` = `rr8`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr9` on(`realisasi`.`bulan_9` = `rr9`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr10` on(`realisasi`.`bulan_10` = `rr10`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr11` on(`realisasi`.`bulan_11` = `rr11`.`id_realisasi_rincian`)) left join `realisasi_rincian` `rr12` on(`realisasi`.`bulan_12` = `rr12`.`id_realisasi_rincian`)) GROUP BY `realisasi`.`id_anggaran` ;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur untuk view `view_kontruksi`
+--
+DROP TABLE IF EXISTS `view_kontruksi`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_kontruksi`  AS SELECT `bidang`.`nama_bidang` AS `nama_bidang`, `kp`.`id_kontruksi_paket` AS `id_kontruksi_paket`, `kp`.`id_bidang` AS `id_bidang`, `kp`.`nama_paket` AS `nama_paket`, `kp`.`metode_pemilihan` AS `metode_pemilihan`, `kp`.`cv_kontraktor` AS `cv_kontraktor`, `kp`.`cv_pengawas` AS `cv_pengawas`, `kp`.`nilai_kontrak_kontruksi` AS `nilai_kontrak_kontruksi`, `kp`.`jangka_waktu` AS `jangka_waktu`, `kp`.`tanggal_spmk_mulai` AS `tanggal_spmk_mulai`, `kp`.`tanggal_spmk_selesai` AS `tanggal_spmk_selesai`, `kp`.`jenis_kontruksi` AS `jenis_kontruksi`, `kp`.`tahun_kontruksi` AS `tahun_kontruksi`, `kp`.`status_progres` AS `status_progres`, coalesce(`kpr`.`minggu_ke`,0) AS `minggu_ke_terakhir`, coalesce(`kpr`.`rencana_pekerjaan`,'0') AS `rencana_pekerjaan_terakhir`, coalesce(`kpr`.`realisasi_pekerjaan`,'0') AS `realisasi_pekerjaan_terakhir` FROM ((`kontruksi_paket` `kp` join `bidang` on(`kp`.`id_bidang` = `bidang`.`id_bidang`)) left join `kontruksi_progres` `kpr` on(`kp`.`id_kontruksi_paket` = `kpr`.`id_kontruksi_paket` and `kpr`.`minggu_ke` = (select max(`kontruksi_progres`.`minggu_ke`) from `kontruksi_progres` where `kontruksi_progres`.`id_kontruksi_paket` = `kp`.`id_kontruksi_paket`))) ;
 
 --
 -- Indexes for dumped tables
@@ -28751,7 +28781,7 @@ ALTER TABLE `kontrak`
 -- AUTO_INCREMENT untuk tabel `kontruksi_dokumentasi`
 --
 ALTER TABLE `kontruksi_dokumentasi`
-  MODIFY `id_kontruksi_dokumentasi` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id_kontruksi_dokumentasi` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT untuk tabel `kontruksi_paket`
@@ -28763,7 +28793,7 @@ ALTER TABLE `kontruksi_paket`
 -- AUTO_INCREMENT untuk tabel `kontruksi_progres`
 --
 ALTER TABLE `kontruksi_progres`
-  MODIFY `id_kontruksi_progres` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `id_kontruksi_progres` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT untuk tabel `logs`

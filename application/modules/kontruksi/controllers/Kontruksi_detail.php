@@ -57,7 +57,8 @@ class Kontruksi_detail extends CI_Controller
             'periode_stop' => $this->input->post('input_tanggal_periode_selesai'),
             'rencana_pekerjaan' => $this->input->post('input_rencana_pekerjaan'),
             'realisasi_pekerjaan' => $this->input->post('input_realisasi_pekerjaan'),
-            'kendala_dan_tindakan' => $this->input->post('input_kendala_dan_tindakan'),
+            'kendala' => $this->input->post('input_kendala'),
+            'tindak_lanjut' => $this->input->post('input_tindak_lanjut'),
             'file_laporan' => $nama_file_laporan_save
         );
 
@@ -138,7 +139,8 @@ class Kontruksi_detail extends CI_Controller
             'periode_stop' => $this->input->post('input_tanggal_periode_selesai'),
             'rencana_pekerjaan' => $this->input->post('input_rencana_pekerjaan'),
             'realisasi_pekerjaan' => $this->input->post('input_realisasi_pekerjaan'),
-            'kendala_dan_tindakan' => $this->input->post('input_kendala_dan_tindakan'),
+            'kendala' => $this->input->post('input_kendala'),
+            'tindak_lanjut' => $this->input->post('input_tindak_lanjut'),
             'file_laporan' => $nama_file_laporan_save
         );
 
