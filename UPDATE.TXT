@@ -10,6 +10,7 @@
 
 # Input realisasi
     tapi memakai kuitansi
+    kwitansi
 
 # TARGET
     fokus ngisinya di per SUB KEGIATAN per BULAN
@@ -27,7 +28,6 @@ Jika error pada Mysql di MAC
 
 SET GLOBAL sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
 
-
 //=================================
 
 #BUAT NAS
@@ -37,14 +37,6 @@ SET GLOBAL sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
         atau bisa beli langsung Synologi (hardware langsung ada softwarenya)
     atau pakai CasaOS (fitur lebih flexible)
     #CARI SPECS SERVER NAS
-
-#TANYA KE KOMINFO
-    - Paling ini kedepan ada beberapa aplikasi lagi pak, 
-        aplikasi Arsip Digital, 
-        aplikasi Realisasi, 
-        aplikasi Proger Paket Pekerjaan
-        web Profile
-
 
 //=================================
 
@@ -57,7 +49,6 @@ http://localhost/template/client/Ezy/multi-purpose-8.html
     Headernya logo di tengah
 http://localhost/template/client/Ezy/multi-purpose-12.html
     Footernya logo di tengah
-
 
 //===================
 

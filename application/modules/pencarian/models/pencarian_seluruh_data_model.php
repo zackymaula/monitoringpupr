@@ -115,7 +115,7 @@ class Pencarian_seluruh_data_model extends CI_Model
     ); //field yang diizin untuk pencarian 
     var $order = array('nama_bidang' => 'asc'); // default order 
 
-    private function _get_datatables_query()
+    private function _get_datatables_query($FilterNamaBidang, $FilterSubKegiatan)
     {
 
         $this->db->from($this->table);
@@ -141,6 +141,17 @@ class Pencarian_seluruh_data_model extends CI_Model
             $i++;
         }
 
+        if ($FilterNamaBidang != NULL) {
+            $this->db->where("nama_bidang = '" . $FilterNamaBidang . "'");
+        }
+
+        if ($FilterSubKegiatan != NULL) {
+            $this->db->where("kode_rekening_kegiatan_sub = '" . $FilterSubKegiatan . "'");
+        }
+
+        // $this->db->or_like('nama_bidang', $FilterNamaBidang);
+        // $this->db->or_like('kode_rekening_kegiatan_sub', $FilterSubKegiatan);
+
         if (isset($_POST['order'])) {
             $this->db->order_by($this->column_order[$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
         } else if (isset($this->order)) {
@@ -149,18 +160,18 @@ class Pencarian_seluruh_data_model extends CI_Model
         }
     }
 
-    function get_datatables()
+    function get_datatables($FilterNamaBidang, $FilterSubKegiatan)
     {
-        $this->_get_datatables_query();
+        $this->_get_datatables_query($FilterNamaBidang, $FilterSubKegiatan);
         if ($_POST['length'] != -1)
             $this->db->limit($_POST['length'], $_POST['start']);
         $query = $this->db->get();
         return $query->result();
     }
 
-    function count_filtered()
+    function count_filtered($FilterNamaBidang, $FilterSubKegiatan)
     {
-        $this->_get_datatables_query();
+        $this->_get_datatables_query($FilterNamaBidang, $FilterSubKegiatan);
         $query = $this->db->get();
         return $query->num_rows();
     }

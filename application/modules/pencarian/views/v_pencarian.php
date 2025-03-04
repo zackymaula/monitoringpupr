@@ -2,14 +2,126 @@
     <div class="tabs">
         <ul class="nav nav-tabs nav-justified">
             <li class="nav-item active">
-                <a class="nav-link active" data-bs-target="#popular10" href="#popular10" data-bs-toggle="tab" class="text-center">PENCARIAN PER SUB KEGIATAN</a>
+                <a class="nav-link active" data-bs-target="#popular10" href="#popular10" data-bs-toggle="tab" class="text-center">PENCARIAN SEMUA DATA</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" data-bs-target="#recent10" href="#recent10" data-bs-toggle="tab" class="text-center">PENCARIAN SEMUA DATA</a>
+                <a class="nav-link" data-bs-target="#recent10" href="#recent10" data-bs-toggle="tab" class="text-center">PENCARIAN PER SUB KEGIATAN</a>
             </li>
         </ul>
         <div class="tab-content">
+
             <div id="popular10" class="tab-pane active">
+
+                <div class="row">
+                    <div class="col">
+                        <section class="card card-primary">
+                            <header class="card-header">
+                                <h2 class="card-title">PENCARIAN SEMUA DATA</h2>
+                            </header>
+                            <div class="card-body">
+
+
+                                <div class="row form-group pb-3">
+
+                                    <!-- <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label" for="FilterTahun"><b>Tahun</b></label>
+                                            <select id="FilterTahun" name="FilterTahun" data-plugin-selectTwo class="form-control populate">
+                                                <option value="">-- pilih tahun --</option>
+                                                <option value="2023">2023</option>
+                                                <option value="2024">2024</option>
+                                                <option value="2025">2025</option>
+                                                <option value="2026">2026</option>
+                                                <option value="2027">2027</option>
+                                            </select>
+                                        </div>
+                                    </div> -->
+
+
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label" for="FilterNamaBidang"><b>Pilih Bidang</b></label>
+                                            <select class="form-control input-sm" name="FilterNamaBidang" id="FilterNamaBidang">
+                                                <option value="">Semua</option>
+                                                <option value="Sekretariat">Sekretariat</option>
+                                                <option value="Cipta Karya">Cipta Karya</option>
+                                                <option value="Sumber Daya Air">Sumber Daya Air</option>
+                                                <option value="Bina Marga">Bina Marga</option>
+                                                <option value="Tata Ruang">Tata Ruang</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <label class="col-form-label" for="FilterSubKegiatan"><b>Pilih Sub Kegiatan</b></label>
+                                            <select class="form-control input-sm" name="FilterSubKegiatan" id="FilterSubKegiatan">
+                                                <option value="">Semua</option>
+                                                <option value="1.03.01.2.01.0001">1.03.01.2.01.0001</option>
+                                                <option value="1.03.01.2.01.0006">1.03.01.2.01.0006</option>
+                                                <option value="1.03.01.2.05.0009">1.03.01.2.05.0009</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <hr> -->
+                                <!-- LOAD DATA SEMUANYA PAKAI SERVERSIDE -->
+                                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="data_pencarian_seluruhnya">
+
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>BIDANG</th>
+                                            <th>NIP PPTK</th>
+                                            <th>NAMA PPTK</th>
+                                            <th>KODE REKENING PROGRAM</th>
+                                            <th>NAMA PROGRAM</th>
+                                            <th>KODE REKENING KEGIATAN</th>
+                                            <th>NAMA KEGIATAN</th>
+                                            <th>KODE REKENING SUB KEGIATAN</th>
+                                            <th>NAMA SUB KEGIATAN</th>
+                                            <th>KODE REKENING BELANJA</th>
+                                            <th>NAMA BELANJA</th>
+                                            <th>SUB BELANJA</th>
+                                            <th>RINCIAN</th>
+                                            <th>SPESIFIKASI</th>
+                                            <th>TAHUN</th>
+                                            <th>ANGGARAN</th>
+                                            <th>JANUARI</th>
+                                            <th>FEBRUARI</th>
+                                            <th>MARET</th>
+                                            <th>APRIL</th>
+                                            <th>MEI</th>
+                                            <th>JUNI</th>
+                                            <th>JULI</th>
+                                            <th>AGUSTUS</th>
+                                            <th>SEPTEMBER</th>
+                                            <th>OKTOBER</th>
+                                            <th>NOVEMBER</th>
+                                            <th>DESEMBER</th>
+                                            <th>TOTAL REALISASI</th>
+                                            <th>SISA ANGGARAN</th>
+                                            <th>NILAI KONTRAK</th>
+                                            <th>NOMOR SPK</th>
+                                            <th>TANGGAL SPK</th>
+                                            <th>NOMOR SPMK</th>
+                                            <th>TANGGAL SPMK</th>
+                                            <th>TANGGAL AKHIR SPMK</th>
+                                            <th>WAKTU PENGERJAAN</th>
+                                            <th>NAMA CV</th>
+                                            <th>ALAMAT CV</th>
+                                            <th>NOMOR BAST</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div id="recent10" class="tab-pane">
 
                 <div class="row">
                     <div class="col">
@@ -82,72 +194,6 @@
 
             </div>
 
-            <div id="recent10" class="tab-pane">
-
-                <div class="row">
-                    <div class="col">
-                        <section class="card card-primary">
-                            <header class="card-header">
-                                <h2 class="card-title">PENCARIAN SEMUA DATA</h2>
-                            </header>
-                            <div class="card-body">
-
-                                <!-- <hr> -->
-                                <!-- LOAD DATA SEMUANYA PAKAI SERVERSIDE -->
-                                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="data_laporan_seluruhnya">
-
-                                    <thead>
-                                        <tr>
-                                            <th>No</th>
-                                            <th>BIDANG</th>
-                                            <th>NIP PPTK</th>
-                                            <th>NAMA PPTK</th>
-                                            <th>KODE REKENING PROGRAM</th>
-                                            <th>NAMA PROGRAM</th>
-                                            <th>KODE REKENING KEGIATAN</th>
-                                            <th>NAMA KEGIATAN</th>
-                                            <th>KODE REKENING SUB KEGIATAN</th>
-                                            <th>NAMA SUB KEGIATAN</th>
-                                            <th>KODE REKENING BELANJA</th>
-                                            <th>NAMA BELANJA</th>
-                                            <th>SUB BELANJA</th>
-                                            <th>RINCIAN</th>
-                                            <th>SPESIFIKASI</th>
-                                            <th>TAHUN</th>
-                                            <th>ANGGARAN</th>
-                                            <th>JANUARI</th>
-                                            <th>FEBRUARI</th>
-                                            <th>MARET</th>
-                                            <th>APRIL</th>
-                                            <th>MEI</th>
-                                            <th>JUNI</th>
-                                            <th>JULI</th>
-                                            <th>AGUSTUS</th>
-                                            <th>SEPTEMBER</th>
-                                            <th>OKTOBER</th>
-                                            <th>NOVEMBER</th>
-                                            <th>DESEMBER</th>
-                                            <th>TOTAL REALISASI</th>
-                                            <th>SISA ANGGARAN</th>
-                                            <th>NILAI KONTRAK</th>
-                                            <th>NOMOR SPK</th>
-                                            <th>TANGGAL SPK</th>
-                                            <th>NOMOR SPMK</th>
-                                            <th>TANGGAL SPMK</th>
-                                            <th>TANGGAL AKHIR SPMK</th>
-                                            <th>WAKTU PENGERJAAN</th>
-                                            <th>NAMA CV</th>
-                                            <th>ALAMAT CV</th>
-                                            <th>NOMOR BAST</th>
-                                        </tr>
-                                    </thead>
-                                </table>
-                            </div>
-                        </section>
-                    </div>
-                </div>
-
-            </div>
         </div>
     </div>
 </div>

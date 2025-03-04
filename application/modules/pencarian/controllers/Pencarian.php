@@ -16,6 +16,10 @@ class Pencarian extends CI_Controller
         $data['title'] = 'Pencarian';
 
         $data['list_kegiatan_sub'] = $this->pencarian_model->get_list_kegiatan_sub()->result();
+        $data['bidang'] = $this->pencarian_model->get_data('bidang', 'id_bidang', 'asc')->result();
+        $data['rekening_program'] = $this->pencarian_model->get_data('rekening_program', 'kode_rekening_program', 'asc')->result();
+        $data['rekening_kegiatan'] = $this->pencarian_model->get_data('rekening_kegiatan', 'kode_rekening_kegiatan', 'asc')->result();
+        $data['rekening_kegiatan_sub'] = $this->pencarian_model->get_data('rekening_kegiatan_sub', 'kode_rekening_kegiatan_sub', 'asc')->result();
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
@@ -23,8 +27,6 @@ class Pencarian extends CI_Controller
         $this->load->view('../../templates/footer');
         $this->load->view('v_pencarian_footer');
     }
-
-
 
     public function sub_kegiatan_detail($id)
     {
@@ -44,7 +46,7 @@ class Pencarian extends CI_Controller
         $this->load->view('../../templates/footer');
     }
 
-    function data_laporan_seluruhnya_Ajax()
+    function data_pencarian_seluruhnya_Ajax()
     {
 
         // CARA 1 - Datatables ServerSide
@@ -71,7 +73,12 @@ class Pencarian extends CI_Controller
         // CARA 2 - Datatables ServerSide
         if ($this->input->is_ajax_request() == true) {
             //$this->load->model('Laporan_seluruh_data_model', 'view_anggaran_full');
-            $list = $this->pencarian_seluruh_data_model->get_datatables();
+
+            $FilterNamaBidang = $this->input->post('FilterNamaBidang');
+            $FilterSubKegiatan = $this->input->post('FilterSubKegiatan');
+
+            $list = $this->pencarian_seluruh_data_model->get_datatables($FilterNamaBidang, $FilterSubKegiatan);
+
             $data = array();
             $no = $_POST['start'];
             foreach ($list as $field) {
@@ -126,7 +133,7 @@ class Pencarian extends CI_Controller
             $output = array(
                 "draw" => $_POST['draw'],
                 "recordsTotal" => $this->pencarian_seluruh_data_model->count_all(),
-                "recordsFiltered" => $this->pencarian_seluruh_data_model->count_filtered(),
+                "recordsFiltered" => $this->pencarian_seluruh_data_model->count_filtered($FilterNamaBidang, $FilterSubKegiatan),
                 "data" => $data,
             );
             //output dalam format JSON

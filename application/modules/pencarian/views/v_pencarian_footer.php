@@ -21,7 +21,7 @@
         // });
 
         // CARA 2 - Datatables ServerSide
-        table = $('#data_laporan_seluruhnya').DataTable({
+        table = $('#data_pencarian_seluruhnya').DataTable({
             responsive: true,
             "destroy": true,
             "processing": true,
@@ -29,8 +29,12 @@
             "order": [],
 
             "ajax": {
-                "url": "<?= base_url('pencarian/data_laporan_seluruhnya_Ajax') ?>",
-                "type": "POST"
+                "url": "<?= base_url('pencarian/data_pencarian_seluruhnya_Ajax') ?>",
+                "type": "POST",
+                "data": function(data) {
+                    data.FilterNamaBidang = $('#FilterNamaBidang').val();
+                    data.FilterSubKegiatan = $('#FilterSubKegiatan').val();
+                }
             },
 
             "columnDefs": [{
@@ -47,6 +51,13 @@
             //     }
             // }
 
+        });
+
+        $('#FilterNamaBidang').change(function() {
+            table.draw();
+        });
+        $('#FilterSubKegiatan').change(function() {
+            table.draw();
         });
     });
 </script>
