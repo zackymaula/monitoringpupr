@@ -80,6 +80,13 @@ class List_kontruksi_model extends CI_Model
             $this->db->where("metode_pemilihan = '" . $FilterMetodePemilihan . "'");
         }
 
+        //VIEW SESUAI BIDANG.
+        $user = $this->session->userdata('user');
+        extract($user);
+        if ($id_bidang != '0') {
+            $this->db->where("id_bidang = '" . $id_bidang . "'");
+        }
+
         if (isset($_POST['order'])) {
             $this->db->order_by($this->column_order[$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
         } else if (isset($this->order)) {

@@ -77,8 +77,9 @@ if (!$this->session->userdata('user')) {
 	<style>
 		.toast-container {
 			position: fixed;
-			top: 20px;
-			right: 20px;
+			top: 15%;
+			left: 50%;
+			transform: translate(-50%, -50%);
 			z-index: 1050;
 		}
 
@@ -86,6 +87,12 @@ if (!$this->session->userdata('user')) {
 			background-color: rgba(40, 167, 69, 0.8) !important;
 			/* Transparan dengan warna hijau */
 			color: white;
+		}
+
+		.toast-body i {
+			margin-right: 8px;
+			font-size: 1rem;
+			/* Perbesar ukuran ikon */
 		}
 	</style>
 

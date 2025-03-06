@@ -55,7 +55,7 @@ class Realisasi extends CI_Controller
                                                     <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
                                                         <div class="d-flex">
                                                             <div class="toast-body">
-                                                                DATA REALISASI BERHASIL DIUPDATE !
+                                                                <i class="fas fa-check-circle"></i> DATA REALISASI BERHASIL DIUPDATE !
                                                             </div>
                                                             <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
                                                         </div>
@@ -88,7 +88,7 @@ class Realisasi extends CI_Controller
                                                     <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
                                                         <div class="d-flex">
                                                             <div class="toast-body">
-                                                                DATA KONTRAK BERHASIL DIUPDATE !
+                                                                <i class="fas fa-check-circle"></i> DATA KONTRAK BERHASIL DIUPDATE !
                                                             </div>
                                                             <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
                                                         </div>
