@@ -11,6 +11,9 @@
 # Input realisasi
     tapi memakai kuitansi
     kwitansi
+        KWITANSI ATK
+        KWITANSI GAJI
+        KWITANSI PROYEK
 
 # TARGET
     fokus ngisinya di per SUB KEGIATAN per BULAN

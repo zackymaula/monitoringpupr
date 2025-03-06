@@ -20,7 +20,7 @@ extract($user);
                             <?php if ($hak_akses == '1' or $hak_akses == '2') { ?>
                                 <div class="form-group row pb-3">
                                     <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nama Bidang</b></label>
-                                    <div class="col-sm-9">
+                                    <div class="col-sm-6">
                                         <select name="input_bidang" class="form-control mb-3">
                                             <?php foreach ($list_data_bidang as $key_data_bidang) : ?>
                                                 <option value="<?= $key_data_bidang->id_bidang ?>"
@@ -35,13 +35,13 @@ extract($user);
 
                             <div class="form-group row pb-3">
                                 <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nama Paket</b></label>
-                                <div class="col-sm-9">
+                                <div class="col-sm-6">
                                     <input type="text" name="input_nama_paket" class="form-control" value="<?= $key_data_kontruksi_paket->nama_paket ?>" required>
                                 </div>
                             </div>
                             <div class="form-group row pb-3">
                                 <label class="col-sm-3 control-label text-sm-end pt-2"><b>Metode Pemilihan</b></label>
-                                <div class="col-sm-9">
+                                <div class="col-sm-6">
                                     <select name="input_metode_pemilihan" class="form-control mb-3" required>
                                         <option value="Tender" <?= $key_data_kontruksi_paket->metode_pemilihan == 'Tender' ? 'selected="selected"' : '' ?>>Tender</option>
                                         <option value="PL" <?= $key_data_kontruksi_paket->metode_pemilihan == 'PL' ? 'selected="selected"' : '' ?>>PL</option>
@@ -50,25 +50,25 @@ extract($user);
                             </div>
                             <div class="form-group row pb-3">
                                 <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nama Kontraktor</b></label>
-                                <div class="col-sm-9">
+                                <div class="col-sm-6">
                                     <input type="text" name="input_kontraktor" class="form-control" value="<?= $key_data_kontruksi_paket->cv_kontraktor ?>" required>
                                 </div>
                             </div>
                             <div class="form-group row pb-3">
                                 <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nama Konsultan Pengawas</b></label>
-                                <div class="col-sm-9">
+                                <div class="col-sm-6">
                                     <input type="text" name="input_pengawas" class="form-control" value="<?= $key_data_kontruksi_paket->cv_pengawas ?>" required>
                                 </div>
                             </div>
                             <div class="form-group row pb-3">
                                 <label class="col-sm-3 control-label text-sm-end pt-2"><b>Nilai Kontrak</b></label>
-                                <div class="col-sm-9">
+                                <div class="col-sm-6">
                                     <input type="number" name="input_nilai_kotrak" class="form-control" min="0" value="<?= $key_data_kontruksi_paket->nilai_kontrak_kontruksi ?>" required>
                                 </div>
                             </div>
                             <div class="form-group row pb-3">
                                 <label class="col-sm-3 control-label text-sm-end pt-2"><b>Waktu Pengerjaan</b></label>
-                                <div class="col-sm-9">
+                                <div class="col-sm-6">
                                     <div class="input-group mb-3">
                                         <input type="number" name="input_waktu_pengerjaan" class="form-control" min="0" value="<?= $key_data_kontruksi_paket->jangka_waktu ?>" required>
                                         <span class="input-group-text">Hari</span>
@@ -77,7 +77,7 @@ extract($user);
                             </div>
                             <div class="form-group row pb-3">
                                 <label class="col-sm-3 control-label text-sm-end pt-2"><b>Tanggal SPMK Mulai</b></label>
-                                <div class="col-sm-9">
+                                <div class="col-sm-6">
                                     <div class="input-group">
                                         <span class="input-group-text">
                                             <i class="fas fa-calendar-alt"></i>
@@ -88,7 +88,7 @@ extract($user);
                             </div>
                             <div class="form-group row pb-3">
                                 <label class="col-sm-3 control-label text-sm-end pt-2"><b>Tanggal SPMK Selesai</b></label>
-                                <div class="col-sm-9">
+                                <div class="col-sm-6">
                                     <div class="input-group">
                                         <span class="input-group-text">
                                             <i class="fas fa-calendar-alt"></i>
@@ -99,7 +99,7 @@ extract($user);
                             </div>
                             <div class="form-group row pb-3">
                                 <label class="col-sm-3 control-label text-sm-end pt-2"><b>Tahun</b></label>
-                                <div class="col-sm-9">
+                                <div class="col-sm-6">
                                     <input type="number" name="input_tahun" class="form-control" min="0" value="<?= $key_data_kontruksi_paket->tahun_kontruksi ?>" required>
                                 </div>
                             </div>

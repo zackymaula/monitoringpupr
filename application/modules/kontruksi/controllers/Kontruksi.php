@@ -89,7 +89,7 @@ class Kontruksi extends CI_Controller
 
     public function update_paket($id_kontruksi_paket)
     {
-        $data['title'] = 'Edit Paket Kontruksi';
+        $data['title'] = 'Edit Paket';
 
         $data['list_data_kontruksi_paket'] = $this->kontruksi_model->get_data_kontruksi_paket_detail($id_kontruksi_paket)->result();
 

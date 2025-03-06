@@ -125,60 +125,6 @@
 			});
 		</script>
 
-
-		<!-- 
-		<script>
-			(function($) {
-
-				'use strict';
-
-				var datatableInit2 = function() {
-					var $table = $('#datatable-tabletools-test');
-
-					var table = $table.dataTable({
-						sDom: '<"text-right mb-md"T><"row"<"col-lg-6"l><"col-lg-6"f>><"table-responsive"t>p',
-						buttons: [{
-								extend: 'print',
-								text: 'Print'
-							},
-							{
-								extend: 'excel',
-								text: 'Excel'
-							},
-							{
-								extend: 'pdf',
-								text: 'PDF',
-								customize: function(doc) {
-									var colCount = new Array();
-									$('#datatable-tabletools-test').find('tbody tr:first-child td').each(function() {
-										if ($(this).attr('colspan')) {
-											for (var i = 1; i <= $(this).attr('colspan'); $i++) {
-												colCount.push('*');
-											}
-										} else {
-											colCount.push('*');
-										}
-									});
-									doc.content[1].table.widths = colCount;
-								}
-							}
-						]
-					});
-
-					$('<div />').addClass('dt-buttons mb-2 pb-1 text-end').prependTo('#datatable-tabletools_wrapper2');
-
-					$table.DataTable().buttons().container().prependTo('#datatable-tabletools_wrapper2 .dt-buttons');
-
-					$('#datatable-tabletools_wrapper2').find('.btn-secondary').removeClass('btn-secondary').addClass('btn-default');
-				};
-
-				$(function() {
-					datatableInit2();
-				});
-
-			}).apply(this, [jQuery]);
-		</script> -->
-
 		</body>
 
 		</html>
