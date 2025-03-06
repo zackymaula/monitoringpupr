@@ -2,10 +2,14 @@
     <div class="tabs">
         <ul class="nav nav-tabs nav-justified">
             <li class="nav-item active">
-                <a class="nav-link active" data-bs-target="#popular10" href="#popular10" data-bs-toggle="tab" class="text-center">PENCARIAN SEMUA DATA</a>
+                <a class="nav-link active" data-bs-target="#popular10" href="#popular10" data-bs-toggle="tab" class="text-center">
+                    <h3><i class="fas fa-search"></i> PENCARIAN SEMUA DATA</h3>
+                </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" data-bs-target="#recent10" href="#recent10" data-bs-toggle="tab" class="text-center">PENCARIAN PER SUB KEGIATAN</a>
+                <a class="nav-link" data-bs-target="#recent10" href="#recent10" data-bs-toggle="tab" class="text-center">
+                    <h3><i class="fas fa-search"></i> PENCARIAN PER SUB KEGIATAN</h3>
+                </a>
             </li>
         </ul>
         <div class="tab-content">
@@ -15,54 +19,85 @@
                 <div class="row">
                     <div class="col">
                         <section class="card card-primary">
-                            <header class="card-header">
+                            <!-- <header class="card-header">
                                 <h2 class="card-title">PENCARIAN SEMUA DATA</h2>
-                            </header>
+                            </header> -->
                             <div class="card-body">
 
-
-                                <div class="row form-group pb-3">
-
-                                    <!-- <div class="col-lg-4">
-                                        <div class="form-group">
-                                            <label class="col-form-label" for="FilterTahun"><b>Tahun</b></label>
-                                            <select id="FilterTahun" name="FilterTahun" data-plugin-selectTwo class="form-control populate">
-                                                <option value="">-- pilih tahun --</option>
-                                                <option value="2023">2023</option>
-                                                <option value="2024">2024</option>
-                                                <option value="2025">2025</option>
-                                                <option value="2026">2026</option>
-                                                <option value="2027">2027</option>
-                                            </select>
+                                <form>
+                                    <!-- <h3>FILTER</h3> -->
+                                    <div class="row form-group pb-3">
+                                        <div class="col-lg-4">
+                                            <div class="form-group">
+                                                <label class="col-form-label" for="FilterTahun"><b>Pilih Tahun</b></label>
+                                                <select data-plugin-selectTwo class="form-control input-sm" id="FilterTahun" name="FilterTahun">
+                                                    <option value="">Semua</option>
+                                                    <option value="2023">2023</option>
+                                                    <option value="2024">2024</option>
+                                                    <option value="2025">2025</option>
+                                                    <option value="2026">2026</option>
+                                                    <option value="2027">2027</option>
+                                                </select>
+                                            </div>
                                         </div>
-                                    </div> -->
-
-
-                                    <div class="col-lg-4">
-                                        <div class="form-group">
-                                            <label class="col-form-label" for="FilterNamaBidang"><b>Pilih Bidang</b></label>
-                                            <select class="form-control input-sm" name="FilterNamaBidang" id="FilterNamaBidang">
-                                                <option value="">Semua</option>
-                                                <option value="Sekretariat">Sekretariat</option>
-                                                <option value="Cipta Karya">Cipta Karya</option>
-                                                <option value="Sumber Daya Air">Sumber Daya Air</option>
-                                                <option value="Bina Marga">Bina Marga</option>
-                                                <option value="Tata Ruang">Tata Ruang</option>
-                                            </select>
+                                        <div class="col-lg-4">
+                                            <div class="form-group">
+                                                <label class="col-form-label" for="FilterNamaBidang"><b>Pilih Bidang</b></label>
+                                                <select data-plugin-selectTwo class="form-control input-sm" name="FilterNamaBidang" id="FilterNamaBidang">
+                                                    <option value="">Semua</option>
+                                                    <?php foreach ($bidang as $key_bidang) : ?>
+                                                        <option value="<?= $key_bidang->nama_bidang ?>"><?= $key_bidang->nama_bidang ?></option>
+                                                    <?php endforeach ?>
+                                                </select>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="col-lg-4">
-                                        <div class="form-group">
-                                            <label class="col-form-label" for="FilterSubKegiatan"><b>Pilih Sub Kegiatan</b></label>
-                                            <select class="form-control input-sm" name="FilterSubKegiatan" id="FilterSubKegiatan">
-                                                <option value="">Semua</option>
-                                                <option value="1.03.01.2.01.0001">1.03.01.2.01.0001</option>
-                                                <option value="1.03.01.2.01.0006">1.03.01.2.01.0006</option>
-                                                <option value="1.03.01.2.05.0009">1.03.01.2.05.0009</option>
-                                            </select>
+                                        <div class="col-lg-4">
+                                            <div class="form-group">
+                                                <label class="col-form-label" for="FilterPengguna"><b>Pilih PPTK</b></label>
+                                                <select data-plugin-selectTwo class="form-control input-sm" name="FilterPengguna" id="FilterPengguna">
+                                                    <option value="">Semua</option>
+                                                    <?php foreach ($pengguna as $key_pengguna) : ?>
+                                                        <option value="<?= $key_pengguna->nip ?>"><?= $key_pengguna->nip ?> - <?= $key_pengguna->nama ?></option>
+                                                    <?php endforeach ?>
+                                                </select>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
+
+                                    <div class="row form-group pb-3">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label class="col-form-label" for="FilterSubKegiatan"><b>Pilih Sub Kegiatan</b></label>
+                                                <select data-plugin-selectTwo class="form-control input-sm" name="FilterSubKegiatan" id="FilterSubKegiatan">
+                                                    <option value="">Semua</option>
+                                                    <?php foreach ($rekening_kegiatan_sub as $key_rekening_kegiatan_sub) : ?>
+                                                        <option value="<?= $key_rekening_kegiatan_sub->kode_rekening_kegiatan_sub ?>">
+                                                            <b><?= $key_rekening_kegiatan_sub->kode_rekening_kegiatan_sub ?></b> -
+                                                            <?= $key_rekening_kegiatan_sub->nama_rekening_kegiatan_sub ?>
+                                                        </option>
+                                                    <?php endforeach ?>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label class="col-form-label" for="FilterBelanja"><b>Pilih Belanja</b></label>
+                                                <select data-plugin-selectTwo class="form-control input-sm" name="FilterBelanja" id="FilterBelanja">
+                                                    <option value="">Semua</option>
+                                                    <?php foreach ($rekening_belanja as $key_rekening_belanja) : ?>
+                                                        <option value="<?= $key_rekening_belanja->kode_rekening_belanja ?>">
+                                                            <?= $key_rekening_belanja->kode_rekening_belanja ?> -
+                                                            <?= $key_rekening_belanja->nama_rekening_belanja ?>
+                                                        </option>
+                                                    <?php endforeach ?>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </form>
+                                <br>
+
                                 <!-- <hr> -->
                                 <!-- LOAD DATA SEMUANYA PAKAI SERVERSIDE -->
                                 <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="data_pencarian_seluruhnya">
@@ -126,12 +161,12 @@
                 <div class="row">
                     <div class="col">
                         <section class="card card-primary">
-                            <header class="card-header">
+                            <!-- <header class="card-header">
                                 <h2 class="card-title">PENCARIAN PER SUB KEGIATAN</h2>
-                            </header>
+                            </header> -->
                             <div class="card-body">
 
-                                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-tabletools">
+                                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-default">
 
                                     <thead>
                                         <tr>

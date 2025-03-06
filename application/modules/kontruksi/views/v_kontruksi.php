@@ -3,10 +3,11 @@ $user = $this->session->userdata('user');
 extract($user);
 ?>
 
-<div class="row">
+<!-- <div class="row">
     <div class="col">
 
-        <?= $this->session->flashdata('pesan'); ?>
+        <?php //echo $this->session->flashdata('pesan'); 
+        ?>
 
         <section class="card card-primary">
             <header class="card-header">
@@ -66,13 +67,6 @@ extract($user);
                                         <span class="badge badge-danger"><?= $key_data_kontruksi_paket->status_progres ?></span>
                                     <?php } ?>
                                 </td>
-                                <!-- <td>
-                                    <div class="progress progress-md progress-half-rounded m-2 light">
-                                        <div class="progress-bar" role="progressbar" aria-valuenow="<?= $key_data_kontruksi_paket->realisasi_pekerjaan_terakhir ?>" aria-valuemin="0" aria-valuemax="100" style="width: <?= $key_data_kontruksi_paket->realisasi_pekerjaan_terakhir ?>%;">
-                                            <?= $key_data_kontruksi_paket->realisasi_pekerjaan_terakhir ?> %
-                                        </div>
-                                    </div>
-                                </td> -->
                                 <td>
                                     <a href="<?= base_url('kontruksi/kontruksi_detail/detail/') . $key_data_kontruksi_paket->id_kontruksi_paket ?>" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-primary"></i>Detail</a><br>
                                     <?php if ($key_data_kontruksi_paket->status_progres == 'Belum Selesai') { ?>
@@ -89,6 +83,91 @@ extract($user);
         </section>
     </div>
 
+</div> -->
+
+
+<div class="row">
+    <div class="col">
+
+        <?= $this->session->flashdata('pesan'); ?>
+
+        <section class="card card-primary">
+            <header class="card-header">
+                <h2 class="card-title"><?= $title ?></h2>
+            </header>
+            <div class="card-body">
+
+                <a href="#tambahPaket" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-success">Tambah Paket</a>
+                <form>
+                    <!-- <h3>FILTER</h3> -->
+                    <div class="row form-group pb-3">
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label class="col-form-label" for="FilterTahun"><b>Pilih Tahun</b></label>
+                                <select data-plugin-selectTwo class="form-control input-sm" id="FilterTahun" name="FilterTahun">
+                                    <option value="">Semua</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2027">2027</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label class="col-form-label" for="FilterNamaBidang"><b>Pilih Bidang</b></label>
+                                <select data-plugin-selectTwo class="form-control input-sm" name="FilterNamaBidang" id="FilterNamaBidang">
+                                    <option value="">Semua</option>
+                                    <?php foreach ($list_data_bidang as $key_bidang) : ?>
+                                        <option value="<?= $key_bidang->nama_bidang ?>"><?= $key_bidang->nama_bidang ?></option>
+                                    <?php endforeach ?>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label class="col-form-label" for="FilterMetodePemilihan"><b>Pilih Metode Pemilihan</b></label>
+                                <select data-plugin-selectTwo class="form-control input-sm" id="FilterMetodePemilihan" name="FilterMetodePemilihan">
+                                    <option value="">Semua</option>
+                                    <option value="PL">Penunjukan Langsung (PL)</option>
+                                    <option value="Tender">Tender</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+                <br>
+
+                <!-- <hr> -->
+                <!-- LOAD DATA SEMUANYA PAKAI SERVERSIDE -->
+                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="data_list_kontruksi">
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>BIDANG</th>
+                            <th>NAMA PAKET</th>
+                            <th>METODE PEMILIHAN</th>
+                            <th>NAMA KONTRAKTOR</th>
+                            <th>NAMA KONSULTAN PENGAWAS</th>
+                            <th>NILAI KONTRAK</th>
+                            <th>WAKTU PENGERJAAN</th>
+                            <th>SPMK MULAI</th>
+                            <th>SPMK SELESAI</th>
+                            <th>TAHUN</th>
+                            <th>RENCANA PEKERJAAN (%)</th>
+                            <th>REALISASI PEKERJAAN (%)</th>
+                            <th>DEVIASI (%)</th>
+                            <th>STATUS PROGRES</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </section>
+    </div>
 </div>
 
 <!-- INPUT PAKET -->
@@ -203,7 +282,7 @@ extract($user);
 </div>
 
 <!-- HAPUS PAKET -->
-<?php foreach ($list_data_kontruksi_paket as $key_data_kontruksi_paket) : ?>
+<!-- <?php foreach ($list_data_kontruksi_paket as $key_data_kontruksi_paket) : ?>
     <div id="hapusPaket<?= $key_data_kontruksi_paket->id_kontruksi_paket ?>" class="modal-block modal-header-color modal-block-danger mfp-hide">
         <form action="<?= base_url('kontruksi/delete_data_paket_progres_dan_dokumentasi/') . $key_data_kontruksi_paket->id_kontruksi_paket ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk menghapus?');">
             <section class="card">
@@ -279,10 +358,10 @@ extract($user);
             </section>
         </form>
     </div>
-<?php endforeach ?>
+<?php endforeach ?> -->
 
 <!-- EDIT PAKET -->
-<?php foreach ($list_data_kontruksi_paket as $key_data_kontruksi_paket) : ?>
+<!-- <?php foreach ($list_data_kontruksi_paket as $key_data_kontruksi_paket) : ?>
     <div id="editPaket<?= $key_data_kontruksi_paket->id_kontruksi_paket ?>" class="modal-block modal-header-color modal-block-warning mfp-hide">
         <form action="<?= base_url('kontruksi/update_paket_proses') ?>" class="form-horizontal" method="POST" onsubmit="return confirm('Yakin untuk mengedit data?');">
             <section class="card">
@@ -393,4 +472,4 @@ extract($user);
             </section>
         </form>
     </div>
-<?php endforeach ?>
+<?php endforeach ?> -->

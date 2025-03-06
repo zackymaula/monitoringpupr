@@ -32,8 +32,11 @@
                 "url": "<?= base_url('pencarian/data_pencarian_seluruhnya_Ajax') ?>",
                 "type": "POST",
                 "data": function(data) {
+                    data.FilterTahun = $('#FilterTahun').val();
                     data.FilterNamaBidang = $('#FilterNamaBidang').val();
+                    data.FilterPengguna = $('#FilterPengguna').val();
                     data.FilterSubKegiatan = $('#FilterSubKegiatan').val();
+                    data.FilterBelanja = $('#FilterBelanja').val();
                 }
             },
 
@@ -53,10 +56,19 @@
 
         });
 
+        $('#FilterTahun').change(function() {
+            table.draw();
+        });
         $('#FilterNamaBidang').change(function() {
             table.draw();
         });
+        $('#FilterPengguna').change(function() {
+            table.draw();
+        });
         $('#FilterSubKegiatan').change(function() {
+            table.draw();
+        });
+        $('#FilterBelanja').change(function() {
             table.draw();
         });
     });

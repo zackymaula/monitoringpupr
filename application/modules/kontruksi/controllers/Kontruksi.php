@@ -8,6 +8,7 @@ class Kontruksi extends CI_Controller
     {
         parent::__construct();
         $this->load->model('kontruksi_model');
+        $this->load->model('list_kontruksi_model');
     }
 
     public function index()
@@ -23,21 +24,8 @@ class Kontruksi extends CI_Controller
         $this->load->view('../../templates/sidebar', $data);
         $this->load->view('v_kontruksi');
         $this->load->view('../../templates/footer');
+        $this->load->view('v_kontruksi_footer');
     }
-
-    // public function detail($id_kontruksi_paket)
-    // {
-    //     $data['title'] = 'Detail Progres Kontruksi';
-
-    //     $data['list_data_kontruksi_paket_detail'] = $this->kontruksi_model->get_data_kontruksi_paket_detail($id_kontruksi_paket)->result();
-    //     $data['list_data_kontruksi_progres_per_kontruksi'] = $this->kontruksi_model->get_data_kontruksi_progres_per_kontruksi($id_kontruksi_paket)->result();
-    //     $data['list_data_kontruksi_dokumentasi'] = $this->kontruksi_model->get_data_kontruksi_dokumentasi()->result();
-
-    //     $this->load->view('../../templates/header', $data);
-    //     $this->load->view('../../templates/sidebar', $data);
-    //     $this->load->view('v_kontruksi_detail');
-    //     $this->load->view('../../templates/footer');
-    // }
 
     public function insert_paket_proses()
     {
@@ -85,14 +73,34 @@ class Kontruksi extends CI_Controller
         $where_data = array('id_kontruksi_paket' => $id_kontruksi_paket);
         $this->kontruksi_model->delete_data($where_data, 'kontruksi_paket');
 
-        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-													PAKET BERHASIL DIHAPUS !
-													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
-												</div>');
+        $this->session->set_flashdata('pesan', '<div class="toast-container">
+                                                    <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
+                                                        <div class="d-flex">
+                                                            <div class="toast-body">
+                                                                PAKET BERHASIL DIHAPUS !
+                                                            </div>
+                                                            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>');
 
         redirect('kontruksi');
     }
 
+    public function update_paket($id_kontruksi_paket)
+    {
+        $data['title'] = 'Edit Paket Kontruksi';
+
+        $data['list_data_kontruksi_paket'] = $this->kontruksi_model->get_data_kontruksi_paket_detail($id_kontruksi_paket)->result();
+
+        //untuk form
+        $data['list_data_bidang'] = $this->kontruksi_model->get_data('bidang')->result();
+
+        $this->load->view('../../templates/header', $data);
+        $this->load->view('../../templates/sidebar', $data);
+        $this->load->view('v_paket_update');
+        $this->load->view('../../templates/footer');
+    }
 
     public function update_paket_proses()
     {
@@ -112,11 +120,84 @@ class Kontruksi extends CI_Controller
 
         $this->kontruksi_model->update_data_kontruksi_paket($data_update, 'kontruksi_paket');
 
-        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-													PAKET BERHASIL DIUPDATE !
-													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
-												</div>');
+        $this->session->set_flashdata('pesan', '<div class="toast-container">
+                                                    <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
+                                                        <div class="d-flex">
+                                                            <div class="toast-body">
+                                                                PAKET BERHASIL DIUPDATE !
+                                                            </div>
+                                                            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>');
 
         redirect('kontruksi');
+    }
+
+
+    function data_list_kontruksi_Ajax()
+    {
+        // CARA 2 - Datatables ServerSide
+        if ($this->input->is_ajax_request() == true) {
+            //$this->load->model('Laporan_seluruh_data_model', 'view_anggaran_full');
+
+            $FilterTahun = $this->input->post('FilterTahun');
+            $FilterNamaBidang = $this->input->post('FilterNamaBidang');
+            $FilterMetodePemilihan = $this->input->post('FilterMetodePemilihan');
+
+            $list = $this->list_kontruksi_model->get_datatables($FilterTahun, $FilterNamaBidang, $FilterMetodePemilihan);
+
+            $data = array();
+            $no = $_POST['start'];
+            foreach ($list as $field) {
+
+                $no++;
+                $row = array();
+
+                //UNTUK KOLOM STATUS PROGRES
+                if ($field->status_progres == 'Selesai') {
+                    $status_progres = '<span class="badge badge-success">' . $field->status_progres . '</span>';
+                } else {
+                    $status_progres = '<span class="badge badge-danger">' . $field->status_progres . '</span>';
+                };
+
+                $tombol_aksi = '<a href="' . base_url('kontruksi/kontruksi_detail/detail/') . $field->id_kontruksi_paket . '"type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-primary"></i>Detail</a><br>';
+                if ($field->status_progres == 'Belum Selesai') {
+                    $tombol_aksi = $tombol_aksi .
+                        '<a href="' . base_url('kontruksi/update_paket/') . $field->id_kontruksi_paket . '" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-warning">Edit</a>
+                        <a href="' . base_url('kontruksi/delete_data_paket_progres_dan_dokumentasi/') . $field->id_kontruksi_paket . '" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-danger" onclick="return confirm(\'Apakah Anda yakin ingin menghapus paket?\');">Hapus</a>';
+                };
+                // '<a href="#editPaket' . $field->id_kontruksi_paket . '" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-xs btn-warning">Edit</a><br>
+
+                $row[] = $no;
+                $row[] = $field->nama_bidang;
+                $row[] = $field->nama_paket;
+                $row[] = $field->metode_pemilihan;
+                $row[] = $field->cv_kontraktor;
+                $row[] = $field->cv_pengawas;
+                $row[] = "Rp " . number_format($field->nilai_kontrak_kontruksi, 0, ",", ".") . ",-";
+                $row[] = $field->jangka_waktu . ' Hari';
+                $row[] = $field->tanggal_spmk_mulai;
+                $row[] = $field->tanggal_spmk_selesai;
+                $row[] = $field->tahun_kontruksi;
+                $row[] = $field->rencana_pekerjaan_terakhir . ' %';
+                $row[] = $field->realisasi_pekerjaan_terakhir . ' %';
+                $row[] = $field->realisasi_pekerjaan_terakhir - $field->rencana_pekerjaan_terakhir . ' %';
+                $row[] = $status_progres;
+                $row[] = $tombol_aksi;
+                $data[] = $row;
+            }
+
+            $output = array(
+                "draw" => $_POST['draw'],
+                "recordsTotal" => $this->list_kontruksi_model->count_all(),
+                "recordsFiltered" => $this->list_kontruksi_model->count_filtered($FilterTahun, $FilterNamaBidang, $FilterMetodePemilihan),
+                "data" => $data,
+            );
+            //output dalam format JSON
+            echo json_encode($output);
+        } else {
+            exit('Maaf data tidak bisa ditampilkan');
+        }
     }
 }

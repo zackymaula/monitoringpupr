@@ -115,7 +115,7 @@ class Pencarian_seluruh_data_model extends CI_Model
     ); //field yang diizin untuk pencarian 
     var $order = array('nama_bidang' => 'asc'); // default order 
 
-    private function _get_datatables_query($FilterNamaBidang, $FilterSubKegiatan)
+    private function _get_datatables_query($FilterTahun, $FilterNamaBidang, $FilterPengguna, $FilterSubKegiatan, $FilterBelanja)
     {
 
         $this->db->from($this->table);
@@ -140,17 +140,25 @@ class Pencarian_seluruh_data_model extends CI_Model
             }
             $i++;
         }
+        if ($FilterTahun != NULL) {
+            $this->db->where("tahun = '" . $FilterTahun . "'");
+        }
 
         if ($FilterNamaBidang != NULL) {
             $this->db->where("nama_bidang = '" . $FilterNamaBidang . "'");
+        }
+
+        if ($FilterPengguna != NULL) {
+            $this->db->where("nip = '" . $FilterPengguna . "'");
         }
 
         if ($FilterSubKegiatan != NULL) {
             $this->db->where("kode_rekening_kegiatan_sub = '" . $FilterSubKegiatan . "'");
         }
 
-        // $this->db->or_like('nama_bidang', $FilterNamaBidang);
-        // $this->db->or_like('kode_rekening_kegiatan_sub', $FilterSubKegiatan);
+        if ($FilterBelanja != NULL) {
+            $this->db->where("kode_rekening_belanja = '" . $FilterBelanja . "'");
+        }
 
         if (isset($_POST['order'])) {
             $this->db->order_by($this->column_order[$_POST['order']['0']['column']], $_POST['order']['0']['dir']);
@@ -160,18 +168,18 @@ class Pencarian_seluruh_data_model extends CI_Model
         }
     }
 
-    function get_datatables($FilterNamaBidang, $FilterSubKegiatan)
+    function get_datatables($FilterTahun, $FilterNamaBidang, $FilterPengguna, $FilterSubKegiatan, $FilterBelanja)
     {
-        $this->_get_datatables_query($FilterNamaBidang, $FilterSubKegiatan);
+        $this->_get_datatables_query($FilterTahun, $FilterNamaBidang, $FilterPengguna, $FilterSubKegiatan, $FilterBelanja);
         if ($_POST['length'] != -1)
             $this->db->limit($_POST['length'], $_POST['start']);
         $query = $this->db->get();
         return $query->result();
     }
 
-    function count_filtered($FilterNamaBidang, $FilterSubKegiatan)
+    function count_filtered($FilterTahun, $FilterNamaBidang, $FilterPengguna, $FilterSubKegiatan, $FilterBelanja)
     {
-        $this->_get_datatables_query($FilterNamaBidang, $FilterSubKegiatan);
+        $this->_get_datatables_query($FilterTahun, $FilterNamaBidang, $FilterPengguna, $FilterSubKegiatan, $FilterBelanja);
         $query = $this->db->get();
         return $query->num_rows();
     }

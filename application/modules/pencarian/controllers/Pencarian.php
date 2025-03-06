@@ -16,10 +16,12 @@ class Pencarian extends CI_Controller
         $data['title'] = 'Pencarian';
 
         $data['list_kegiatan_sub'] = $this->pencarian_model->get_list_kegiatan_sub()->result();
+        $data['pengguna'] = $this->pencarian_model->get_data_pengguna_prioritas_3()->result();
         $data['bidang'] = $this->pencarian_model->get_data('bidang', 'id_bidang', 'asc')->result();
-        $data['rekening_program'] = $this->pencarian_model->get_data('rekening_program', 'kode_rekening_program', 'asc')->result();
-        $data['rekening_kegiatan'] = $this->pencarian_model->get_data('rekening_kegiatan', 'kode_rekening_kegiatan', 'asc')->result();
+        // $data['rekening_program'] = $this->pencarian_model->get_data('rekening_program', 'kode_rekening_program', 'asc')->result();
+        // $data['rekening_kegiatan'] = $this->pencarian_model->get_data('rekening_kegiatan', 'kode_rekening_kegiatan', 'asc')->result();
         $data['rekening_kegiatan_sub'] = $this->pencarian_model->get_data('rekening_kegiatan_sub', 'kode_rekening_kegiatan_sub', 'asc')->result();
+        $data['rekening_belanja'] = $this->pencarian_model->get_data('rekening_belanja', 'kode_rekening_belanja', 'asc')->result();
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
@@ -38,7 +40,6 @@ class Pencarian extends CI_Controller
         $data['list_belanja'] = $this->pencarian_model->get_list_belanja($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
         $data['list_belanja_sub'] = $this->pencarian_model->get_list_belanja_sub($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
         $data['list_belanja_sub_rincian'] = $this->pencarian_model->get_list_belanja_sub_rincian($id_bidang, $id_rekening_program, $id_rekening_kegiatan, $id_rekening_kegiatan_sub, $tahun)->result();
-
 
         $this->load->view('../../templates/header', $data);
         $this->load->view('../../templates/sidebar', $data);
@@ -74,10 +75,13 @@ class Pencarian extends CI_Controller
         if ($this->input->is_ajax_request() == true) {
             //$this->load->model('Laporan_seluruh_data_model', 'view_anggaran_full');
 
+            $FilterTahun = $this->input->post('FilterTahun');
             $FilterNamaBidang = $this->input->post('FilterNamaBidang');
+            $FilterPengguna = $this->input->post('FilterPengguna');
             $FilterSubKegiatan = $this->input->post('FilterSubKegiatan');
+            $FilterBelanja = $this->input->post('FilterBelanja');
 
-            $list = $this->pencarian_seluruh_data_model->get_datatables($FilterNamaBidang, $FilterSubKegiatan);
+            $list = $this->pencarian_seluruh_data_model->get_datatables($FilterTahun, $FilterNamaBidang, $FilterPengguna, $FilterSubKegiatan, $FilterBelanja);
 
             $data = array();
             $no = $_POST['start'];
@@ -133,7 +137,7 @@ class Pencarian extends CI_Controller
             $output = array(
                 "draw" => $_POST['draw'],
                 "recordsTotal" => $this->pencarian_seluruh_data_model->count_all(),
-                "recordsFiltered" => $this->pencarian_seluruh_data_model->count_filtered($FilterNamaBidang, $FilterSubKegiatan),
+                "recordsFiltered" => $this->pencarian_seluruh_data_model->count_filtered($FilterTahun, $FilterNamaBidang, $FilterPengguna, $FilterSubKegiatan, $FilterBelanja),
                 "data" => $data,
             );
             //output dalam format JSON

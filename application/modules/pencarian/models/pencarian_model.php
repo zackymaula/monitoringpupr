@@ -9,6 +9,15 @@ class Pencarian_model extends CI_Model
         return $this->db->get($table); //sama aja dengan SELECT * FROM table
     }
 
+    public function get_data_pengguna_prioritas_3()
+    {
+        $this->db->select('*')
+            ->from('pengguna')
+            ->where('hak_akses', '3')
+            ->order_by('nip', 'ASC');
+        return $this->db->get();
+    }
+
     public function get_list_kegiatan_sub()
     {
         $this->db->select('view_anggaran_detail.id_bidang, 
