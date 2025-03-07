@@ -69,7 +69,7 @@ class Kontruksi_detail extends CI_Controller
                                                     <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
                                                         <div class="d-flex">
                                                             <div class="toast-body">
-                                                                PROGRES MINGGUAN BERHASIL DITAMBAHKAN !
+                                                                <i class="fas fa-check-circle"></i> PROGRES MINGGUAN BERHASIL DITAMBAHKAN !
                                                             </div>
                                                             <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
                                                         </div>
@@ -104,7 +104,7 @@ class Kontruksi_detail extends CI_Controller
                                                     <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
                                                         <div class="d-flex">
                                                             <div class="toast-body">
-                                                                PROGRES MINGGUAN BERHASIL DIHAPUS !
+                                                                <i class="fas fa-check-circle"></i> PROGRES MINGGUAN BERHASIL DIHAPUS !
                                                             </div>
                                                             <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
                                                         </div>
@@ -163,7 +163,7 @@ class Kontruksi_detail extends CI_Controller
                                                     <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
                                                         <div class="d-flex">
                                                             <div class="toast-body">
-                                                                PROGRES MINGGUAN BERHASIL DIUPDATE !
+                                                                <i class="fas fa-check-circle"></i> PROGRES MINGGUAN BERHASIL DIUPDATE !
                                                             </div>
                                                             <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
                                                         </div>
@@ -195,7 +195,7 @@ class Kontruksi_detail extends CI_Controller
                                                     <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
                                                         <div class="d-flex">
                                                             <div class="toast-body">
-                                                                PAKET BERHASIL DIRUBAH STATUSNYA !
+                                                                <i class="fas fa-check-circle"></i> PAKET BERHASIL DIRUBAH STATUSNYA !
                                                             </div>
                                                             <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
                                                         </div>
@@ -246,7 +246,7 @@ class Kontruksi_detail extends CI_Controller
                                                     <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
                                                         <div class="d-flex">
                                                             <div class="toast-body">
-                                                                DOKUMENTASI BERHASIL DIUPLOAD !
+                                                                <i class="fas fa-check-circle"></i> DOKUMENTASI BERHASIL DIUPLOAD !
                                                             </div>
                                                             <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
                                                         </div>
@@ -269,7 +269,7 @@ class Kontruksi_detail extends CI_Controller
                                                     <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
                                                         <div class="d-flex">
                                                             <div class="toast-body">
-                                                                DOKUMENTASI BERHASIL DIHAPUS !
+                                                                <i class="fas fa-check-circle"></i> DOKUMENTASI BERHASIL DIHAPUS !
                                                             </div>
                                                             <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
                                                         </div>

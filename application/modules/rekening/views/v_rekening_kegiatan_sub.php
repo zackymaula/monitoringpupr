@@ -50,7 +50,7 @@
                             <th>No</th>
                             <th>Kode Rekening</th>
                             <th>Nama Sub Kegiatan</th>
-                            <th>Edit</th> <!-- | Hapus -->
+                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -63,8 +63,8 @@
                                 <td><?= $key_rekening_kegiatan_sub->kode_rekening_kegiatan_sub ?></td>
                                 <td><?= $key_rekening_kegiatan_sub->nama_rekening_kegiatan_sub ?></td>
                                 <td>
-                                    <!-- <a href="#edit<?= $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-gear"></i></a> -->
-                                    <!-- <a href="#delete<?= $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-trash"></i></a> -->
+                                    <a href="#edit<?= $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-gear"></i> Edit</a>
+                                    <a href="#delete<?= $key_rekening_kegiatan_sub->id_rekening_kegiatan_sub ?>" class="mb-1 mt-1 me-1 modal-basic"><i class="fa-solid fa-trash"></i> Hapus</a>
                                 </td>
                             </tr>
                         <?php endforeach ?>

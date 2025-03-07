@@ -2,12 +2,6 @@
     pilihan tahun di awal ?? 
     enak nggak
 
-# Progres Kontruksi - PENCARIAN DOUBLE
-	Bidang + Nama + Tahun Pengadaan
-
-# Input realisasi gaji dan tunjangan
-    Januari dan Februari
-
 # Input realisasi
     tapi memakai kuitansi
     kwitansi
@@ -46,14 +40,15 @@ SET GLOBAL sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
 Buat contoh beberapa template Web Profile
 Buat beberapa foto
 
+Referensi
+https://dpuprpkp.malangkota.go.id/
+
 http://localhost/template/client/Ezy/multi-purpose-5.html
     Slidenya bagus
 http://localhost/template/client/Ezy/multi-purpose-8.html
     Headernya logo di tengah
 http://localhost/template/client/Ezy/multi-purpose-12.html
     Footernya logo di tengah
-
-//===================
 
 
 

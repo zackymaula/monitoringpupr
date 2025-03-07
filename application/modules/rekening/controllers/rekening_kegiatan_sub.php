@@ -29,10 +29,17 @@ class Rekening_Kegiatan_Sub extends CI_Controller
         );
 
         $this->rekening_model->insert_data($data, 'rekening_kegiatan_sub');
-        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-													Data berhasil ditambahkan !
-													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
-												</div>');
+
+        $this->session->set_flashdata('pesan', '<div class="toast-container">
+                                                    <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
+                                                        <div class="d-flex">
+                                                            <div class="toast-body">
+                                                                <i class="fas fa-check-circle"></i>  DATA BERHASIL DITAMBAHKAN !
+                                                            </div>
+                                                            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>');
         redirect('rekening/rekening_kegiatan_sub');
     }
 
@@ -42,10 +49,16 @@ class Rekening_Kegiatan_Sub extends CI_Controller
         $where = array('id_rekening_kegiatan_sub' => $id);
         $this->rekening_model->delete_data($where, 'rekening_kegiatan_sub');
 
-        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-                                                    DATA BERHASIL DIHAPUS !
-                                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
-                                                    </div>');
+        $this->session->set_flashdata('pesan', '<div class="toast-container">
+                                                    <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
+                                                        <div class="d-flex">
+                                                            <div class="toast-body">
+                                                                <i class="fas fa-check-circle"></i>   DATA BERHASIL DIHAPUS !
+                                                            </div>
+                                                            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>');
 
         redirect('rekening/rekening_kegiatan_sub');
     }
@@ -61,10 +74,16 @@ class Rekening_Kegiatan_Sub extends CI_Controller
 
         $this->rekening_model->update_kegiatan_sub($data_update, 'rekening_kegiatan_sub');
 
-        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-                                                        DATA BERHASIL DIUPDATE !
-                                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
-                                                    </div>');
+        $this->session->set_flashdata('pesan', '<div class="toast-container">
+                                                    <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
+                                                        <div class="d-flex">
+                                                            <div class="toast-body">
+                                                                <i class="fas fa-check-circle"></i> DATA BERHASIL DIUPDATE !
+                                                            </div>
+                                                            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>');
 
         redirect('rekening/rekening_kegiatan_sub');
     }

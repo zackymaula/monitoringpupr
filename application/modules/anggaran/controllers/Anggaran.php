@@ -117,9 +117,16 @@ class Anggaran extends CI_Controller
         }
 
         $this->anggaran_model->insert_data($data_input, 'anggaran');
-        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-                                                DATA BERHASIL DITAMBAHKAN !
-                                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+
+        $this->session->set_flashdata('pesan', '<div class="toast-container">
+                                                    <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
+                                                        <div class="d-flex">
+                                                            <div class="toast-body">
+                                                                <i class="fas fa-check-circle"></i>  DATA BERHASIL DITAMBAHKAN !
+                                                            </div>
+                                                            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                        </div>
+                                                    </div>
                                                 </div>');
         $this->session->set_flashdata('last_id_rekening_belanja', $id_rekening_belanja);
         $this->session->set_flashdata('last_id_rekening_belanja_sub', $id_rekening_belanja_sub);
@@ -152,9 +159,15 @@ class Anggaran extends CI_Controller
         $where_kontrak = array('id_anggaran' => $id_anggaran);
         $this->anggaran_model->delete_data($where_kontrak, 'kontrak');
 
-        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-                                                DATA BERHASIL DIHAPUS !
-                                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+        $this->session->set_flashdata('pesan', '<div class="toast-container">
+                                                    <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
+                                                        <div class="d-flex">
+                                                            <div class="toast-body">
+                                                                <i class="fas fa-check-circle"></i>  DATA BERHASIL DIHAPUS !
+                                                            </div>
+                                                            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                        </div>
+                                                    </div>
                                                 </div>');
 
         $id =  $id_pengguna . '-' .  $id_bidang . '-' . $id_rekening_program . '-' . $id_rekening_kegiatan . '-' . $id_rekening_kegiatan_sub . '-' . $tahun;
@@ -188,9 +201,15 @@ class Anggaran extends CI_Controller
 
         $this->anggaran_model->update_anggaran($data_update, 'anggaran');
 
-        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-                                                    DATA BERHASIL DIUPDATE !
-                                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
+        $this->session->set_flashdata('pesan', '<div class="toast-container">
+                                                    <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
+                                                        <div class="d-flex">
+                                                            <div class="toast-body">
+                                                                <i class="fas fa-check-circle"></i>  DATA BERHASIL DIUPDATE !
+                                                            </div>
+                                                            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                        </div>
+                                                    </div>
                                                 </div>');
 
         $id =  $id_pengguna . '-' .  $id_bidang . '-' . $id_rekening_program . '-' . $id_rekening_kegiatan . '-' . $id_rekening_kegiatan_sub . '-' . $tahun;

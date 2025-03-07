@@ -77,7 +77,7 @@ class Kontruksi extends CI_Controller
                                                     <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
                                                         <div class="d-flex">
                                                             <div class="toast-body">
-                                                                PAKET BERHASIL DIHAPUS !
+                                                                <i class="fas fa-check-circle"></i> PAKET BERHASIL DIHAPUS !
                                                             </div>
                                                             <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
                                                         </div>
@@ -124,7 +124,7 @@ class Kontruksi extends CI_Controller
                                                     <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
                                                         <div class="d-flex">
                                                             <div class="toast-body">
-                                                                PAKET BERHASIL DIUPDATE !
+                                                                <i class="fas fa-check-circle"></i> PAKET BERHASIL DIUPDATE !
                                                             </div>
                                                             <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
                                                         </div>
