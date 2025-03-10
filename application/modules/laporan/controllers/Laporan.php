@@ -184,31 +184,9 @@ class Laporan extends CI_Controller
 
         foreach ($data_db as $key) :
             $array_statistik_rekap_realisasi_persentase[] = [
-                // 'y' => $key->nama_bidang,
-                // 'x' => (float)number_format($key->persentase_realisasi_anggaran, 2, ".", "")
-
-                // ['y' => 'Sekretariat', 'x' => 1000],
-                // ['y' => 'Tata Ruang', 'x' => 2000],
-                // ['y' => 'Cipta Karya', 'x' => 1500],
-                // ['y' => 'Bina Marga', 'x' => 3000],
-                // ['y' => 'Sumber Daya Air', 'x' => 4000],
 
                 $key->nama_bidang,
                 (float)number_format($key->persentase_realisasi_anggaran, 2, ".", "")
-                // var flotBarsData = [
-                //     ["Jan", 28],
-                //     ["Feb", 42],
-                //     ["Mar", 25],
-                //     ["Apr", 23],
-                //     ["May", 37],
-                //     ["Jun", 33],
-                //     ["Jul", 18],
-                //     ["Aug", 14],
-                //     ["Sep", 18],
-                //     ["Oct", 15],
-                //     ["Nov", 4],
-                //     ["Dec", 7]
-                // ];
             ];
         endforeach;
 

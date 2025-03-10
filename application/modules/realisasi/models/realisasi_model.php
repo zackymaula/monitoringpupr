@@ -21,6 +21,8 @@ class Realisasi_model extends CI_Model
 
             $this->db->select('view_anggaran_detail.id_bidang, 
                             view_anggaran_detail.nama_bidang,
+                            view_anggaran_detail.nip, 
+                            view_anggaran_detail.nama,
                             view_anggaran_detail.id_rekening_program, 
                             view_anggaran_detail.kode_rekening_program, 
                             view_anggaran_detail.nama_rekening_program,
@@ -42,7 +44,8 @@ class Realisasi_model extends CI_Model
                             view_anggaran_detail.id_rekening_kegiatan, 
                             view_anggaran_detail.id_rekening_kegiatan_sub,
                             view_anggaran_detail.tahun')
-                ->order_by('view_anggaran_detail.tahun', 'DESC');
+                ->order_by('view_anggaran_detail.tahun', 'DESC')
+                ->order_by('view_anggaran_detail.id_bidang', 'ASC');
             return $this->db->get();
         } else {
 

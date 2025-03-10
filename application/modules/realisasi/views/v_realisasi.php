@@ -6,12 +6,13 @@
             </header>
             <div class="card-body">
 
-                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-tabletools">
+                <table class="table table-responsive-lg table-bordered table-striped table-sm mb-0" id="datatable-default">
 
                     <thead>
                         <tr>
                             <th>No</th>
                             <th>BIDANG</th>
+                            <th>PPTK</th>
                             <th>PROGRAM</th>
                             <th>KEGIATAN</th>
                             <th>SUB KEGIATAN</th>
@@ -31,6 +32,10 @@
                             <tr>
                                 <td><?= $no ?></td>
                                 <td><?= $key_kegiatan_sub->nama_bidang ?></td>
+                                <td>
+                                    <b><i><?= $key_kegiatan_sub->nama ?></i></b>
+                                    <br><?= $key_kegiatan_sub->nip ?>
+                                </td>
                                 <td>
                                     <b><i><?= $key_kegiatan_sub->kode_rekening_program ?></i></b>
                                     <br>

@@ -108,7 +108,7 @@
 
 <hr width="100%" size="1" color="grey" noshade>
 
-<h4 class="font-weight-bold text-dark">DPA <?= date("Y") ?></h4>
+<h4 class="font-weight-bold text-dark">ANGGARAN & REALISASI <?= date("Y") ?></h4>
 
 <!-- DPA -->
 <div class="row">
@@ -503,24 +503,6 @@
 <!-- 
 <hr width="100%" size="1" color="grey" noshade> -->
 
-<!-- STATISTIK -->
-<!-- <div class="row">
-    <div class="col-md-12">
-        <section class="card card-primary">
-            <header class="card-header">
-                <h2 class="card-title">REKAP REALISASI <?= date("Y") ?></h2>
-            </header>
-            <div class="card-body">
-
-                <div class="chart chart-md" id="morrisBarRekap"></div>
-                <script type="text/javascript">
-                    var morrisBarDataRekap = <?= $statistik_data_rekap_realisasi_total_per_bulan ?>
-                </script>
-
-            </div>
-        </section>
-    </div>
-</div> -->
 
 <hr width="100%" size="1" color="grey" noshade>
 
@@ -609,6 +591,26 @@
 </div>
 
 <hr width="100%" size="1" color="grey" noshade>
+
+
+<!-- STATISTIK -->
+<!-- <div class="row">
+    <div class="col-md-12">
+        <section class="card card-primary">
+            <header class="card-header">
+                <h2 class="card-title">REKAP REALISASI <?= date("Y") ?></h2>
+            </header>
+            <div class="card-body">
+
+                <div class="chart chart-md" id="morrisBarRekap"></div>
+                <script type="text/javascript">
+                    var morrisBarDataRekap = <?= $statistik_data_rekap_realisasi_total_per_bulan ?>
+                </script>
+
+            </div>
+        </section>
+    </div>
+</div> -->
 
 <!-- TABEL -->
 <div class="row">

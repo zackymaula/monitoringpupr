@@ -142,6 +142,8 @@ class Kontruksi_detail extends CI_Controller
             $this->upload->do_upload('input_file_laporan_baru');
 
             $nama_file_laporan_save = $nama_file_laporan . '.pdf';
+        } else {
+            $nama_file_laporan_save = $nama_file_laporan;
         }
 
         $data_update = array(
