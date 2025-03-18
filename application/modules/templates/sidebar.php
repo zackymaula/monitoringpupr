@@ -112,14 +112,14 @@ extract($user);
 							</li>
 						<?php } ?>
 
-						<?php if ($hak_akses == '1') { ?>
+						<!-- <?php if ($hak_akses == '1') { ?>
 							<li>
 								<a class="nav-link" href="<?= base_url('target') ?>">
 									<i class="fa-solid fa-clone" aria-hidden="true"></i>
 									<span>Target / Anggaran Kas</span>
 								</a>
 							</li>
-						<?php } ?>
+						<?php } ?> -->
 
 						<?php if ($hak_akses == '1' or $hak_akses == '3') { ?>
 							<li>

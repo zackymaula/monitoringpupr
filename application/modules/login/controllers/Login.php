@@ -27,7 +27,10 @@ class Login extends CI_Controller
 		$usernm = $_POST['input_usernm'];
 		$passwd = $_POST['input_passwd'];
 
-		$data = $this->login_model->get_data($usernm, $passwd);
+		// PROSES DECRYPT PASSWORD
+		$passwd_decrypt = $this->decrypt($passwd);
+
+		$data = $this->login_model->get_data($usernm, $passwd_decrypt);
 
 		if ($data) {
 			$this->session->set_userdata('user', $data);
@@ -49,5 +52,23 @@ class Login extends CI_Controller
 		$this->session->unset_userdata('user');
 
 		redirect('login');
+	}
+
+	public function decrypt($passwd)
+	{
+		// $passwd = '123456';
+		$key = 'pupr_silampu_2025';
+		$hash = hash_hmac('sha256', $passwd, $key);	// DIRUBAH KE sha256
+		$base_encode = base64_encode($hash);		// DIRUBAH KE base64
+
+		return $base_encode;
+		// echo $base_encode;
+
+		// $base_decode = base64_decode($base_encode);
+		// echo 'hash : ' . $hash;
+		// echo '<br>';
+		// echo 'base encode : ' . $base_encode;
+		// echo '<br>';
+		// echo 'base decode : ' . $base_decode;
 	}
 }

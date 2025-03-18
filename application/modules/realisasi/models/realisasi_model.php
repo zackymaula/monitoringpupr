@@ -12,8 +12,12 @@ class Realisasi_model extends CI_Model
     public function get_list_kegiatan_sub()
     {
         //load session dari login / tabel pengguna
-        $user = $this->session->userdata('user');
-        extract($user);
+        if (!$this->session->userdata('user')) {
+            redirect('login');
+        } else {
+            $user = $this->session->userdata('user');
+            extract($user);
+        }
 
         if ($hak_akses == '1' or $hak_akses == '2') {
 
@@ -53,6 +57,8 @@ class Realisasi_model extends CI_Model
 
             $this->db->select('view_anggaran_detail.id_bidang, 
                             view_anggaran_detail.nama_bidang,
+                            view_anggaran_detail.nip, 
+                            view_anggaran_detail.nama,
                             view_anggaran_detail.id_rekening_program, 
                             view_anggaran_detail.kode_rekening_program, 
                             view_anggaran_detail.nama_rekening_program,

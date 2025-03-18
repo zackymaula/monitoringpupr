@@ -15,9 +15,13 @@ class Beranda extends CI_Controller
         $tahun_default = date("Y");
         // $tahun_default = '2024';
 
-        // CHECK SESSION USER
-        $user = $this->session->userdata('user');
-        extract($user);
+        //load session dari login / tabel pengguna
+        if (!$this->session->userdata('user')) {
+            redirect('login');
+        } else {
+            $user = $this->session->userdata('user');
+            extract($user);
+        }
 
         if ($hak_akses == '1' or $hak_akses == '2') {
 
@@ -43,13 +47,13 @@ class Beranda extends CI_Controller
             $data['title'] = 'Dashboard';
 
             // $data['anggaran_total'] = $this->beranda_model->get_total_anggaran($tahun_default)->result();
-            $data['bidang'] = $this->beranda_model->get_data('bidang')->result();
-            $data['anggaran_bidang'] = $this->beranda_model->get_anggaran_join_bidang($tahun_default)->result();
-            $data['rekening_program'] = $this->beranda_model->get_anggaran_join_rekening_program($tahun_default)->result();
-            $data['rekening_kegiatan'] = $this->beranda_model->get_anggaran_join_rekening_kegiatan($tahun_default)->result();
-            $data['rekening_kegiatan_sub'] = $this->beranda_model->get_anggaran_join_rekening_kegiatan_sub($tahun_default)->result();
-            $data['rekening_belanja'] = $this->beranda_model->get_anggaran_join_rekening_belanja($tahun_default)->result();
-            $data['rekening_belanja_sub'] = $this->beranda_model->get_anggaran_join_rekening_belanja_sub($tahun_default)->result();
+            // $data['bidang'] = $this->beranda_model->get_data('bidang')->result();
+            // $data['anggaran_bidang'] = $this->beranda_model->get_anggaran_join_bidang($tahun_default)->result();
+            // $data['rekening_program'] = $this->beranda_model->get_anggaran_join_rekening_program($tahun_default)->result();
+            // $data['rekening_kegiatan'] = $this->beranda_model->get_anggaran_join_rekening_kegiatan($tahun_default)->result();
+            // $data['rekening_kegiatan_sub'] = $this->beranda_model->get_anggaran_join_rekening_kegiatan_sub($tahun_default)->result();
+            // $data['rekening_belanja'] = $this->beranda_model->get_anggaran_join_rekening_belanja($tahun_default)->result();
+            // $data['rekening_belanja_sub'] = $this->beranda_model->get_anggaran_join_rekening_belanja_sub($tahun_default)->result();
 
             $this->load->view('../../templates/header', $data);
             $this->load->view('../../templates/sidebar', $data);

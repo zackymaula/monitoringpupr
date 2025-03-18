@@ -1,3 +1,15 @@
+# NOMOR SURAT DARI KOMINFO
+    yg TTD siapa dulu
+
+# Pelajari Dokumentasi
+
+# TTD Surat Kominfo pak Ikwan
+
+# Pembahasan pembelian Server, penambahan kapasitas Server
+    Server dari e-Katalog
+    DELL DELL PowerEdge R260 Server Intel Xeon E-2434G 3.4GHz
+    https://e-katalog.lkpp.go.id/katalog/produk/detail/85672716?lang=id&type=regency
+
 # LOGIN
     pilihan tahun di awal ?? 
     enak nggak
@@ -13,10 +25,6 @@
     fokus ngisinya di per SUB KEGIATAN per BULAN
     perbandingannya REALISASI
     ngisinya nominal
-
-# MIKROTIK
-    cari problem IP firewall
-    ayoooooo
 
 
 //=================================
@@ -50,5 +58,14 @@ http://localhost/template/client/Ezy/multi-purpose-8.html
 http://localhost/template/client/Ezy/multi-purpose-12.html
     Footernya logo di tengah
 
+//=================================
 
+Dokumentasi
+1. Dokumen Perencanaan + KAK (ringkasan proyek) (5 lembar)
+2. Dokumen Perancangan (seperti laporan Proyek) (40 lembar)
+3. Dokumen Interoperabilitas (connect SSO, berarti orang umum bisa login?)
+4. Dokumen Kode Sumber (berisi screenshot coding) (13 lembar)
+5. Dokumen Uji Coba (berisi Uji Coba) (30 lembar)
+6. Dokumen Instalasi (berisi cara Instal PHP, Apache) (2 lembar)
+7. Buku Manual (berisi 17 lembar)
 

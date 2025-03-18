@@ -53,7 +53,7 @@
 
 			<div class="panel card-sign">
 				<div class="card-title-sign mt-3 text-end">
-					<h2 class="title text-uppercase font-weight m-0">Monitoring DPUPR</h2>
+					<h2 class="title text-uppercase font-weight m-0">S I L A M P U</h2>
 				</div>
 				<div class="card-body">
 

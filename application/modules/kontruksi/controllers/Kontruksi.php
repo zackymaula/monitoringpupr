@@ -46,10 +46,16 @@ class Kontruksi extends CI_Controller
 
         $this->kontruksi_model->insert_data($data_insert, 'kontruksi_paket');
 
-        $this->session->set_flashdata('pesan', '<div class="alert alert-success alert-dismissible fade show" role="alert">
-													PAKET BERHASIL DITAMBAHKAN !
-													<button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true" aria-label="Close"></button>
-												</div>');
+        $this->session->set_flashdata('pesan', '<div class="toast-container">
+                                                    <div class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" id="liveToast">
+                                                        <div class="d-flex">
+                                                            <div class="toast-body">
+                                                                <i class="fas fa-check-circle"></i> PAKET BERHASIL DITAMBAHKAN !
+                                                            </div>
+                                                            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>');
 
         redirect('kontruksi');
     }
@@ -137,6 +143,14 @@ class Kontruksi extends CI_Controller
 
     function data_list_kontruksi_Ajax()
     {
+        if (!$this->session->userdata('user')) {
+            redirect('login');
+        } else {
+            $user = $this->session->userdata('user');
+            extract($user);
+        }
+
+
         // CARA 2 - Datatables ServerSide
         if ($this->input->is_ajax_request() == true) {
             //$this->load->model('Laporan_seluruh_data_model', 'view_anggaran_full');
@@ -162,7 +176,7 @@ class Kontruksi extends CI_Controller
                 };
 
                 $tombol_aksi = '<a href="' . base_url('kontruksi/kontruksi_detail/detail/') . $field->id_kontruksi_paket . '"type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-primary"></i>Detail</a><br>';
-                if ($field->status_progres == 'Belum Selesai') {
+                if ($field->status_progres == 'Belum Selesai' and ($hak_akses == '1' or $hak_akses == '3')) {
                     $tombol_aksi = $tombol_aksi .
                         '<a href="' . base_url('kontruksi/update_paket/') . $field->id_kontruksi_paket . '" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-warning">Edit</a>
                         <a href="' . base_url('kontruksi/delete_data_paket_progres_dan_dokumentasi/') . $field->id_kontruksi_paket . '" type="button" class="mb-1 mt-1 me-1 btn btn-xs btn-danger" onclick="return confirm(\'Apakah Anda yakin ingin menghapus paket?\');">Hapus</a>';

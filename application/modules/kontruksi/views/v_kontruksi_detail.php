@@ -1,3 +1,13 @@
+<?php
+//load session dari login / tabel pengguna
+if (!$this->session->userdata('user')) {
+    redirect('login');
+} else {
+    $user = $this->session->userdata('user');
+    extract($user);
+}
+?>
+
 <style>
     /* body {
             font-family: Arial, sans-serif;
@@ -213,13 +223,16 @@
                                                             </td>
                                                         </tr>
 
-                                                        <tr>
-                                                            <td>
-                                                                <a href="#editProgres<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-default">Edit</a>
-                                                                <a href="#hapusProgres<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-default">Hapus</a>
-                                                            </td>
-                                                            <td></td>
-                                                        </tr>
+                                                        <?php if ($hak_akses == '1' or $hak_akses == '3') { ?>
+                                                            <tr>
+                                                                <td>
+                                                                    <a href="#editProgres<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-default">Edit</a>
+                                                                    <a href="#hapusProgres<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-default">Hapus</a>
+                                                                </td>
+                                                                <td></td>
+                                                            </tr>
+                                                        <?php } ?>
+
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -242,12 +255,13 @@
 
                                                             <div class="gallery-item">
                                                                 <img src="<?= base_url('assets/kontruksi_foto/') . $key_data_kontruksi_dokumentasi->nama_file ?>" alt="Gambar <?= $no ?>" onclick="openLightbox(this.src)">
-                                                                <!-- <button class="delete-btn" onclick="deleteImage(this)">×</button> -->
-                                                                <a href="<?= base_url('kontruksi/kontruksi_detail/delete_gambar_progres_mingguan/') .
-                                                                                $key_data_kontruksi_paket_detail->id_kontruksi_paket . '-' .
-                                                                                //$key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres . '-' .
-                                                                                $key_data_kontruksi_dokumentasi->id_kontruksi_dokumentasi . '-' .
-                                                                                $key_data_kontruksi_dokumentasi->nama_file ?>" class="delete-btn" onclick="return confirm('Yakin untuk menghapus gambar?');">×</a>
+
+                                                                <?php if ($hak_akses == '1' or $hak_akses == '3') { ?>
+                                                                    <a href="<?= base_url('kontruksi/kontruksi_detail/delete_gambar_progres_mingguan/') .
+                                                                                    $key_data_kontruksi_paket_detail->id_kontruksi_paket . '-' .
+                                                                                    $key_data_kontruksi_dokumentasi->id_kontruksi_dokumentasi . '-' .
+                                                                                    $key_data_kontruksi_dokumentasi->nama_file ?>" class="delete-btn" onclick="return confirm('Yakin untuk menghapus gambar?');">×</a>
+                                                                <?php } ?>
                                                             </div>
 
                                                     <?php };
@@ -255,7 +269,9 @@
 
                                                 </div>
 
-                                                <a href="#uploadGambar<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-default">+ Upload Gambar</a>
+                                                <?php if ($hak_akses == '1' or $hak_akses == '3') { ?>
+                                                    <a href="#uploadGambar<?= $key_data_kontruksi_progres_per_kontruksi->id_kontruksi_progres ?>" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-default">+ Upload Gambar</a>
+                                                <?php } ?>
 
 
                                             </div>
@@ -270,12 +286,12 @@
 
                     <hr>
 
-                    <?php if ($key_data_kontruksi_paket_detail->status_progres == 'Selesai') { ?>
-                        <a href="#editStatusPaket" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-success">Rubah status pekerjaan ke BELUM SELESAI</a>
-                    <?php } else { ?>
+                    <?php if ($key_data_kontruksi_paket_detail->status_progres == 'Belum Selesai' and ($hak_akses == '1' or $hak_akses == '3')) { ?>
                         <a href="#tambahProgres" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-warning">Tambah Progres Mingguan</a>
                         <br>
                         <a href="#editStatusPaket" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-success">Rubah status pekerjaan ke SELESAI</a>
+                    <?php } else if ($key_data_kontruksi_paket_detail->status_progres == 'Selesai' and ($hak_akses == '1' or $hak_akses == '3')) { ?>
+                        <a href="#editStatusPaket" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-success">Rubah status pekerjaan ke BELUM SELESAI</a>
                     <?php } ?>
 
                 </div>

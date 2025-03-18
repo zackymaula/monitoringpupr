@@ -15,37 +15,22 @@
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_belanja->tahun ?></p>
                             </div>
-                        </div>
-
-                        <div class="form-group row pb-4">
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>Bidang</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_belanja->nama_bidang ?></p>
                             </div>
-                        </div>
-
-                        <div class="form-group row pb-4">
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>PPTK</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_belanja->nip . '<br>' . $key_belanja->nama ?></p>
                             </div>
-                        </div>
-
-                        <div class="form-group row pb-4">
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>Program</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_belanja->kode_rekening_program . '<br>' . $key_belanja->nama_rekening_program ?></p>
                             </div>
-                        </div>
-
-                        <div class="form-group row pb-4">
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>Kegiatan</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_belanja->kode_rekening_kegiatan . '<br>' . $key_belanja->nama_rekening_kegiatan ?></p>
                             </div>
-                        </div>
-
-                        <div class="form-group row pb-4">
                             <label class="col-lg-2 control-label text-lg-end pt-1"><b>Sub Kegiatan</b></label>
                             <div class="col-lg-10">
                                 <p class="form-control-static mb-0"><?= $key_belanja->kode_rekening_kegiatan_sub . '<br>' . $key_belanja->nama_rekening_kegiatan_sub ?></p>

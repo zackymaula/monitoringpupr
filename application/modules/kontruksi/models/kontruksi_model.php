@@ -12,8 +12,12 @@ class Kontruksi_model extends CI_Model
     public function get_data_kontruksi_paket()
     {
         //load session dari login / tabel pengguna
-        $user = $this->session->userdata('user');
-        extract($user);
+        if (!$this->session->userdata('user')) {
+            redirect('login');
+        } else {
+            $user = $this->session->userdata('user');
+            extract($user);
+        }
 
         if ($hak_akses == '1' or $hak_akses == '2') {
             //VIEW ALL DATA

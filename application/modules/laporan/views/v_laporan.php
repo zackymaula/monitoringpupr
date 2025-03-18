@@ -594,7 +594,7 @@
 
 
 <!-- STATISTIK -->
-<!-- <div class="row">
+<div class="row">
     <div class="col-md-12">
         <section class="card card-primary">
             <header class="card-header">
@@ -610,7 +610,7 @@
             </div>
         </section>
     </div>
-</div> -->
+</div>
 
 <!-- TABEL -->
 <div class="row">

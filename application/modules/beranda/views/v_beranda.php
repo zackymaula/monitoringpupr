@@ -7,7 +7,7 @@
                 </div>
             </header>
             <div class="card-body text-center">
-                <h3 class="font-weight-semibold mt-3 text-center"><strong class="amount">Sistem Informasi Monitoring Dinas PUPR Kota Kediri</strong></h3>
+                <h3 class="font-weight-semibold mt-3 text-center"><strong class="amount">SILAMPU</strong><br>(Simtem Laporan dan Monitoring Dinas PUPR Kota Kediri)</h3>
                 <p class="text-center">Selamat Datang</p>
             </div>
         </section>
