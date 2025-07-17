@@ -41,6 +41,16 @@ class Login extends CI_Controller
 		}
 	}
 
+	public function decrypt($passwd)
+	{
+		// $passwd = '123456';
+		$key = 'pupr_silampu_2025';
+		$hash = hash_hmac('sha256', $passwd, $key);	// DIRUBAH KE sha256
+		$base_encode = base64_encode($hash);		// DIRUBAH KE base64
+
+		return $base_encode;
+	}
+
 	public function logout()
 	{
 		// remove all session variables
@@ -52,23 +62,5 @@ class Login extends CI_Controller
 		$this->session->unset_userdata('user');
 
 		redirect('login');
-	}
-
-	public function decrypt($passwd)
-	{
-		// $passwd = '123456';
-		$key = 'pupr_silampu_2025';
-		$hash = hash_hmac('sha256', $passwd, $key);	// DIRUBAH KE sha256
-		$base_encode = base64_encode($hash);		// DIRUBAH KE base64
-
-		return $base_encode;
-		// echo $base_encode;
-
-		// $base_decode = base64_decode($base_encode);
-		// echo 'hash : ' . $hash;
-		// echo '<br>';
-		// echo 'base encode : ' . $base_encode;
-		// echo '<br>';
-		// echo 'base decode : ' . $base_decode;
 	}
 }

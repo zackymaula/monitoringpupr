@@ -24,7 +24,7 @@ class Laporan extends CI_Controller
         $data['list_data_rekap_realisasi_persentase'] = $this->laporan_model->get_data_rekap_realisasi_persentase()->result();
         $data['list_data_rekap_realisasi_persentase_total'] = $this->laporan_model->get_data_rekap_realisasi_persentase_total()->result();
 
-        // $data['statistik_data_rekap_realisasi_total_per_bulan'] =  $this->statistik_rekap_realisasi_total_per_bulan(); //LEMOOOTTTT
+        $data['statistik_data_rekap_realisasi_total_per_bulan'] =  $this->statistik_rekap_realisasi_total_per_bulan(); //LEMOOOTTTT
         $data['statistik_data_rekap_realisasi_persentase'] =  $this->statistik_rekap_realisasi_persentase();
 
         $data['anggaran_total'] = $this->laporan_model->get_total_anggaran($tahun_default)->result();

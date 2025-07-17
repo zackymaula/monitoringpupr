@@ -1,7 +1,13 @@
 <?php
-$user = $this->session->userdata('user');
-extract($user);
+//load session dari login / tabel pengguna
+if (!$this->session->userdata('user')) {
+    redirect('login');
+} else {
+    $user = $this->session->userdata('user');
+    extract($user);
+}
 ?>
+
 
 <!-- <div class="row">
     <div class="col">
@@ -97,7 +103,10 @@ extract($user);
             </header>
             <div class="card-body">
 
-                <a href="#tambahPaket" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-success">Tambah Paket</a>
+                <?php if ($hak_akses == '1' or $hak_akses == '3') { ?>
+                    <a href="#tambahPaket" type="button" class="mb-1 mt-1 me-1 modal-basic btn btn-sm btn-success">Tambah Paket</a>
+                <?php } ?>
+
                 <form>
                     <!-- <h3>FILTER</h3> -->
                     <div class="row form-group pb-3">

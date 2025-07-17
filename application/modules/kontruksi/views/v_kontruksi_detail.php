@@ -394,7 +394,7 @@ if (!$this->session->userdata('user')) {
                                 </div>
                             </div>
 
-                            <span class="help-block">Max 10 MB</span>
+                            <span class="help-block">Max 10 MB. Format PDF</span>
                         </div>
                     </div>
 
@@ -661,7 +661,7 @@ if (!$this->session->userdata('user')) {
                                     </div>
                                 </div>
 
-                                <span class="help-block">Max 5 MB</span>
+                                <span class="help-block">Max 5 MB. Format jpg, jpeg, png</span>
                             </div>
                         </div>
 

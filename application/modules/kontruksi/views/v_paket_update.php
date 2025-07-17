@@ -109,7 +109,8 @@ extract($user);
                         <div class="row">
                             <div class="col-md-12 text-end">
                                 <button type="submit" class="btn btn-warning">EDIT</button>
-                                <button type="reset" class="btn btn-default modal-dismiss">Batal</button>
+                                <!-- <button type="reset" class="btn btn-default modal-dismiss">Batal</button> -->
+                                <a type="button" href="<?= base_url('kontruksi') ?>" class="btn btn-default">Batal</a>
                             </div>
                         </div>
                     </footer>

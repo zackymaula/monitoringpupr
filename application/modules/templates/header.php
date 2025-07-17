@@ -1,7 +1,4 @@
 <?php
-// if ($_SESSION['user'] == '') {
-// 	redirect('login');
-// }
 if (!$this->session->userdata('user')) {
 	redirect('login');
 } else {
