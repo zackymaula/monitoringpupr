@@ -44,6 +44,12 @@ class Laporan extends CI_Controller
         $this->load->view('v_laporan_footer');
     }
 
+    #hanya view json API 
+    public function get_data_rekap_realisasi_total_per_bulan()
+    {
+        $data = $this->laporan_model->get_data_rekap_realisasi_total_per_bulan()->result();
+        echo json_encode($data);
+    }
 
     public function belanja_detail($id)
     {
@@ -61,7 +67,6 @@ class Laporan extends CI_Controller
         $this->load->view('v_belanja_detail');
         $this->load->view('../../templates/footer');
     }
-
 
     function data_laporan_seluruhnya_Ajax()
     {
@@ -173,6 +178,8 @@ class Laporan extends CI_Controller
             ];
         endforeach;
 
+        echo json_encode($array_statistik_rekap_realisasi_total_per_bulan, JSON_PRETTY_PRINT);
+
         return json_encode($array_statistik_rekap_realisasi_total_per_bulan, JSON_PRETTY_PRINT);
     }
 
@@ -189,6 +196,8 @@ class Laporan extends CI_Controller
                 (float)number_format($key->persentase_realisasi_anggaran, 2, ".", "")
             ];
         endforeach;
+
+        echo json_encode($array_statistik_rekap_realisasi_persentase, JSON_PRETTY_PRINT);
 
         return json_encode($array_statistik_rekap_realisasi_persentase, JSON_PRETTY_PRINT);
     }
